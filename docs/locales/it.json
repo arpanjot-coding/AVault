@@ -105,5 +105,5 @@
   "s122": "Crittografia delle registrazioni",
   "s123": "AVault supporta la crittografia AES-256-GCM con chiavi gestite da Android Keystore.",
   "s124": "Verifica che una registrazione di prova venga salvata come file .vault. Le limitazioni di archiviazione di Android possono lasciare l’audio non cifrato. La protezione hardware delle chiavi dipende dal dispositivo. Per la riproduzione e la condivisione vengono usati file temporanei decifrati.",
-  "s125": "Configurazione Android passo dopo passo (in inglese)"
+  "s125": "Configurazione Android passo dopo passo"
 }

@@ -1445,7 +1445,8 @@ h3 {
   display:block;
   padding:7px 12px;
   border-radius:3px;
-  min-height:36px;
+  min-height:44px;
+  text-align:start;
 }
 .language-picker li a[aria-current=page] {
   background:#e1e8ec;
@@ -1563,10 +1564,18 @@ h3 {
 [lang="hi"] { font-family: "Nirmala UI", "Noto Sans Devanagari", var(--sans); }
 [lang="th"] { font-family: "Leelawadee UI", "Noto Sans Thai", var(--sans); }
 [lang="ar"] { font-family: "Segoe UI", Tahoma, Arial, sans-serif; }
+[lang="fa"],[lang="ur"] { font-family: "Segoe UI", Tahoma, Arial, sans-serif; }
+[lang="bn"] { font-family: "Nirmala UI", "Noto Sans Bengali", var(--sans); }
+[lang="ko"] {
+  font-family: "Malgun Gothic", "Apple SD Gothic Neo", var(--sans);
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
 
 /* Longer translated headlines retain the same visual rhythm. */
 html:not([lang="en"]) .hero h1 { font-size: clamp(44px, 4.8vw, 70px); letter-spacing: -1.5px; }
 [lang="ar"] .hero h1 { letter-spacing: 0; line-height: 1.4; }
+[lang="fa"] .hero h1,[lang="ur"] .hero h1,[lang="bn"] .hero h1 { letter-spacing: 0; line-height: 1.4; }
 [lang="hi"] .hero h1,[lang="th"] .hero h1 { line-height: 1.4; letter-spacing: 0; }
 @media(max-width:600px) { html:not([lang="en"]) .hero h1 { font-size: 43px; } }
 .brand, .nav-source { direction: ltr; }

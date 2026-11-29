@@ -105,5 +105,5 @@
   "s122": "Verschlüsselung der Aufnahmen",
   "s123": "AVault unterstützt AES-256-GCM-Verschlüsselung mit Schlüsseln, die der Android Keystore verwaltet.",
   "s124": "Prüfen Sie, ob eine Testaufnahme als .vault-Datei gespeichert wird. Android-Speicherbeschränkungen können dazu führen, dass die Audiodatei unverschlüsselt bleibt. Hardwaregestützter Schlüsselschutz hängt vom Gerät ab. Für die Wiedergabe und das Teilen werden vorübergehend entschlüsselte Dateien verwendet.",
-  "s125": "Android-Einrichtung Schritt für Schritt (Englisch)"
+  "s125": "Android Schritt für Schritt einrichten"
 }

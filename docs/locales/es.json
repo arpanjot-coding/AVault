@@ -105,5 +105,5 @@
   "s122": "Cifrado de grabaciones",
   "s123": "AVault admite el cifrado AES-256-GCM con claves gestionadas por Android Keystore.",
   "s124": "Comprueba que una grabación de prueba se guarde como archivo .vault. Las restricciones de almacenamiento de Android pueden dejar el audio sin cifrar. La protección de las claves por hardware depende del dispositivo. Para reproducir y compartir se utilizan archivos temporales descifrados.",
-  "s125": "Configura Android paso a paso (en inglés)"
+  "s125": "Configuración de Android paso a paso"
 }

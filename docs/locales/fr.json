@@ -105,5 +105,5 @@
   "s122": "Chiffrement des enregistrements",
   "s123": "AVault prend en charge le chiffrement AES-256-GCM avec des clés gérées par Android Keystore.",
   "s124": "Vérifiez qu’un enregistrement de test est sauvegardé au format .vault. Les restrictions de stockage d’Android peuvent laisser l’audio non chiffré. La protection matérielle des clés dépend de l’appareil. La lecture et le partage utilisent des fichiers temporaires déchiffrés.",
-  "s125": "Configuration Android pas à pas (en anglais)"
+  "s125": "Configurer Android étape par étape"
 }

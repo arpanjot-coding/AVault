@@ -5,6 +5,30 @@
 </p>
 
 <h1 align="center">AVault</h1>
+<!-- README_LANGUAGES_START -->
+<p align="center">
+  <strong><bdi>English</bdi></strong> ·
+  <a href="translations/README.es.md" lang="es"><bdi>Español</bdi></a> ·
+  <a href="translations/README.fr.md" lang="fr"><bdi>Français</bdi></a> ·
+  <a href="translations/README.it.md" lang="it"><bdi>Italiano</bdi></a> ·
+  <a href="translations/README.de.md" lang="de"><bdi>Deutsch</bdi></a> ·
+  <a href="translations/README.ar.md" lang="ar"><bdi>العربية</bdi></a> ·
+  <a href="translations/README.zh.md" lang="zh"><bdi>简体中文</bdi></a> ·
+  <a href="translations/README.th.md" lang="th"><bdi>ไทย</bdi></a> ·
+  <a href="translations/README.tl.md" lang="tl"><bdi>Filipino</bdi></a> ·
+  <a href="translations/README.vi.md" lang="vi"><bdi>Tiếng Việt</bdi></a> ·
+  <a href="translations/README.ru.md" lang="ru"><bdi>Русский</bdi></a> ·
+  <a href="translations/README.ja.md" lang="ja"><bdi>日本語</bdi></a> ·
+  <a href="translations/README.hi.md" lang="hi"><bdi>हिन्दी</bdi></a> ·
+  <a href="translations/README.pt.md" lang="pt"><bdi>Português</bdi></a> ·
+  <a href="translations/README.id.md" lang="id"><bdi>Bahasa Indonesia</bdi></a> ·
+  <a href="translations/README.ko.md" lang="ko"><bdi>한국어</bdi></a> ·
+  <a href="translations/README.tr.md" lang="tr"><bdi>Türkçe</bdi></a> ·
+  <a href="translations/README.bn.md" lang="bn"><bdi>বাংলা</bdi></a> ·
+  <a href="translations/README.ur.md" lang="ur"><bdi>اردو</bdi></a> ·
+  <a href="translations/README.fa.md" lang="fa"><bdi>فارسی</bdi></a>
+</p>
+<!-- README_LANGUAGES_END -->
 <p align="center">A private place for your conversations.</p>
 <p align="center">
   <a href="https://arpanjot-coding.github.io/AVault/">Website</a> ·
@@ -95,6 +119,7 @@ Settings are grouped by task so recording rules and privacy controls are easier 
 ### Recording
 
 - Select the supported call detection method. InCallService and phone-state detection have different permission requirements.
+- Turn off automatic recording for incoming and outgoing calls to wait for a tap on **Start** in the AVault notification. Recording starts when you tap and saves on hang-up. Skipped calls do not create recordings.
 - Configure incoming and outgoing auto-recording separately.
 - Include or exclude anonymous callers, cross-country calls and selected contacts where the chosen mode provides the required information.
 - Enable third-party call capture only after testing the specific calling app. Integration with Android Telecom does not guarantee that both audio directions can be captured.
@@ -249,13 +274,15 @@ More detail is available in [troubleshooting](docs/troubleshooting.md) and [supp
 
 The 2.0.1 refresh was built with the pinned Gradle toolchain and installed over an existing vault on a **Samsung Galaxy A26, Android 16 / API 36**. Manual UI checks used an isolated sample app and covered PIN unlock, name search, Saved filtering, Privacy/Storage navigation and light/dark appearance.
 
-The website was checked at desktop and phone widths, including Russian, Arabic RTL and Thai. Generated pages were checked for complete translations, working local assets, per-language canonical URLs, reciprocal language alternates and a 12-language sitemap.
+The website was checked at desktop and phone widths, including right-to-left and non-Latin scripts. Generated pages are checked for complete translations, working local assets, per-language canonical URLs, reciprocal language alternates and a 20-language sitemap.
 
 These checks do not establish compatibility with every Android phone or calling app. **A live-call audio capture test was not performed during this refresh.** No independent security audit, legal certification or professional customer endorsement is claimed. The downloadable APK is explicitly a debug-signed development build.
 
 ## Website and product images
 
-The product page is a static site in `docs/`, published through GitHub Pages. English, Russian, Simplified Chinese, Japanese, Vietnamese, Thai, Hindi, Arabic, French, German, Spanish and Italian each have a crawlable URL, translated metadata and reciprocal language links. Arabic uses a right-to-left layout. The public GitHub API refreshes the star count, with a dated static snapshot when unavailable. There are no testimonials or customer-count claims.
+The product page is a static site in `docs/`, published through GitHub Pages. It has 20 languages with separate crawlable URLs, translated content and metadata, and reciprocal language links. Arabic, Persian and Urdu use right-to-left layouts. The public GitHub API refreshes the star count, with a dated static snapshot when unavailable.
+
+The README is available in English, Spanish, French, Italian, German, Arabic, Simplified Chinese, Thai, Filipino, Vietnamese, Russian, Japanese, Hindi, Portuguese, Indonesian, Korean, Turkish, Bengali, Urdu and Persian. Use the language links at the top of this page. Translations live in `translations/README.<language>.md` and link to the matching product page.
 
 Edit `tools/site-template.html` and `docs/locales/*.json`, then regenerate the pages with `python tools/build_website.py`. It uses only the Python standard library; assets and system fonts are local.
 

@@ -105,5 +105,5 @@
   "s122": "Mã hóa bản ghi",
   "s123": "AVault hỗ trợ mã hóa AES-256-GCM bằng khóa do Android Keystore quản lý.",
   "s124": "Kiểm tra xem bản ghi thử có được lưu dưới dạng tệp .vault hay không. Các hạn chế lưu trữ của Android có thể khiến bản ghi không được mã hóa. Khả năng bảo vệ khóa bằng phần cứng tùy vào thiết bị. Khi phát hoặc chia sẻ bản ghi, ứng dụng sử dụng các tệp đã giải mã tạm thời.",
-  "s125": "Hướng dẫn từng bước thiết lập trên Android (tiếng Anh)"
+  "s125": "Thiết lập Android từng bước"
 }
