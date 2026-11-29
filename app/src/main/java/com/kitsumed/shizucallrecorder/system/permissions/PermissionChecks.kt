@@ -10,14 +10,11 @@ package com.kitsumed.shizucallrecorder.system.permissions
 
 import android.Manifest
 import android.content.Context
-import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.PowerManager
 import android.provider.Settings
 import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.ContextCompat
-import androidx.core.net.toUri
-import com.kitsumed.shizucallrecorder.utils.AppLogger
 
 /**
  * PermissionChecks centralises all runtime permission queries used throughout the app.
@@ -60,25 +57,6 @@ object PermissionChecks {
     fun hasBatteryExemption(context: Context): Boolean {
         val powerManager = context.getSystemService(Context.POWER_SERVICE) as PowerManager
         return powerManager.isIgnoringBatteryOptimizations(context.packageName)
-    }
-
-    /**
-     * Automatically ensures that the app is exempted from battery optimizations.
-     * If not already exempted, fires the system battery optimization exemption request.
-     */
-    fun ensureBatteryExemption(context: Context) {
-        if (hasBatteryExemption(context)) return
-
-        try {
-            val intent = Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS).apply {
-                data = "package:${context.packageName}".toUri()
-                addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-            }
-            context.startActivity(intent)
-            AppLogger.i("Automated battery optimization exemption request triggered")
-        } catch (e: Throwable) {
-            AppLogger.e("Failed to request battery exemption intent", e)
-        }
     }
 
     /**

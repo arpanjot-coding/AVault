@@ -15,7 +15,6 @@ import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
 import com.kitsumed.shizucallrecorder.data.AppPreferences
-import com.kitsumed.shizucallrecorder.system.permissions.PermissionChecks
 import com.kitsumed.shizucallrecorder.system.security.AppLockManager
 import com.kitsumed.shizucallrecorder.system.security.VaultEncryptionManager
 import com.kitsumed.shizucallrecorder.utils.AppLogger
@@ -38,9 +37,6 @@ class MainActivity : AppCompatActivity() {
 
         // Initialize AppLock state
         AppLockManager.init(this)
-
-        // Manage 'ignore battery' automatically by itself
-        PermissionChecks.ensureBatteryExemption(this)
 
         // Apply screen privacy if enabled
         applyWindowSecurityFlags()
@@ -72,8 +68,6 @@ class MainActivity : AppCompatActivity() {
 
     override fun onResume() {
         super.onResume()
-        // Ensure battery exemption is kept active
-        PermissionChecks.ensureBatteryExemption(this)
         // Verify lock state on resume
         AppLockManager.onAppForegrounded(this)
         applyWindowSecurityFlags()
