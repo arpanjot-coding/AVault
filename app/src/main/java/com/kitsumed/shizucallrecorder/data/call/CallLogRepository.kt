@@ -9,8 +9,8 @@
 package com.kitsumed.shizucallrecorder.data.call
 
 import android.content.Context
+import android.util.AtomicFile
 import com.kitsumed.shizucallrecorder.system.security.VaultEncryptionManager
-import com.kitsumed.shizucallrecorder.system.storage.HierarchicalStorageManager
 import com.kitsumed.shizucallrecorder.utils.AppLogger
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -18,6 +18,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import org.json.JSONArray
 import org.json.JSONObject
 import java.io.File
+import java.io.IOException
 
 class CallLogRepository(private val context: Context) {
 
@@ -37,6 +38,9 @@ class CallLogRepository(private val context: Context) {
 
     private val logFile: File
         get() = File(context.filesDir, FILE_NAME)
+    private val atomicLogFile: AtomicFile
+        get() = AtomicFile(logFile)
+    private var loadFailure: Exception? = null
 
     private val _entriesFlow = MutableStateFlow<List<CallLogEntry>>(emptyList())
     val entriesFlow: StateFlow<List<CallLogEntry>> = _entriesFlow.asStateFlow()
@@ -47,18 +51,30 @@ class CallLogRepository(private val context: Context) {
 
     @Synchronized
     fun refresh() {
-        val current = loadFromDisk()
-        _entriesFlow.value = current
+        try {
+            _entriesFlow.value = loadFromDisk()
+            loadFailure = null
+        } catch (e: Exception) {
+            // Preserve the last readable index and do not overwrite damaged ciphertext.
+            loadFailure = e
+            AppLogger.e("Failed to read call index; preserving it for recovery", e)
+        }
     }
 
     @Synchronized
     fun getAll(): List<CallLogEntry> {
+        return currentEntries()
+    }
+
+    private fun currentEntries(): List<CallLogEntry> {
+        if (loadFailure != null) refresh()
+        check(loadFailure == null) { "Call index is unavailable; refusing to overwrite it" }
         return _entriesFlow.value
     }
 
     @Synchronized
     fun add(entry: CallLogEntry) {
-        val current = loadFromDisk().toMutableList()
+        val current = currentEntries().toMutableList()
         current.removeAll { it.id == entry.id }
         current.add(0, entry)
         saveToDisk(current)
@@ -67,26 +83,23 @@ class CallLogRepository(private val context: Context) {
 
     @Synchronized
     fun updateAll(updatedList: List<CallLogEntry>) {
+        currentEntries()
         saveToDisk(updatedList)
         _entriesFlow.value = updatedList
     }
 
     @Synchronized
     fun delete(id: String): Boolean {
-        val current = loadFromDisk().toMutableList()
+        val current = currentEntries().toMutableList()
         val item = current.find { it.id == id }
         if (item != null) {
             try {
-                val f = item.getEffectiveFile()
-                if (f.exists()) {
-                    f.delete()
-                }
-                val raw = File(item.filePath)
-                if (raw.exists()) {
-                    raw.delete()
+                for (f in listOf(item.getEffectiveFile(), File(item.filePath)).distinctBy { it.absolutePath }) {
+                    if (f.exists() && !f.delete()) return false
                 }
             } catch (e: Exception) {
                 AppLogger.w("Failed to delete audio file: ${item.filePath}", e)
+                return false
             }
             current.remove(item)
             saveToDisk(current)
@@ -98,7 +111,7 @@ class CallLogRepository(private val context: Context) {
 
     @Synchronized
     fun toggleBookmark(id: String): Boolean {
-        val current = loadFromDisk().toMutableList()
+        val current = currentEntries().toMutableList()
         val index = current.indexOfFirst { it.id == id }
         if (index != -1) {
             val item = current[index]
@@ -116,7 +129,7 @@ class CallLogRepository(private val context: Context) {
     fun purgeExpiredRecordings(retentionDays: Int): Int {
         if (retentionDays <= 0) return 0
         val cutoffTimestamp = System.currentTimeMillis() - (retentionDays.toLong() * 24 * 60 * 60 * 1000L)
-        val current = loadFromDisk().toMutableList()
+        val current = currentEntries().toMutableList()
         var deletedCount = 0
 
         val iterator = current.iterator()
@@ -125,10 +138,8 @@ class CallLogRepository(private val context: Context) {
             // Bookmarked calls are explicitly exempt and protected from auto-deletion
             if (!entry.isBookmarked && entry.timestamp < cutoffTimestamp) {
                 try {
-                    val f = entry.getEffectiveFile()
-                    if (f.exists()) f.delete()
-                    val raw = File(entry.filePath)
-                    if (raw.exists()) raw.delete()
+                    val files = listOf(entry.getEffectiveFile(), File(entry.filePath)).distinctBy { it.absolutePath }
+                    if (files.any { it.exists() && !it.delete() }) continue
                     iterator.remove()
                     deletedCount++
                     AppLogger.i("Auto-deleted expired recording: ${entry.contactName} (${entry.getFormattedDate()})")
@@ -149,81 +160,80 @@ class CallLogRepository(private val context: Context) {
     @Synchronized
     private fun loadFromDisk(): List<CallLogEntry> {
         val file = logFile
-        if (!file.exists() || file.length() == 0L) return emptyList()
-
-        return try {
-            val bytes = file.readBytes()
-            val jsonStr = if (VaultEncryptionManager.isEncryptedBytes(bytes)) {
-                VaultEncryptionManager.decryptString(bytes) ?: ""
-            } else {
-                // Backward compatibility: existing plaintext JSON
-                val plain = String(bytes, Charsets.UTF_8)
-                // Transparently migrate and encrypt existing plaintext call logs immediately
-                try {
-                    val encryptedBytes = VaultEncryptionManager.encryptString(plain)
-                    file.writeBytes(encryptedBytes)
-                    AppLogger.i("CallLogRepository: Successfully migrated plaintext call logs to AES-256-GCM ciphertext")
-                } catch (e: Exception) {
-                    AppLogger.w("CallLogRepository: Failed auto-encrypting legacy logs: ${e.message}")
-                }
-                plain
-            }
-
-            if (jsonStr.isBlank()) return emptyList()
-
-            val jsonArray = JSONArray(jsonStr)
-            val list = mutableListOf<CallLogEntry>()
-            for (i in 0 until jsonArray.length()) {
-                val obj = jsonArray.getJSONObject(i)
-                val entry = CallLogEntry(
-                    id = obj.optString("id"),
-                    contactName = obj.optString("contactName", "Unknown"),
-                    phoneNumberOrSource = obj.optString("phoneNumberOrSource", ""),
-                    appType = obj.optString("appType", "Cellular"),
-                    timestamp = obj.optLong("timestamp", System.currentTimeMillis()),
-                    durationSeconds = obj.optLong("durationSeconds", 0L),
-                    filePath = obj.optString("filePath", ""),
-                    fileSize = obj.optLong("fileSize", 0L),
-                    callDirection = obj.optString("callDirection", "INCOMING"),
-                    audioRoute = obj.optString("audioRoute", "Speaker"),
-                    isBookmarked = obj.optBoolean("isBookmarked", false)
-                )
-                if (entry.fileExists()) {
-                    list.add(entry)
-                }
-            }
-            list.sortedByDescending { it.timestamp }
-        } catch (e: Exception) {
-            AppLogger.e("Failed to load call logs: ${e.message}", e)
-            emptyList()
+        if (!file.exists() && !File(file.path + ".bak").exists()) return emptyList()
+        val bytes = atomicLogFile.readFully()
+        if (bytes.isEmpty()) throw IOException("Call index is empty")
+        val jsonStr = if (VaultEncryptionManager.isEncryptedBytes(bytes)) {
+            VaultEncryptionManager.decryptString(bytes) ?: throw IOException("Cannot authenticate call index")
+        } else {
+            String(bytes, Charsets.UTF_8)
         }
+
+        val jsonArray = JSONArray(jsonStr)
+        val list = mutableListOf<CallLogEntry>()
+        for (i in 0 until jsonArray.length()) {
+            val obj = jsonArray.getJSONObject(i)
+            val entry = CallLogEntry(
+                id = obj.optString("id"),
+                contactName = obj.optString("contactName", "Unknown"),
+                phoneNumberOrSource = obj.optString("phoneNumberOrSource", ""),
+                appType = obj.optString("appType", "Cellular"),
+                timestamp = obj.optLong("timestamp", System.currentTimeMillis()),
+                durationSeconds = obj.optLong("durationSeconds", 0L),
+                filePath = obj.optString("filePath", ""),
+                fileSize = obj.optLong("fileSize", 0L),
+                callDirection = obj.optString("callDirection", "INCOMING"),
+                audioRoute = obj.optString("audioRoute", "Speaker"),
+                isBookmarked = obj.optBoolean("isBookmarked", false)
+            )
+            // A disconnected volume is not evidence that an entry was deleted.
+            list.add(entry)
+        }
+        val sorted = list.sortedByDescending { it.timestamp }
+        if (!VaultEncryptionManager.isEncryptedBytes(bytes)) saveToDisk(sorted)
+        return sorted
+    }
+
+    @Synchronized
+    fun replaceRecordingFile(id: String, expectedPath: String, replacement: File): Boolean {
+        val current = currentEntries().toMutableList()
+        val index = current.indexOfFirst { it.id == id && it.filePath == expectedPath }
+        if (index < 0) return false
+        current[index] = current[index].copy(filePath = replacement.absolutePath, fileSize = replacement.length())
+        saveToDisk(current)
+        _entriesFlow.value = current
+        return true
     }
 
     @Synchronized
     private fun saveToDisk(list: List<CallLogEntry>) {
-        try {
-            val jsonArray = JSONArray()
-            for (entry in list) {
-                val obj = JSONObject().apply {
-                    put("id", entry.id)
-                    put("contactName", entry.contactName)
-                    put("phoneNumberOrSource", entry.phoneNumberOrSource)
-                    put("appType", entry.appType)
-                    put("timestamp", entry.timestamp)
-                    put("durationSeconds", entry.durationSeconds)
-                    put("filePath", entry.filePath)
-                    put("fileSize", entry.fileSize)
-                    put("callDirection", entry.callDirection)
-                    put("audioRoute", entry.audioRoute)
-                    put("isBookmarked", entry.isBookmarked)
-                }
-                jsonArray.put(obj)
+        val jsonArray = JSONArray()
+        for (entry in list) {
+            val obj = JSONObject().apply {
+                put("id", entry.id)
+                put("contactName", entry.contactName)
+                put("phoneNumberOrSource", entry.phoneNumberOrSource)
+                put("appType", entry.appType)
+                put("timestamp", entry.timestamp)
+                put("durationSeconds", entry.durationSeconds)
+                put("filePath", entry.filePath)
+                put("fileSize", entry.fileSize)
+                put("callDirection", entry.callDirection)
+                put("audioRoute", entry.audioRoute)
+                put("isBookmarked", entry.isBookmarked)
             }
-            val plainJson = jsonArray.toString(2)
-            val encryptedBytes = VaultEncryptionManager.encryptString(plainJson)
-            logFile.writeBytes(encryptedBytes)
+            jsonArray.put(obj)
+        }
+        val plainJson = jsonArray.toString(2)
+        val encryptedBytes = VaultEncryptionManager.encryptString(plainJson)
+        val atomic = atomicLogFile
+        val output = atomic.startWrite()
+        try {
+            output.write(encryptedBytes)
+            atomic.finishWrite(output)
         } catch (e: Exception) {
-            AppLogger.e("Failed to save call logs: ${e.message}", e)
+            atomic.failWrite(output)
+            throw e
         }
     }
 }

@@ -70,6 +70,12 @@
 
         <!-- Activity to show the user a confirmation dialog before deleting a recording -->
         <activity
+            android:name=".ui.ExportRecordingActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:theme="@style/Theme.AVault" />
+
+        <activity
             android:name=".services.recording.DeleteDialogConfirmationActivity"
             android:screenOrientation="portrait"
             android:theme="@style/Theme.AppCompat.DayNight.Dialog.Alert"

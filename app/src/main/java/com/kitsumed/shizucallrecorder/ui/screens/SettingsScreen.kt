@@ -70,11 +70,8 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.kitsumed.shizucallrecorder.R
 import com.kitsumed.shizucallrecorder.data.AppPreferences
 import com.kitsumed.shizucallrecorder.services.callDetection.CallDetectionMode
-import com.kitsumed.shizucallrecorder.system.PersistentFolderPickerContract
 import com.kitsumed.shizucallrecorder.system.openGithubReportIssue
 import com.kitsumed.shizucallrecorder.system.openGithubWiki
-import com.kitsumed.shizucallrecorder.system.storage.SafHelper
-import com.kitsumed.shizucallrecorder.system.takePersistableFolderPermission
 import com.kitsumed.shizucallrecorder.ui.common.ContactSelectionDialog
 import com.kitsumed.shizucallrecorder.ui.common.FileNameFormatDialog
 import com.kitsumed.shizucallrecorder.ui.common.M3DropdownField
@@ -136,15 +133,6 @@ fun SettingsScreen(
     val contactPickerViewModel: ContactPickerViewModel = viewModel()
     val contactPickerState by contactPickerViewModel.contactPickerState.collectAsState()
 
-    // Folder picker — PersistentFolderPickerContract keeps access alive after a reboot.
-    val folderPickerLauncher = rememberLauncherForActivityResult(PersistentFolderPickerContract()) { uri ->
-        if (uri != null) {
-            context.takePersistableFolderPermission(uri)
-            viewModel.preferences.setRecordingFolderUri(uri)
-        }
-        viewModel.refresh()
-    }
-
     // Export logs picker — creates a new text file and gives us access to write to it, then passes the URI to the viewmodel for writing.
     val exportLogLauncher = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("text/plain")) { uri: Uri? ->
         if (uri != null) {
@@ -157,7 +145,6 @@ fun SettingsScreen(
         updateTrigger = updateTrigger,
         actions = viewModel,
         contactPickerState = contactPickerState,
-        onSelectFolder = { folderPickerLauncher.launch(null) },
         onOpenContactsIncoming = { contactPickerViewModel.openContactPicker(ContactPickerType.INCOMING) },
         onOpenContactsOutgoing = { contactPickerViewModel.openContactPicker(ContactPickerType.OUTGOING) },
         onConfirmContacts = { lookupIDs ->
@@ -179,7 +166,6 @@ fun SettingsScreen(
  * @param updateTrigger          Trigger value to force/detect recomposition when settings change.
  * @param actions                Implementation of [SettingsActions] to handle user interaction.
  * @param contactPickerState     Current state of the contact picker dialog.
- * @param onSelectFolder         Called when the user taps the recording-folder row.
  * @param onOpenContactsIncoming Called to open picker for incoming contacts.
  * @param onOpenContactsOutgoing Called to open picker for outgoing contacts.
  * @param onConfirmContacts      Called when contacts are confirmed from the dialog.
@@ -193,7 +179,6 @@ fun SettingsContent(
     updateTrigger: Int,
     actions: SettingsActions,
     contactPickerState: ContactPickerState?,
-    onSelectFolder: () -> Unit,
     onOpenContactsIncoming: () -> Unit,
     onOpenContactsOutgoing: () -> Unit,
     onConfirmContacts: (Set<String>) -> Unit,
@@ -239,7 +224,7 @@ fun SettingsContent(
                         ) {
                             Icon(
                                 imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                                contentDescription = "Back",
+                                contentDescription = stringResource(R.string.a11y_back),
                                 tint = MaterialTheme.colorScheme.onBackground,
                                 modifier = Modifier.size(20.dp)
                             )
@@ -280,7 +265,6 @@ fun SettingsContent(
                             preferences = preferences,
                             updateTrigger = updateTrigger,
                             actions = actions,
-                            onSelectFolder = onSelectFolder,
                             onOpenContactsIncoming = onOpenContactsIncoming,
                             onOpenContactsOutgoing = onOpenContactsOutgoing
                         )
@@ -455,8 +439,9 @@ private fun VisualSection(preferences: AppPreferences, updateTrigger: Int, actio
                 }
                 eventType = parser.next()
             }
+            parser.close()
         } catch (_: Exception) {
-            options.add(OptionItem("en", "English (Provided as fallback)"))
+            options.add(OptionItem("en", Locale.ENGLISH.getDisplayName(Locale.ENGLISH)))
         }
         options.distinctBy { it.key }
     }
@@ -525,25 +510,29 @@ private fun StorageCleanupSection(
     actions: SettingsActions
 ) {
     val context = LocalContext.current
+    val resources = LocalResources.current
     val coroutineScope = rememberCoroutineScope()
     val isAutoDeleteEnabled = remember(updateTrigger) { preferences.isAutoDeleteEnabled() }
     val autoDeleteDays = remember(updateTrigger) { preferences.getAutoDeleteDays() }
 
-    val retentionOptions = remember {
-        listOf(
-            OptionItem("7", "7 days (1 week)"),
-            OptionItem("14", "14 days (2 weeks)"),
-            OptionItem("30", "30 days (1 month)"),
-            OptionItem("60", "60 days (2 months)"),
-            OptionItem("90", "90 days (3 months)"),
-            OptionItem("180", "180 days (6 months)"),
-            OptionItem("365", "365 days (1 year)")
-        )
-    }
+    val retentionOptions = listOf(
+            OptionItem("7", stringResource(R.string.retention_one_week)),
+            OptionItem("14", stringResource(R.string.retention_two_weeks)),
+            OptionItem("30", stringResource(R.string.retention_one_month)),
+            OptionItem("60", stringResource(R.string.retention_two_months)),
+            OptionItem("90", stringResource(R.string.retention_three_months)),
+            OptionItem("180", stringResource(R.string.retention_six_months)),
+            OptionItem("365", stringResource(R.string.retention_one_year))
+    )
 
-    SettingsSection(title = "Storage & Auto-Cleanup") {
+    SettingsSection(title = stringResource(R.string.settings_storage_cleanup)) {
+        ListItem(
+            headlineContent = { Text(stringResource(R.string.settings_private_vault)) },
+            supportingContent = { Text(stringResource(R.string.settings_private_vault_description)) },
+            leadingContent = { Icon(Icons.Default.Lock, contentDescription = null) }
+        )
         ToggleListItem(
-            label = "Auto-delete old conversations",
+            label = stringResource(R.string.settings_auto_delete_conversations),
             checked = isAutoDeleteEnabled,
             onCheckedChange = { actions.setAutoDeleteEnabled(it) }
         )
@@ -555,7 +544,7 @@ private fun StorageCleanupSection(
         ) {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 M3DropdownField(
-                    label = "Keep conversations for",
+                    label = stringResource(R.string.settings_retention_period),
                     selected = retentionOptions.find { it.key == autoDeleteDays.toString() } ?: retentionOptions[2],
                     options = retentionOptions,
                     onOptionSelected = {
@@ -584,7 +573,7 @@ private fun StorageCleanupSection(
                         )
                         Spacer(modifier = Modifier.width(12.dp))
                         Text(
-                            text = "Tip: When this mode is active, tap the bookmark icon on any conversation in the Calls tab to keep it forever. Bookmarked calls are completely exempt from auto-deletion.",
+                            text = stringResource(R.string.settings_retention_tip),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -594,8 +583,8 @@ private fun StorageCleanupSection(
                 var isCleaningUp by remember { mutableStateOf(false) }
 
                 ListItem(
-                    headlineContent = { Text("Run Auto-Cleanup Now") },
-                    supportingContent = { Text("Immediately delete non-bookmarked recordings older than $autoDeleteDays days") },
+                    headlineContent = { Text(stringResource(R.string.settings_cleanup_now)) },
+                    supportingContent = { Text(stringResource(R.string.settings_cleanup_description, autoDeleteDays)) },
                     leadingContent = {
                         Icon(
                             imageVector = Icons.Default.DeleteSweep,
@@ -611,20 +600,27 @@ private fun StorageCleanupSection(
                                 onClick = {
                                     isCleaningUp = true
                                     coroutineScope.launch {
-                                        val repository = CallLogRepository.getInstance(context)
-                                        val purgedCount = withContext(Dispatchers.IO) {
-                                            repository.purgeExpiredRecordings(autoDeleteDays)
-                                        }
-                                        isCleaningUp = false
-                                        if (purgedCount > 0) {
-                                            Toast.makeText(context, "Cleaned up $purgedCount old recordings", Toast.LENGTH_SHORT).show()
-                                        } else {
-                                            Toast.makeText(context, "No recordings older than $autoDeleteDays days found", Toast.LENGTH_SHORT).show()
+                                        try {
+                                            val purgedCount = withContext(Dispatchers.IO) {
+                                                CallLogRepository.getInstance(context).purgeExpiredRecordings(autoDeleteDays)
+                                            }
+                                            val message = if (purgedCount > 0) {
+                                                resources.getString(R.string.settings_cleanup_result, purgedCount)
+                                            } else {
+                                                resources.getString(R.string.settings_cleanup_empty, autoDeleteDays)
+                                            }
+                                            Toast.makeText(context, message, Toast.LENGTH_SHORT).show()
+                                        } catch (cancelled: kotlinx.coroutines.CancellationException) {
+                                            throw cancelled
+                                        } catch (_: Exception) {
+                                            Toast.makeText(context, resources.getString(R.string.recording_unexpected_error), Toast.LENGTH_LONG).show()
+                                        } finally {
+                                            isCleaningUp = false
                                         }
                                     }
                                 }
                             ) {
-                                Text("Clean")
+                                Text(stringResource(R.string.settings_cleanup_action))
                             }
                         }
                     },
@@ -638,6 +634,7 @@ private fun StorageCleanupSection(
 @Composable
 private fun SecuritySection(preferences: AppPreferences, updateTrigger: Int, actions: SettingsActions) {
     val context = LocalContext.current
+    val resources = LocalResources.current
     val coroutineScope = rememberCoroutineScope()
 
     val isAppLockEnabled = remember(updateTrigger) { preferences.isAppLockEnabled() }
@@ -647,27 +644,31 @@ private fun SecuritySection(preferences: AppPreferences, updateTrigger: Int, act
     var currentHasPin by remember(updateTrigger) { mutableStateOf(AppLockManager.hasPin(context)) }
 
     var showPinDialog by remember { mutableStateOf(false) }
+    var enableLockAfterPin by remember { mutableStateOf(false) }
+    var disableBiometricsAfterPin by remember { mutableStateOf(false) }
 
     val autoManageShizuku = remember(updateTrigger) { preferences.isShizukuAutoManageEnabled() }
     val shizukuStartOnRecord = remember(updateTrigger) { preferences.isShizukuStartOnRecordEnabled() }
     val shizukuKeepAlive = remember(updateTrigger) { preferences.isShizukuKeepAliveEnabled() }
     val shizukuAuthKey = remember(updateTrigger) { preferences.getShizukuAuthKey() }
 
-    SettingsSection(title = "Security and App Lock") {
+    SettingsSection(title = stringResource(R.string.settings_security_lock)) {
         // App Lock Toggle
         ToggleListItem(
-            label           = "App Lock Protection",
+            label           = stringResource(R.string.settings_app_lock),
             checked         = isAppLockEnabled,
             onCheckedChange = { enabled ->
-                actions.setAppLockEnabled(enabled)
-                if (enabled) {
-                    AppLockManager.unlock()
-                    if (!currentHasPin) {
-                        showPinDialog = true
-                    }
+                val canUseBiometrics = isBiometricEnabled && AppLockManager.canAuthenticateBiometrics(context)
+                if (enabled && !currentHasPin && !canUseBiometrics) {
+                    // Commit the protection switch only after a usable credential exists.
+                    enableLockAfterPin = true
+                    showPinDialog = true
+                } else {
+                    actions.setAppLockEnabled(enabled)
+                    if (enabled) AppLockManager.unlock()
                 }
             },
-            description     = "Require authentication to open AVault and view conversations"
+            description     = stringResource(R.string.settings_app_lock_description)
         )
 
         AnimatedVisibility(
@@ -677,10 +678,17 @@ private fun SecuritySection(preferences: AppPreferences, updateTrigger: Int, act
         ) {
             Column {
                 ToggleListItem(
-                    label           = "Biometric and Screen Lock",
+                    label           = stringResource(R.string.settings_biometric_lock),
                     checked         = isBiometricEnabled,
-                    onCheckedChange = { actions.setBiometricLockEnabled(it) },
-                    description     = "Unlock using Fingerprint, Face, or Device Passcode"
+                    onCheckedChange = { enabled ->
+                        if (!enabled && !currentHasPin) {
+                            disableBiometricsAfterPin = true
+                            showPinDialog = true
+                        } else {
+                            actions.setBiometricLockEnabled(enabled)
+                        }
+                    },
+                    description     = stringResource(R.string.settings_biometric_lock_description)
                 )
 
                 // PIN Configuration Row
@@ -694,12 +702,12 @@ private fun SecuritySection(preferences: AppPreferences, updateTrigger: Int, act
                 ) {
                     Column(modifier = Modifier.weight(1f)) {
                         Text(
-                            text = "App PIN Code",
+                            text = stringResource(R.string.settings_app_pin),
                             style = MaterialTheme.typography.bodyLarge,
                             fontWeight = FontWeight.Medium
                         )
                         Text(
-                            text = if (currentHasPin) "4-digit PIN is configured (tap to change)" else "Set a dedicated 4-digit PIN for AVault",
+                            text = if (currentHasPin) stringResource(R.string.settings_app_pin_configured) else stringResource(R.string.settings_app_pin_description),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -712,20 +720,20 @@ private fun SecuritySection(preferences: AppPreferences, updateTrigger: Int, act
                 }
 
                 ToggleListItem(
-                    label           = "Hide in App Switcher",
+                    label           = stringResource(R.string.settings_hide_recents),
                     checked         = isHideRecentsEnabled,
                     onCheckedChange = { actions.setHideRecentsContentEnabled(it) },
-                    description     = "Blanks app preview in Multitask to keep conversations private"
+                    description     = stringResource(R.string.settings_hide_recents_description)
                 )
             }
         }
 
         // Encryption Section
         ToggleListItem(
-            label           = "AES-256 Audio Encryption",
+            label           = stringResource(R.string.settings_audio_encryption),
             checked         = isEncryptionEnabled,
             onCheckedChange = { actions.setEncryptionEnabled(it) },
-            description     = "Hardware-backed Keystore encryption for all conversations on disk"
+            description     = stringResource(R.string.settings_audio_encryption_description)
         )
 
         Row(
@@ -733,11 +741,11 @@ private fun SecuritySection(preferences: AppPreferences, updateTrigger: Int, act
                 .fillMaxWidth()
                 .clickable {
                     coroutineScope.launch {
-                        Toast.makeText(context, "Securing conversations...", Toast.LENGTH_SHORT).show()
+                        Toast.makeText(context, resources.getString(R.string.settings_encrypt_progress), Toast.LENGTH_SHORT).show()
                         val count = withContext(Dispatchers.IO) {
                             VaultEncryptionManager.encryptExistingRecordings(context)
                         }
-                        Toast.makeText(context, "Encryption complete: $count files secured", Toast.LENGTH_SHORT).show()
+                        Toast.makeText(context, resources.getString(R.string.settings_encrypt_result, count), Toast.LENGTH_SHORT).show()
                     }
                 }
                 .padding(horizontal = 16.dp, vertical = 12.dp),
@@ -746,13 +754,13 @@ private fun SecuritySection(preferences: AppPreferences, updateTrigger: Int, act
         ) {
             Column(modifier = Modifier.weight(1f)) {
                 Text(
-                    text = "Encrypt All Conversations Now",
+                    text = stringResource(R.string.settings_encrypt_existing),
                     style = MaterialTheme.typography.bodyLarge,
                     fontWeight = FontWeight.Medium,
                     color = Color(0xFF5390F5)
                 )
                 Text(
-                    text = "Encrypts existing audio files on storage into .vault format",
+                    text = stringResource(R.string.settings_encrypt_existing_description),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -843,26 +851,38 @@ private fun SecuritySection(preferences: AppPreferences, updateTrigger: Int, act
         var pinError by remember { mutableStateOf("") }
 
         AlertDialog(
-            onDismissRequest = { showPinDialog = false },
-            title = { Text("Set 4-Digit App PIN") },
+            onDismissRequest = {
+                showPinDialog = false
+                enableLockAfterPin = false
+                disableBiometricsAfterPin = false
+            },
+            title = { Text(stringResource(R.string.pin_setup_title)) },
             text = {
                 Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                     Text(
-                        text = "Enter a 4-digit numeric PIN to unlock AVault:",
+                        text = stringResource(R.string.pin_setup_description),
                         style = MaterialTheme.typography.bodyMedium
                     )
                     OutlinedTextField(
                         value = pinInput,
-                        onValueChange = { if (it.length <= 4 && it.all { c -> c.isDigit() }) pinInput = it },
-                        label = { Text("4-digit PIN") },
+                        onValueChange = { input ->
+                            if (input.length <= 4 && input.all { it.isDigit() }) {
+                                pinInput = input.map { it.digitToInt().digitToChar() }.joinToString("")
+                            }
+                        },
+                        label = { Text(stringResource(R.string.pin_label)) },
                         singleLine = true,
                         visualTransformation = PasswordVisualTransformation(),
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.NumberPassword)
                     )
                     OutlinedTextField(
                         value = confirmPinInput,
-                        onValueChange = { if (it.length <= 4 && it.all { c -> c.isDigit() }) confirmPinInput = it },
-                        label = { Text("Confirm PIN") },
+                        onValueChange = { input ->
+                            if (input.length <= 4 && input.all { it.isDigit() }) {
+                                confirmPinInput = input.map { it.digitToInt().digitToChar() }.joinToString("")
+                            }
+                        },
+                        label = { Text(stringResource(R.string.pin_confirm_label)) },
                         singleLine = true,
                         visualTransformation = PasswordVisualTransformation(),
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.NumberPassword)
@@ -875,22 +895,33 @@ private fun SecuritySection(preferences: AppPreferences, updateTrigger: Int, act
             confirmButton = {
                 TextButton(onClick = {
                     if (pinInput.length != 4) {
-                        pinError = "PIN must be exactly 4 digits"
+                        pinError = resources.getString(R.string.pin_error_length)
                     } else if (pinInput != confirmPinInput) {
-                        pinError = "PINs do not match"
+                        pinError = resources.getString(R.string.pin_error_mismatch)
                     } else {
                         AppLockManager.setPin(context, pinInput)
                         currentHasPin = true
-                        Toast.makeText(context, "App PIN saved", Toast.LENGTH_SHORT).show()
+                        if (enableLockAfterPin) {
+                            actions.setAppLockEnabled(true)
+                            AppLockManager.unlock()
+                        }
+                        if (disableBiometricsAfterPin) actions.setBiometricLockEnabled(false)
+                        enableLockAfterPin = false
+                        disableBiometricsAfterPin = false
+                        Toast.makeText(context, resources.getString(R.string.pin_saved), Toast.LENGTH_SHORT).show()
                         showPinDialog = false
                     }
                 }) {
-                    Text("Save")
+                    Text(stringResource(R.string.general_save))
                 }
             },
             dismissButton = {
-                TextButton(onClick = { showPinDialog = false }) {
-                    Text("Cancel")
+                TextButton(onClick = {
+                    showPinDialog = false
+                    enableLockAfterPin = false
+                    disableBiometricsAfterPin = false
+                }) {
+                    Text(stringResource(R.string.general_cancel))
                 }
             }
         )
@@ -902,8 +933,6 @@ private fun SecuritySection(preferences: AppPreferences, updateTrigger: Int, act
  * @param preferences              The [AppPreferences] instance to read data from.
  * @param updateTrigger          Trigger value to force recomposition when settings change.
  * @param actions                Implementation of [SettingsActions] to handle user interaction.
- * @param onSelectFolder         Called when the user taps the recording-folder row; opens the SAF picker
- *                               whose launcher lives in AppNavigation.
  * @param onOpenContactsIncoming Called when the user wants to pick incoming contacts to ignore;
  *                               opens the [ContactSelectionDialog] via [ContactPickerViewModel].
  * @param onOpenContactsOutgoing Called when the user wants to pick outgoing contacts to ignore;
@@ -914,19 +943,18 @@ private fun RecordingSection(
     preferences: AppPreferences,
     updateTrigger: Int,
     actions: SettingsActions,
-    onSelectFolder: () -> Unit,
     onOpenContactsIncoming: () -> Unit,
     onOpenContactsOutgoing: () -> Unit
 ) {
     val context = LocalContext.current
     
     // Evaluate these here so they are fetched on every recomposition.
-    val recordingFolderLabel = remember(updateTrigger) { SafHelper.getFolderDisplayNameOrNull(context, preferences.getRecordingFolderUri()) }
     val callDetectionMode = remember(updateTrigger) { preferences.getCallDetectionMode() }
     val recordThirdPartyCalls = remember(updateTrigger) { preferences.isRecordThirdPartyCallsEnabled() }
     val fileNameFormat = remember(updateTrigger) { preferences.getFileNameTemplate() }
     val postRecordingFileNotifications = remember(updateTrigger) { preferences.isPostRecordingFileActionsNotificationEnabled() }
     val isVibrationEnabled = remember(updateTrigger) { preferences.isVibrationEnabled() }
+    val manualRecordingStart = remember(updateTrigger) { preferences.isManualRecordingStartEnabled() }
     val autoRecordIncoming = remember(updateTrigger) { preferences.isAutoRecordIncomingEnabled() }
     val autoRecordOutgoing = remember(updateTrigger) { preferences.isAutoRecordOutgoingEnabled() }
     val ignoreAnonymousIncoming = remember(updateTrigger) { preferences.isIgnoreAnonymousIncomingEnabled() }
@@ -1008,12 +1036,19 @@ private fun RecordingSection(
         HorizontalDivider(modifier = Modifier.padding(horizontal = 16.dp), thickness = 0.5.dp)
 
         ToggleListItem(
+            label = stringResource(R.string.settings_manual_recording_start),
+            description = stringResource(R.string.settings_manual_recording_start_description),
+            checked = manualRecordingStart,
+            onCheckedChange = actions::setManualRecordingStart
+        )
+        ToggleListItem(
             label           = stringResource(R.string.settings_auto_record_incoming),
-            checked         = autoRecordIncoming,
-            onCheckedChange = { actions.setAutoRecordIncoming(it) }
+            checked         = autoRecordIncoming && !manualRecordingStart,
+            onCheckedChange = { actions.setAutoRecordIncoming(it) },
+            enabled         = !manualRecordingStart
         )
         AnimatedVisibility(
-            visible = autoRecordIncoming,
+            visible = autoRecordIncoming && !manualRecordingStart,
             enter = fadeIn(animationSpec = tween(durationMillis = 500)) +
                     expandVertically(
                         animationSpec = spring(
@@ -1054,11 +1089,12 @@ private fun RecordingSection(
 
         ToggleListItem(
             label           = stringResource(R.string.settings_auto_record_outgoing),
-            checked         = autoRecordOutgoing,
-            onCheckedChange = { actions.setAutoRecordOutgoing(it) }
+            checked         = autoRecordOutgoing && !manualRecordingStart,
+            onCheckedChange = { actions.setAutoRecordOutgoing(it) },
+            enabled         = !manualRecordingStart
         )
         AnimatedVisibility(
-            visible = autoRecordOutgoing,
+            visible = autoRecordOutgoing && !manualRecordingStart,
             enter = fadeIn(animationSpec = tween(durationMillis = 500)) +
                     expandVertically(
                         animationSpec = spring(
@@ -1567,6 +1603,7 @@ private fun SettingsScreenPreview() {
         val mockContext = LocalContext.current
         val dummyPreferences = AppPreferences(mockContext)
         val dummyActions = object : SettingsActions {
+            override fun setManualRecordingStart(enabled: Boolean) {}
             override fun setAutoRecordIncoming(enabled: Boolean) {}
             override fun setAutoRecordOutgoing(enabled: Boolean) {}
             override fun setVibrationEnabled(enabled: Boolean) {}
@@ -1615,7 +1652,6 @@ private fun SettingsScreenPreview() {
             updateTrigger = 0,
             actions = dummyActions,
             contactPickerState = null,
-            onSelectFolder = {},
             onOpenContactsIncoming = {},
             onOpenContactsOutgoing = {},
             onConfirmContacts = {},

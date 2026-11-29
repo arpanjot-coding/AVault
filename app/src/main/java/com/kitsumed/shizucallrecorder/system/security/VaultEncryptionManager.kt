@@ -12,6 +12,7 @@ import android.content.Context
 import android.security.keystore.KeyGenParameterSpec
 import android.security.keystore.KeyProperties
 import com.kitsumed.shizucallrecorder.data.call.CallLogRepository
+import com.kitsumed.shizucallrecorder.data.AppPreferences
 import com.kitsumed.shizucallrecorder.system.storage.HierarchicalStorageManager
 import com.kitsumed.shizucallrecorder.utils.AppLogger
 import java.io.File
@@ -20,6 +21,7 @@ import java.io.FileOutputStream
 import java.security.KeyStore
 import java.security.SecureRandom
 import java.util.Arrays
+import java.util.UUID
 import javax.crypto.Cipher
 import javax.crypto.KeyGenerator
 import javax.crypto.SecretKey
@@ -43,6 +45,7 @@ object VaultEncryptionManager {
     const val VAULT_EXTENSION = "vault"
 
     private val secureRandom = SecureRandom()
+    private val migrationLock = Any()
 
     @Synchronized
     private fun getOrCreateSecretKey(): SecretKey {
@@ -152,7 +155,9 @@ object VaultEncryptionManager {
     fun encryptFile(sourceFile: File, destinationFile: File): Boolean {
         if (!sourceFile.exists() || sourceFile.length() == 0L) return false
 
-        val tempDest = File(destinationFile.parentFile, "${destinationFile.name}.tmp")
+        if (sourceFile.canonicalFile == destinationFile.canonicalFile) return false
+        destinationFile.parentFile?.mkdirs()
+        val tempDest = File(destinationFile.parentFile, "${destinationFile.name}.${UUID.randomUUID()}.tmp")
         val buffer = ByteArray(16 * 1024)
         return try {
             val key = getOrCreateSecretKey()
@@ -179,13 +184,14 @@ object VaultEncryptionManager {
                     if (finalBytes != null && finalBytes.isNotEmpty()) {
                         output.write(finalBytes)
                     }
+                    output.fd.sync()
                 }
             }
 
             if (tempDest.exists() && tempDest.length() > MAGIC_HEADER.size + IV_SIZE) {
-                if (destinationFile.exists()) destinationFile.delete()
-                tempDest.renameTo(destinationFile)
-                true
+                // rename is the commit point; never delete the previous destination first.
+                check(tempDest.renameTo(destinationFile)) { "Cannot commit encrypted recording" }
+                destinationFile.isFile
             } else {
                 tempDest.delete()
                 false
@@ -205,7 +211,8 @@ object VaultEncryptionManager {
     fun decryptFile(vaultFile: File, destinationFile: File): Boolean {
         if (!isEncrypted(vaultFile)) return false
 
-        val tempDest = File(destinationFile.parentFile, "${destinationFile.name}.tmp")
+        if (vaultFile.canonicalFile == destinationFile.canonicalFile) return false
+        val tempDest = File(destinationFile.parentFile, "${destinationFile.name}.${UUID.randomUUID()}.tmp")
         val buffer = ByteArray(16 * 1024)
         return try {
             val key = getOrCreateSecretKey()
@@ -238,13 +245,13 @@ object VaultEncryptionManager {
                     if (finalBytes != null && finalBytes.isNotEmpty()) {
                         output.write(finalBytes)
                     }
+                    output.fd.sync()
                 }
             }
 
             if (tempDest.exists() && tempDest.length() > 0) {
-                if (destinationFile.exists()) destinationFile.delete()
-                tempDest.renameTo(destinationFile)
-                true
+                check(tempDest.renameTo(destinationFile)) { "Cannot commit decrypted recording" }
+                destinationFile.isFile
             } else {
                 tempDest.delete()
                 false
@@ -301,54 +308,34 @@ object VaultEncryptionManager {
      * Scans storage for existing unencrypted recordings, encrypts them into .vault files,
      * securely removes the plain audio, and updates the repository.
      */
-    fun encryptExistingRecordings(context: Context): Int {
+    fun encryptExistingRecordings(context: Context): Int = synchronized(migrationLock) {
+        // Do not synchronize this entire migration on the key manager monitor.
+        // Repository writes acquire the repository lock before obtaining a key;
+        // sharing that monitor here would invert the lock order and deadlock.
         ensureNoMediaFile(context)
         var encryptedCount = 0
         try {
             val baseDir = HierarchicalStorageManager.getBaseRecordingsDirectory(context)
             val repository = CallLogRepository.getInstance(context)
-            val entries = repository.getAll().toMutableList()
-            var repositoryUpdated = false
-
-            fun processDirectory(dir: File) {
-                val files = dir.listFiles() ?: return
-                for (file in files) {
-                    if (file.isDirectory) {
-                        processDirectory(file)
-                    } else if (file.isFile) {
-                        val ext = file.extension.lowercase()
-                        if (ext in listOf("ogg", "m4a", "wav", "mp3", "aac", "opus") && !isEncrypted(file)) {
-                            val vaultTarget = File(file.parentFile, "${file.nameWithoutExtension}.$VAULT_EXTENSION")
-                            if (encryptFile(file, vaultTarget)) {
-                                val oldPath = file.absolutePath
-                                val newPath = vaultTarget.absolutePath
-                                file.delete()
-                                encryptedCount++
-
-                                // Update repository matching path
-                                for (i in entries.indices) {
-                                    if (entries[i].filePath == oldPath) {
-                                        entries[i] = entries[i].copy(
-                                            filePath = newPath,
-                                            fileSize = vaultTarget.length()
-                                        )
-                                        repositoryUpdated = true
-                                    }
-                                }
-                            }
-                        }
+            // Only indexed, finished recordings are eligible. Scanning directories can
+            // encrypt/delete a file while the remote codec is still writing to it.
+            for (entry in repository.getAll()) {
+                val file = entry.getEffectiveFile()
+                if (!file.isFile || isEncrypted(file) || file.extension == VAULT_EXTENSION) continue
+                val migrationDir = File(baseDir, "Migrated").apply { mkdirs() }
+                val vaultTarget = File(migrationDir, "${UUID.randomUUID()}_${file.name}.$VAULT_EXTENSION")
+                if (encryptFile(file, vaultTarget)) {
+                    if (repository.replaceRecordingFile(entry.id, entry.filePath, vaultTarget)) {
+                        if (file.delete()) encryptedCount++
+                        else AppLogger.w("Encrypted copy saved, but original audio could not be removed")
+                    } else {
+                        vaultTarget.delete()
                     }
                 }
-            }
-
-            processDirectory(baseDir)
-
-            if (repositoryUpdated) {
-                repository.refresh()
             }
         } catch (e: Exception) {
             AppLogger.e("Batch encryption of recordings encountered an error", e)
         }
-        return encryptedCount
+        encryptedCount
     }
 }

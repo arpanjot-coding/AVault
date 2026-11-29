@@ -9,10 +9,12 @@
 package com.kitsumed.shizucallrecorder.system.security
 
 import android.content.Context
+import android.os.SystemClock
 import androidx.appcompat.app.AppCompatActivity
 import androidx.biometric.BiometricManager
 import androidx.biometric.BiometricPrompt
 import androidx.core.content.ContextCompat
+import com.kitsumed.shizucallrecorder.R
 import com.kitsumed.shizucallrecorder.data.AppPreferences
 import com.kitsumed.shizucallrecorder.utils.AppLogger
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -42,6 +44,9 @@ object AppLockManager {
     }
 
     fun unlock() {
+        // Device-credential authentication may return through onResume. Do not
+        // immediately relock a successful authentication using an earlier pause.
+        lastBackgroundTimeMs = 0L
         _isUnlocked.value = true
     }
 
@@ -50,7 +55,7 @@ object AppLockManager {
     }
 
     fun onAppBackgrounded() {
-        lastBackgroundTimeMs = System.currentTimeMillis()
+        lastBackgroundTimeMs = SystemClock.elapsedRealtime()
     }
 
     fun onAppForegrounded(context: Context) {
@@ -61,7 +66,8 @@ object AppLockManager {
         }
 
         val timeoutSeconds = prefs.getAutoLockTimeoutSeconds()
-        val elapsedMillis = System.currentTimeMillis() - lastBackgroundTimeMs
+        if (lastBackgroundTimeMs == 0L) return
+        val elapsedMillis = SystemClock.elapsedRealtime() - lastBackgroundTimeMs
         if (timeoutSeconds == 0 || elapsedMillis > (timeoutSeconds * 1000L)) {
             _isUnlocked.value = false
         }
@@ -81,6 +87,7 @@ object AppLockManager {
             prefs.resetLockout()
             return
         }
+        require(pin.length == 4 && pin.all { it in '0'..'9' }) { "PIN must contain four digits" }
 
         val salt = ByteArray(16).also { SecureRandom().nextBytes(it) }
         val saltHex = bytesToHex(salt)
@@ -117,10 +124,8 @@ object AppLockManager {
         val storedHash = prefs.getAppLockPinHash()
         val storedSalt = prefs.getAppLockPinSalt()
 
-        if (storedHash.isEmpty()) {
-            prefs.resetLockout()
-            return true
-        }
+        if (storedHash.isEmpty() || pin.length != 4 || pin.any { it !in '0'..'9' }) return false
+        if (storedSalt.length != 32 || storedSalt.any { it.digitToIntOrNull(16) == null }) return false
 
         // Try PBKDF2 verification first
         var isMatch = false
@@ -207,8 +212,8 @@ object AppLockManager {
 
     fun authenticateWithBiometrics(
         activity: AppCompatActivity,
-        title: String = "Unlock AVault",
-        subtitle: String = "Confirm identity to access saved conversations",
+        title: String? = null,
+        subtitle: String? = null,
         onSuccess: () -> Unit,
         onError: (String) -> Unit = {}
     ) {
@@ -217,8 +222,8 @@ object AppLockManager {
                 BiometricManager.Authenticators.DEVICE_CREDENTIAL
 
         val promptInfo = BiometricPrompt.PromptInfo.Builder()
-            .setTitle(title)
-            .setSubtitle(subtitle)
+            .setTitle(title ?: activity.getString(R.string.biometric_prompt_title))
+            .setSubtitle(subtitle ?: activity.getString(R.string.biometric_prompt_subtitle))
             .setAllowedAuthenticators(authenticators)
             .build()
 
@@ -229,7 +234,7 @@ object AppLockManager {
                 override fun onAuthenticationSucceeded(result: BiometricPrompt.AuthenticationResult) {
                     super.onAuthenticationSucceeded(result)
                     AppPreferences(activity).resetLockout()
-                    _isUnlocked.value = true
+                    unlock()
                     onSuccess()
                 }
 
@@ -241,7 +246,7 @@ object AppLockManager {
 
                 override fun onAuthenticationFailed() {
                     super.onAuthenticationFailed()
-                    onError("Authentication failed")
+                    onError(activity.getString(R.string.biometric_authentication_failed))
                 }
             }
         )
@@ -250,7 +255,7 @@ object AppLockManager {
             prompt.authenticate(promptInfo)
         } catch (e: Exception) {
             AppLogger.e("Failed to trigger BiometricPrompt: ${e.message}", e)
-            onError(e.message ?: "Authentication error")
+            onError(activity.getString(R.string.biometric_authentication_error))
         }
     }
 }

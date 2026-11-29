@@ -65,8 +65,9 @@ android {
         minSdk = 30
         targetSdk = 37
         // Keep theses two values hard-coded here and update them per version. (To keep F-Droid compatibility since their parser is very basic)
-        versionCode = 22
-        versionName = "2.0.2"
+        versionCode = 23
+        versionName = "2.1.0"
+        testInstrumentationRunner = "com.kitsumed.shizucallrecorder.RegressionInstrumentation"
     }
     signingConfigs {
         // Signing config for CI environments.
@@ -174,6 +175,8 @@ aboutLibraries {
 }
 
 dependencies {
+    // Pure Java MP3 encoder; the Android-specific adapter uses only its codec core.
+    implementation("io.github.raphimc:jump3r:1.0.6")
     // AndroidX Core & Lifecycle
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.documentfile)

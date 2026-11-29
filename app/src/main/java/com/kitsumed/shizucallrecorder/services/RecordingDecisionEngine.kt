@@ -21,6 +21,10 @@ import com.kitsumed.shizucallrecorder.system.permissions.PermissionChecks
 import com.kitsumed.shizucallrecorder.utils.AppLogger
 import com.kitsumed.shizucallrecorder.utils.PhoneNumberManager
 import com.kitsumed.shizucallrecorder.utils.SponsorNotificationHelper
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.ensureActive
+import kotlinx.coroutines.withContext
 
 /**
  * RecordingDecisionEngine is responsible for making autonomous decisions about call recording.
@@ -83,10 +87,15 @@ class RecordingDecisionEngine private constructor(context: Context) {
         AppLogger.d( "Enriched call data: BestNumber=${enrichedData.getBestNumber()}, crossCountry=${enrichedData.isCrossCountry}")
 
         // Step 2: Evaluate recording decision
-        val shouldAutoRecord = shouldAutoRecord(enrichedData)
+        val shouldAutoRecord = withContext(Dispatchers.IO) {
+            !appPreferences.isManualRecordingStartEnabled() && shouldAutoRecord(enrichedData)
+        }
         AppLogger.i( "Recording decision for ${enrichedData.direction} call is: shouldAutoRecord=$shouldAutoRecord")
 
         // Step 3: Fire appropriate Intent
+        // A hangup cancels the decision job. Do not dispatch a late recording
+        // after contact lookup or number enrichment has completed.
+        currentCoroutineContext().ensureActive()
         return fireRecordingServiceIntent(enrichedData, shouldAutoRecord)
     }
 
@@ -99,8 +108,9 @@ class RecordingDecisionEngine private constructor(context: Context) {
         val intent = Intent(appContext, RecordingForegroundService::class.java).apply {
             action = RecordingForegroundService.ACTION_STOP_RECORDING
         }
-        appContext.startService(intent)
-        checkAndTriggerSupportNotification();
+        runCatching { appContext.startService(intent) }
+            .onFailure { AppLogger.w("Could not deliver recording stop intent", it) }
+        checkAndTriggerSupportNotification()
     }
 
     /**

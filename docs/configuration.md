@@ -3,6 +3,16 @@
 
 This guide covers setup, permissions, security settings, and storage retention options for **AVault**.
 
+## Recording start and export in 2.1.0
+
+Enable **Start recordings manually** in Recording settings to receive a **Start** notification during a call. No audio is captured until you tap Start. Pause and Resume remain available, and hanging up saves the recording. Skipped calls create no recording.
+
+New recordings use AVault's private app storage. Existing indexed recordings remain accessible. Uninstalling AVault or clearing app data removes private recordings and their encryption keys.
+
+Open a recording's options and choose **Export audio**, then select **Original audio**, **MP3**, or **WAV**. Original preserves the recorded bytes and quality; MP3 is widely compatible; WAV is uncompressed and larger. Choose **Share** or **Save file**. Exported audio is unencrypted and is controlled by the destination app or folder.
+
+Under Visual settings, **Language** supports the same 20 languages as the website, including Arabic, Persian and Urdu with right-to-left layouts. Language changes also apply to recording notifications.
+
 ---
 
 ## 1. System Integration & Permissions

@@ -1,0 +1,13 @@
+<!-- Legacy locales retain English fallback; CI validates all 20 completed app languages. -->
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+
+    <string name="recording_finalizing_title">Saving recording</string>
+
+    <string name="recording_finalizing_message">Finishing audio and securing your vault…</string>
+
+    <string name="recording_encryption_failed">This recording could not be encrypted. Its audio remains in the private app folder. Try securing it again in Settings.</string>
+
+    <string name="recording_save_failed">The recording could not be added to your library. Its audio has been kept in the private app folder.</string>
+
+</resources>
+

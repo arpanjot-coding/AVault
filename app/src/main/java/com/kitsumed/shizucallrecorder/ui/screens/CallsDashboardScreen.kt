@@ -35,6 +35,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
@@ -42,7 +43,14 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.core.content.FileProvider
+import com.kitsumed.shizucallrecorder.R
+import com.kitsumed.shizucallrecorder.ui.ExportRecordingActivity
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.ensureActive
 import com.kitsumed.shizucallrecorder.data.call.CallLogEntry
 import com.kitsumed.shizucallrecorder.data.call.CallLogRepository
 import com.kitsumed.shizucallrecorder.integrations.shizuku.ShizukuConnectionManager
@@ -61,6 +69,7 @@ fun CallsDashboardScreen(
     modifier: Modifier = Modifier
 ) {
     val context = LocalContext.current
+    val resources = LocalResources.current
     val appPreferences = remember { com.kitsumed.shizucallrecorder.data.AppPreferences(context) }
     var isAutoDeleteEnabled by remember { mutableStateOf(appPreferences.isAutoDeleteEnabled()) }
 
@@ -84,15 +93,24 @@ fun CallsDashboardScreen(
     }
 
     var deleteTargetEntry by remember { mutableStateOf<CallLogEntry?>(null) }
+    var deleting by remember { mutableStateOf(false) }
+    var bookmarkMutations by remember { mutableStateOf(setOf<String>()) }
     var currentlyPlayingEntry by remember { mutableStateOf<CallLogEntry?>(null) }
     var isPlaying by remember { mutableStateOf(false) }
     var currentPositionMs by remember { mutableIntStateOf(0) }
     var totalDurationMs by remember { mutableIntStateOf(0) }
 
     val mediaPlayer = remember { MediaPlayer() }
+    val playbackScope = rememberCoroutineScope()
+    var playbackJob by remember { mutableStateOf<Job?>(null) }
+    var playbackGeneration by remember { mutableIntStateOf(0) }
+    var isPreparing by remember { mutableStateOf(false) }
+    var playbackTempFile by remember { mutableStateOf<File?>(null) }
 
     DisposableEffect(Unit) {
         onDispose {
+            playbackGeneration++
+            playbackJob?.cancel()
             try {
                 if (mediaPlayer.isPlaying) mediaPlayer.stop()
                 mediaPlayer.release()
@@ -114,51 +132,98 @@ fun CallsDashboardScreen(
 
     fun playAudio(entry: CallLogEntry) {
         try {
-            val file = entry.getEffectiveFile()
-            if (!file.exists()) {
-                Toast.makeText(context, "Audio file not found on disk", Toast.LENGTH_SHORT).show()
+            if (currentlyPlayingEntry?.id == entry.id && !isPreparing) {
+                if (isPlaying) mediaPlayer.pause() else mediaPlayer.start()
+                isPlaying = !isPlaying
                 return
             }
-            if (currentlyPlayingEntry?.id == entry.id && isPlaying) {
-                mediaPlayer.pause()
-                isPlaying = false
-                return
-            }
-            if (currentlyPlayingEntry?.id == entry.id && !isPlaying) {
-                mediaPlayer.start()
-                isPlaying = true
-                return
-            }
-
+            playbackJob?.cancel()
+            val generation = ++playbackGeneration
             mediaPlayer.reset()
-            val playbackFile = if (com.kitsumed.shizucallrecorder.system.security.VaultEncryptionManager.isEncrypted(file) || file.extension == com.kitsumed.shizucallrecorder.system.security.VaultEncryptionManager.VAULT_EXTENSION) {
-                com.kitsumed.shizucallrecorder.system.security.VaultEncryptionManager.decryptToTempPlaybackFile(context, file) ?: file
-            } else {
-                file
+            playbackTempFile?.delete()
+            playbackTempFile = null
+            currentlyPlayingEntry = null
+            isPlaying = false
+            isPreparing = true
+            playbackJob = playbackScope.launch {
+                var ownedPlayback: File? = null
+                try {
+                    val file = entry.getEffectiveFile()
+                    val playbackFile = withContext(Dispatchers.IO) {
+                        check(file.isFile) { "Recording is missing" }
+                        val decrypted = if (com.kitsumed.shizucallrecorder.system.security.VaultEncryptionManager.isEncrypted(file) || file.extension == com.kitsumed.shizucallrecorder.system.security.VaultEncryptionManager.VAULT_EXTENSION) {
+                            com.kitsumed.shizucallrecorder.system.security.VaultEncryptionManager.decryptToTempPlaybackFile(context, file) ?: error("Recording decryption failed")
+                        } else file
+                        if (decrypted != file) ownedPlayback = decrypted
+                        try {
+                            kotlinx.coroutines.currentCoroutineContext().ensureActive()
+                            decrypted
+                        } catch (error: Throwable) {
+                            if (decrypted != file) decrypted.delete()
+                            throw error
+                        }
+                    }
+                    if (generation != playbackGeneration) {
+                        if (playbackFile != file) playbackFile.delete()
+                        return@launch
+                    }
+                    if (playbackFile != file) playbackTempFile = playbackFile
+                    ownedPlayback = null
+                    mediaPlayer.setOnPreparedListener {
+                        if (generation == playbackGeneration) {
+                            isPreparing = false
+                            currentlyPlayingEntry = entry
+                            totalDurationMs = it.duration
+                            it.start()
+                            isPlaying = true
+                        }
+                    }
+                    mediaPlayer.setOnCompletionListener {
+                        if (generation == playbackGeneration) {
+                            it.reset()
+                            isPlaying = false
+                            currentlyPlayingEntry = null
+                            currentPositionMs = 0
+                            playbackTempFile?.delete()
+                            playbackTempFile = null
+                        }
+                    }
+                    mediaPlayer.setOnErrorListener { _, _, _ ->
+                        if (generation == playbackGeneration) {
+                            isPreparing = false
+                            isPlaying = false
+                            currentlyPlayingEntry = null
+                            playbackTempFile?.delete()
+                            playbackTempFile = null
+                            Toast.makeText(context, R.string.dashboard_play_failed, Toast.LENGTH_SHORT).show()
+                        }
+                        true
+                    }
+                    mediaPlayer.setDataSource(playbackFile.absolutePath)
+                    mediaPlayer.prepareAsync()
+                } catch (error: Exception) {
+                    // Cancellation can discard withContext's completed result before the Main handoff.
+                    ownedPlayback?.delete()
+                    if (error is CancellationException) throw error
+                    if (generation == playbackGeneration) {
+                        isPreparing = false
+                        playbackTempFile?.delete()
+                        playbackTempFile = null
+                        AppLogger.e("Failed to play recording", error)
+                        Toast.makeText(context, R.string.dashboard_play_failed, Toast.LENGTH_SHORT).show()
+                    }
+                }
             }
-            try {
-                mediaPlayer.setDataSource(playbackFile.absolutePath)
-            } catch (_: Exception) {
-                val uri = HierarchicalStorageManager.getShareableUri(context, playbackFile)
-                mediaPlayer.setDataSource(context, uri)
-            }
-            mediaPlayer.prepare()
-            mediaPlayer.setOnCompletionListener {
-                isPlaying = false
-                currentPositionMs = 0
-                com.kitsumed.shizucallrecorder.system.security.VaultEncryptionManager.clearTempPlayback(context)
-            }
-            mediaPlayer.start()
-            currentlyPlayingEntry = entry
-            isPlaying = true
-            totalDurationMs = mediaPlayer.duration
-        } catch (e: Exception) {
-            AppLogger.e("Failed to play recording: ${e.message}", e)
-            Toast.makeText(context, "Cannot play audio: ${e.message}", Toast.LENGTH_SHORT).show()
+        } catch (error: Exception) {
+            isPreparing = false
+            Toast.makeText(context, R.string.dashboard_play_failed, Toast.LENGTH_SHORT).show()
         }
     }
 
     fun stopAudio() {
+        playbackGeneration++
+        playbackJob?.cancel()
+        isPreparing = false
         try {
             if (mediaPlayer.isPlaying) {
                 mediaPlayer.stop()
@@ -172,30 +237,13 @@ fun CallsDashboardScreen(
         totalDurationMs = 0
     }
 
-    fun shareAudio(entry: CallLogEntry) {
-        try {
-            val file = entry.getEffectiveFile()
-            if (!file.exists()) {
-                Toast.makeText(context, "File does not exist", Toast.LENGTH_SHORT).show()
-                return
-            }
-            val fileToShare = if (com.kitsumed.shizucallrecorder.system.security.VaultEncryptionManager.isEncrypted(file) || file.extension == com.kitsumed.shizucallrecorder.system.security.VaultEncryptionManager.VAULT_EXTENSION) {
-                val shareDir = File(context.cacheDir, "shared_audio").apply { mkdirs() }
-                val tempShare = File(shareDir, "${file.nameWithoutExtension}.ogg")
-                if (com.kitsumed.shizucallrecorder.system.security.VaultEncryptionManager.decryptFile(file, tempShare)) tempShare else file
-            } else file
+    androidx.lifecycle.compose.LifecycleEventEffect(androidx.lifecycle.Lifecycle.Event.ON_PAUSE) {
+        stopAudio()
+    }
 
-            val uri = HierarchicalStorageManager.getShareableUri(context, fileToShare)
-            val shareIntent = Intent(Intent.ACTION_SEND).apply {
-                type = "audio/*"
-                putExtra(Intent.EXTRA_STREAM, uri)
-                putExtra(Intent.EXTRA_SUBJECT, "Audio File - ${entry.contactName}")
-                addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
-            }
-            context.startActivity(Intent.createChooser(shareIntent, "Share file"))
-        } catch (e: Exception) {
-            Toast.makeText(context, "Failed to share: ${e.message}", Toast.LENGTH_SHORT).show()
-        }
+    fun shareAudio(entry: CallLogEntry) {
+        stopAudio()
+        context.startActivity(ExportRecordingActivity.intent(context, entry.id))
     }
 
     // Counts for filter chips
@@ -226,8 +274,9 @@ fun CallsDashboardScreen(
     }
 
     // Group calls by date
-    val groupedCalls = remember(filteredCalls) {
-        filteredCalls.groupBy { it.getDateGroup() }
+    val dateLocaleTags = resources.configuration.locales.toLanguageTags()
+    val groupedCalls = remember(filteredCalls, dateLocaleTags) {
+        filteredCalls.groupBy { it.getDateGroup(context) }
     }
 
     var isShizukuReady by remember { mutableStateOf(false) }
@@ -288,7 +337,7 @@ fun CallsDashboardScreen(
                         IconButton(onClick = { isSearchActive = !isSearchActive }) {
                             Icon(
                                 imageVector = if (isSearchActive) Icons.Default.Close else Icons.Default.Search,
-                                contentDescription = "Search",
+                                contentDescription = resources.getString(R.string.dashboard_search),
                                 tint = MaterialTheme.colorScheme.onBackground
                             )
                         }
@@ -296,7 +345,7 @@ fun CallsDashboardScreen(
                             IconButton(onClick = { com.kitsumed.shizucallrecorder.system.security.AppLockManager.lock() }) {
                                 Icon(
                                     imageVector = Icons.Default.Lock,
-                                    contentDescription = "Lock",
+                                    contentDescription = resources.getString(R.string.dashboard_lock),
                                     tint = MaterialTheme.colorScheme.onBackground
                                 )
                             }
@@ -304,7 +353,7 @@ fun CallsDashboardScreen(
                         IconButton(onClick = onNavigateToSettings) {
                             Icon(
                                 imageVector = Icons.Default.Settings,
-                                contentDescription = "Settings",
+                                contentDescription = resources.getString(R.string.general_settings),
                                 tint = MaterialTheme.colorScheme.onBackground
                             )
                         }
@@ -320,12 +369,12 @@ fun CallsDashboardScreen(
                     OutlinedTextField(
                         value = searchQuery,
                         onValueChange = { searchQuery = it },
-                        placeholder = { Text("Search by name, number, or app...", color = MaterialTheme.colorScheme.onSurfaceVariant) },
+                        placeholder = { Text(resources.getString(R.string.dashboard_search_hint), color = MaterialTheme.colorScheme.onSurfaceVariant) },
                         leadingIcon = { Icon(Icons.Default.Search, contentDescription = null, tint = MaterialTheme.colorScheme.primary) },
                         trailingIcon = {
                             if (searchQuery.isNotEmpty()) {
                                 IconButton(onClick = { searchQuery = "" }) {
-                                    Icon(Icons.Default.Clear, contentDescription = "Clear", tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                                    Icon(Icons.Default.Clear, contentDescription = resources.getString(R.string.dashboard_clear), tint = MaterialTheme.colorScheme.onSurfaceVariant)
                                 }
                             }
                         },
@@ -386,12 +435,12 @@ fun CallsDashboardScreen(
                                     FilledTonalIconButton(onClick = { playAudio(entry) }) {
                                         Icon(
                                             imageVector = if (isPlaying) Icons.Default.Pause else Icons.Default.PlayArrow,
-                                            contentDescription = if (isPlaying) "Pause" else "Play"
+                                            contentDescription = if (isPlaying) resources.getString(R.string.general_pause) else resources.getString(R.string.general_play)
                                         )
                                     }
                                     Spacer(modifier = Modifier.width(4.dp))
                                     IconButton(onClick = { stopAudio() }) {
-                                        Icon(Icons.Default.Close, contentDescription = "Close player")
+                                        Icon(Icons.Default.Close, contentDescription = resources.getString(R.string.dashboard_close_player))
                                     }
                                 }
                             }
@@ -430,7 +479,7 @@ fun CallsDashboardScreen(
             ) {
                 item {
                     Column(Modifier.fillMaxWidth().padding(top = 14.dp, bottom = 12.dp)) {
-                        Text("Your conversations,\nkept close.",
+                        Text(resources.getString(R.string.dashboard_headline),
                             style = MaterialTheme.typography.headlineLarge,
                             color = MaterialTheme.colorScheme.onBackground)
                         Spacer(Modifier.height(16.dp))
@@ -447,14 +496,14 @@ fun CallsDashboardScreen(
                                     contentDescription = null, tint = MaterialTheme.colorScheme.primary,
                                     modifier = Modifier.size(20.dp))
                                 Column(Modifier.weight(1f)) {
-                                    Text(if (isShizukuReady) "Ready to record" else "Connect to Shizuku",
+                                    Text(if (isShizukuReady) resources.getString(R.string.dashboard_ready) else resources.getString(R.string.dashboard_connect),
                                         style = MaterialTheme.typography.titleSmall)
-                                    Text(if (isShizukuReady) "Recording follows your settings"
-                                        else "Open Shizuku to finish connecting",
+                                    Text(if (isShizukuReady) resources.getString(R.string.dashboard_recording_settings)
+                                        else resources.getString(R.string.dashboard_connect_description),
                                         style = MaterialTheme.typography.bodySmall,
                                         color = MaterialTheme.colorScheme.onSurfaceVariant)
                                 }
-                                if (!isShizukuReady) Icon(Icons.Default.ChevronRight, "Open Shizuku")
+                                if (!isShizukuReady) Icon(Icons.Default.ChevronRight, resources.getString(R.string.dashboard_open_shizuku))
                             }
                         }
                     }
@@ -480,7 +529,7 @@ fun CallsDashboardScreen(
                             ) {
                                 Column {
                                     Text(
-                                        text = "YOUR LIBRARY",
+                                        text = resources.getString(R.string.dashboard_library),
                                         style = MaterialTheme.typography.labelSmall.copy(
                                             fontSize = 10.sp,
                                             fontWeight = FontWeight.Bold,
@@ -489,7 +538,7 @@ fun CallsDashboardScreen(
                                         color = MaterialTheme.colorScheme.onSurfaceVariant
                                     )
                                     Text(
-                                        text = "${allCalls.size} recordings",
+                                        text = resources.getString(R.string.dashboard_recordings_count, allCalls.size),
                                         style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Bold),
                                         color = MaterialTheme.colorScheme.onBackground
                                     )
@@ -524,7 +573,7 @@ fun CallsDashboardScreen(
                             ) {
                                 Column {
                                     Text(
-                                        text = "AUTO-DELETE",
+                                        text = resources.getString(R.string.dashboard_auto_delete),
                                         style = MaterialTheme.typography.labelSmall.copy(
                                             fontSize = 10.sp,
                                             fontWeight = FontWeight.Bold,
@@ -533,7 +582,7 @@ fun CallsDashboardScreen(
                                         color = MaterialTheme.colorScheme.onSurfaceVariant
                                     )
                                     Text(
-                                        text = if (isAutoDeleteEnabled) "After ${appPreferences.getAutoDeleteDays()} days" else "Keep recordings",
+                                        text = if (isAutoDeleteEnabled) resources.getString(R.string.dashboard_delete_after, appPreferences.getAutoDeleteDays()) else resources.getString(R.string.dashboard_keep),
                                         style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Bold),
                                         color = MaterialTheme.colorScheme.secondary
                                     )
@@ -565,7 +614,7 @@ fun CallsDashboardScreen(
                         items(filters) { (name, count) ->
                             FilterChip(selected = selectedFilter == name,
                                 onClick = { selectedFilter = name },
-                                label = { Text("$name  $count") },
+                                label = { Text(resources.getString(R.string.dashboard_filter_count, when (name) { "All" -> resources.getString(R.string.dashboard_all); "Saved" -> resources.getString(R.string.dashboard_saved); "Phone" -> resources.getString(R.string.dashboard_phone); else -> name }, count)) },
                                 modifier = Modifier.heightIn(min = 48.dp),
                                 shape = RoundedCornerShape(12.dp),
                                 colors = FilterChipDefaults.filterChipColors(
@@ -596,18 +645,18 @@ fun CallsDashboardScreen(
                                 )
                                 Spacer(modifier = Modifier.height(14.dp))
                                 Text(
-                                    text = if (searchQuery.isNotEmpty()) "No matching recordings" else if (selectedFilter != "All") "No recordings in this filter" else "A little space for your calls",
+                                    text = if (searchQuery.isNotEmpty()) resources.getString(R.string.dashboard_empty_search) else if (selectedFilter != "All") resources.getString(R.string.dashboard_empty_filter) else resources.getString(R.string.dashboard_empty_title),
                                     style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
                                     color = MaterialTheme.colorScheme.onBackground
                                 )
                                 Spacer(modifier = Modifier.height(6.dp))
                                 Text(
                                     text = if (searchQuery.isNotEmpty())
-                                        "Try a different name, number or app."
+                                        resources.getString(R.string.dashboard_empty_search_hint)
                                     else if (selectedFilter != "All")
-                                        "Choose All to see your other recordings."
+                                        resources.getString(R.string.dashboard_empty_filter_hint)
                                     else
-                                        "Your recordings will appear here. Connect Shizuku and check your recording settings to get started.",
+                                        resources.getString(R.string.dashboard_empty_hint),
                                     style = MaterialTheme.typography.bodySmall,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                                     textAlign = androidx.compose.ui.text.style.TextAlign.Center
@@ -635,11 +684,20 @@ fun CallsDashboardScreen(
                                 onShare = { shareAudio(entry) },
                                 onDelete = { deleteTargetEntry = entry },
                                 onToggleBookmark = {
-                                    val isNowSaved = repository.toggleBookmark(entry.id)
-                                    if (isNowSaved) {
-                                        Toast.makeText(context, "Bookmarked. Excluded from auto-delete.", Toast.LENGTH_SHORT).show()
-                                    } else {
-                                        Toast.makeText(context, "Bookmark removed", Toast.LENGTH_SHORT).show()
+                                    if (entry.id !in bookmarkMutations) {
+                                        bookmarkMutations = bookmarkMutations + entry.id
+                                        playbackScope.launch {
+                                            try {
+                                                val isNowSaved = withContext(Dispatchers.IO) { repository.toggleBookmark(entry.id) }
+                                                Toast.makeText(context, if (isNowSaved) R.string.dashboard_bookmark_added else R.string.dashboard_bookmark_removed, Toast.LENGTH_SHORT).show()
+                                            } catch (error: Exception) {
+                                                if (error is CancellationException) throw error
+                                                AppLogger.e("Failed to update bookmark", error)
+                                                Toast.makeText(context, R.string.recording_unexpected_error, Toast.LENGTH_LONG).show()
+                                            } finally {
+                                                bookmarkMutations = bookmarkMutations - entry.id
+                                            }
+                                        }
                                     }
                                 }
                             )
@@ -653,26 +711,36 @@ fun CallsDashboardScreen(
     // Delete Confirmation Dialog
     deleteTargetEntry?.let { entry ->
         AlertDialog(
-            onDismissRequest = { deleteTargetEntry = null },
-            title = { Text("Delete entry?") },
-            text = { Text("Are you sure you want to delete this entry with ${entry.contactName}? The audio file will be permanently removed.") },
+            onDismissRequest = { if (!deleting) deleteTargetEntry = null },
+            title = { Text(resources.getString(R.string.dashboard_delete_title)) },
+            text = { Text(resources.getString(R.string.dashboard_delete_message, entry.contactName)) },
             confirmButton = {
                 TextButton(
+                    enabled = !deleting,
                     onClick = {
-                        if (currentlyPlayingEntry?.id == entry.id) {
-                            stopAudio()
+                        stopAudio()
+                        deleting = true
+                        playbackScope.launch {
+                            try {
+                                val deleted = withContext(Dispatchers.IO) { repository.delete(entry.id) }
+                                if (deleted) {
+                                    deleteTargetEntry = null
+                                    Toast.makeText(context, R.string.dashboard_entry_deleted, Toast.LENGTH_SHORT).show()
+                                } else Toast.makeText(context, R.string.delete_recording_confirmation_failed, Toast.LENGTH_LONG).show()
+                            } catch (error: Exception) {
+                                if (error is CancellationException) throw error
+                                AppLogger.e("Failed to delete recording", error)
+                                Toast.makeText(context, R.string.delete_recording_confirmation_failed, Toast.LENGTH_LONG).show()
+                            } finally { deleting = false }
                         }
-                        repository.delete(entry.id)
-                        deleteTargetEntry = null
-                        Toast.makeText(context, "Entry deleted", Toast.LENGTH_SHORT).show()
                     }
                 ) {
-                    Text("Delete", color = MaterialTheme.colorScheme.error)
+                    Text(resources.getString(R.string.general_delete), color = MaterialTheme.colorScheme.error)
                 }
             },
             dismissButton = {
-                TextButton(onClick = { deleteTargetEntry = null }) {
-                    Text("Cancel")
+                TextButton(enabled = !deleting, onClick = { deleteTargetEntry = null }) {
+                    Text(resources.getString(R.string.general_cancel))
                 }
             }
         )
@@ -690,6 +758,8 @@ private fun CallLogRow(
     onToggleBookmark: () -> Unit,
     modifier: Modifier = Modifier
 ) {
+    val context = LocalContext.current
+    val resources = LocalResources.current
     var isMenuExpanded by remember { mutableStateOf(false) }
 
     Surface(
@@ -734,7 +804,7 @@ private fun CallLogRow(
                 )
 
                 if (entry.isBookmarked) {
-                    Text("Bookmarked", style = MaterialTheme.typography.labelSmall,
+                    Text(resources.getString(R.string.dashboard_bookmarked), style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.primary)
                 }
                 Spacer(modifier = Modifier.height(3.dp))
@@ -746,7 +816,7 @@ private fun CallLogRow(
                     val appLabel = when {
                         entry.appType.contains("WhatsApp", true) -> "WhatsApp"
                         entry.appType.contains("Telegram", true) -> "Telegram"
-                        else -> "Cellular"
+                        else -> if (entry.appType.equals("Cellular", true) || entry.appType.equals("Phone", true)) resources.getString(R.string.dashboard_cellular) else entry.appType
                     }
                     val darkSurface = MaterialTheme.colorScheme.background.luminance() < 0.5f
                     val appColor = when {
@@ -793,7 +863,7 @@ private fun CallLogRow(
             ) {
                 Icon(
                     imageVector = if (isPlaying) Icons.Default.Pause else Icons.Default.PlayArrow,
-                    contentDescription = if (isPlaying) "Pause" else "Play",
+                    contentDescription = if (isPlaying) resources.getString(R.string.general_pause) else resources.getString(R.string.general_play),
                     tint = if (isPlaying) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onBackground,
                     modifier = Modifier.size(20.dp)
                 )
@@ -807,7 +877,7 @@ private fun CallLogRow(
                 ) {
                     Icon(
                         imageVector = Icons.Default.MoreVert,
-                        contentDescription = "Options",
+                        contentDescription = resources.getString(R.string.dashboard_options),
                         tint = MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier.size(20.dp)
                     )
@@ -818,7 +888,7 @@ private fun CallLogRow(
                     onDismissRequest = { isMenuExpanded = false }
                 ) {
                     DropdownMenuItem(
-                        text = { Text("Share Audio File") },
+                        text = { Text(resources.getString(R.string.dashboard_export)) },
                         leadingIcon = { Icon(Icons.Default.Share, contentDescription = null) },
                         onClick = {
                             isMenuExpanded = false
@@ -827,7 +897,7 @@ private fun CallLogRow(
                     )
                     if (showBookmark) {
                         DropdownMenuItem(
-                            text = { Text(if (entry.isBookmarked) "Remove Bookmark" else "Bookmark recording") },
+                            text = { Text(if (entry.isBookmarked) resources.getString(R.string.dashboard_remove_bookmark) else resources.getString(R.string.dashboard_add_bookmark)) },
                             leadingIcon = { Icon(if (entry.isBookmarked) Icons.Default.BookmarkRemove else Icons.Default.BookmarkAdd, contentDescription = null) },
                             onClick = {
                                 isMenuExpanded = false
@@ -837,7 +907,7 @@ private fun CallLogRow(
                     }
                     HorizontalDivider()
                     DropdownMenuItem(
-                        text = { Text("Delete Permanently", color = MaterialTheme.colorScheme.error) },
+                        text = { Text(resources.getString(R.string.dashboard_delete_permanently), color = MaterialTheme.colorScheme.error) },
                         leadingIcon = { Icon(Icons.Default.Delete, contentDescription = null, tint = MaterialTheme.colorScheme.error) },
                         onClick = {
                             isMenuExpanded = false

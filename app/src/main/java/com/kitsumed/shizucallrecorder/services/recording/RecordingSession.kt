@@ -11,20 +11,20 @@ package com.kitsumed.shizucallrecorder.services.recording
 import android.app.Service
 import android.net.Uri
 import android.os.ParcelFileDescriptor
-import android.os.RemoteException
+import android.os.Handler
+import android.os.Looper
+import androidx.core.content.ContextCompat
 import androidx.documentfile.provider.DocumentFile
 import com.kitsumed.shizucallrecorder.IRecordingCallback
 import com.kitsumed.shizucallrecorder.IShellService
 import com.kitsumed.shizucallrecorder.R
-import com.kitsumed.shizucallrecorder.data.AppPreferences
 import com.kitsumed.shizucallrecorder.data.call.EnrichedCallData
 import com.kitsumed.shizucallrecorder.data.recording.RecordingFailure
 import com.kitsumed.shizucallrecorder.data.recording.RecordingPlan
 import com.kitsumed.shizucallrecorder.system.storage.HierarchicalStorageManager
-import com.kitsumed.shizucallrecorder.system.storage.SafHelper
 import com.kitsumed.shizucallrecorder.utils.AppLogger
-import com.kitsumed.shizucallrecorder.utils.RecordingFileNameFormatter
 import java.io.File
+import java.util.concurrent.atomic.AtomicBoolean
 
 /**
  * Application-side owner of a single recording session.
@@ -57,7 +57,7 @@ class RecordingSession(
          *
          * **The session should be considered terminated after this callback.**
          */
-        fun onSessionFailed(failure: RecordingFailure)
+        fun onSessionFailed(session: RecordingSession, failure: RecordingFailure)
     }
 
     /**
@@ -101,56 +101,45 @@ class RecordingSession(
     /**
      * The callback implementation for receiving recording events from the remote recording engine.
      */
+    private val failureReported = AtomicBoolean(false)
+    private val mainHandler = Handler(Looper.getMainLooper())
+
     private val recordingCallback = object : IRecordingCallback.Stub() {
         override fun onRecordingFailure(error: RecordingFailure) {
             AppLogger.e("Remote recording engine reported failure with error: $error")
-            release()
-            listener.onSessionFailed(error)
+            // Never call back into the engine from its Binder callback: the engine may
+            // still hold its startup/shutdown lock while it waits for this call to return.
+            if (failureReported.compareAndSet(false, true)) {
+                mainHandler.post {
+                    listener.onSessionFailed(this@RecordingSession, error)
+                }
+            }
         }
     }
 
     init {
-        val folderUri = AppPreferences(context).getRecordingFolderUri()
-
-        if (folderUri != null && SafHelper.isFolderValid(context, folderUri)) {
-            val fileName = RecordingFileNameFormatter.formatFileName(
-                context,
-                initializationMetadata,
-                plan.codec
-            )
-            val safResult = SafHelper.createAudioFile(
-                context,
-                folderUri,
-                fileName,
-                plan.codec.mimeType
-            ) ?: throw InitializationException(
-                userFriendlyMessage = context.getString(R.string.recording_error_file_creation),
-                technicalLogMessage = "Failed to create audio file in SAF storage."
-            )
-            currentRecordingUri = safResult.uri
-            outputPfd = safResult.descriptor
-        } else {
-            // Automatic hierarchical storage (organized by App/Contact/Month/Filename)
-            val storageResult = HierarchicalStorageManager.createRecordingFile(
-                context = context,
-                metadata = initializationMetadata,
-                codec = plan.codec
-            ) ?: throw InitializationException(
-                userFriendlyMessage = context.getString(R.string.recording_error_file_creation),
-                technicalLogMessage = "Failed to create audio file in hierarchical storage."
-            )
-            currentRecordingUri = storageResult.uri
-            currentRecordingFile = storageResult.file
-            outputPfd = storageResult.descriptor
-        }
+        // Audio is always staged in the private vault. SAF content URIs cannot be
+        // treated as filesystem paths and arbitrary .vault files may be blocked in
+        // shared media folders. Users explicitly export a decrypted copy when needed.
+        val storageResult = HierarchicalStorageManager.createRecordingFile(
+            context = context,
+            metadata = initializationMetadata,
+            codec = plan.codec
+        ) ?: throw InitializationException(
+            userFriendlyMessage = ContextCompat.getContextForLanguage(context).getString(R.string.recording_error_file_creation),
+            technicalLogMessage = "Failed to create audio file in private vault storage."
+        )
+        currentRecordingUri = storageResult.uri
+        currentRecordingFile = storageResult.file
+        outputPfd = storageResult.descriptor
 
         try {
             remoteService.startRecording(outputPfd!!, plan, recordingCallback)
             AppLogger.i("Recording session initialized the remote recording engine successfully.")
-        } catch (e: RemoteException) {
+        } catch (e: Exception) {
             cancel(context)
             throw InitializationException(
-                userFriendlyMessage = e.localizedMessage ?: context.getString(R.string.recording_error_cannot_reach_binder),
+                userFriendlyMessage = e.localizedMessage ?: ContextCompat.getContextForLanguage(context).getString(R.string.recording_error_cannot_reach_binder),
                 technicalLogMessage = "Failed to communicate with remote recording engine via Binder.",
                 cause = e
             )
@@ -175,16 +164,21 @@ class RecordingSession(
      * Releases the recording session, stopping the recording and closing resources.
      */
     fun release() {
-        runCatching {
-            shellService?.stopRecording()
+        // Detach exactly once before remote IPC; reentrant failure callbacks cannot
+        // double-close the descriptor or stop a later session on the same engine.
+        val resources = synchronized(this) {
+            val detached = shellService to outputPfd
+            shellService = null
+            outputPfd = null
+            detached
         }
-
-        runCatching {
-            outputPfd?.close()
+        try {
+            resources.first?.stopRecording()
+        } catch (e: Exception) {
+            AppLogger.w("Could not stop the remote recording engine", e)
+        } finally {
+            runCatching { resources.second?.close() }
         }
-
-        shellService = null
-        outputPfd = null
     }
 
     /**

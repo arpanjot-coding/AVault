@@ -10,7 +10,6 @@ package com.kitsumed.shizucallrecorder.services.callDetection.incall
 
 import android.os.Build
 import android.telecom.Call
-import android.telecom.Connection
 import android.telecom.InCallService
 import android.telecom.TelecomManager
 import androidx.annotation.RequiresApi
@@ -22,6 +21,7 @@ import com.kitsumed.shizucallrecorder.utils.AppLogger
 import com.kitsumed.shizucallrecorder.utils.PhoneNumberManager
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.launch
@@ -54,11 +54,17 @@ class InCallService : InCallService() {
     private var activeTrackedCall: Call? = null
     /** Flag to ensure the [RecordingDecisionEngine] pipeline is only executed once per call session.*/
     private var isPipelineExecuted = false
+    private var decisionJob: Job? = null
 
     // Callback reference used to safely manage the listener lifespan
     private val callCallback = object : Call.Callback() {
         override fun onStateChanged(call: Call, state: Int) {
             handleCallStateChanged(call, state)
+        }
+
+        override fun onDetailsChanged(call: Call, details: Call.Details) {
+            // Dual-SIM/OEM stacks may provide the account only after ACTIVE.
+            if (details.state == Call.STATE_ACTIVE) handleCallStateChanged(call, details.state)
         }
     }
 
@@ -68,8 +74,9 @@ class InCallService : InCallService() {
     }
 
     override fun onDestroy() {
+        releasePrimaryTrackedCall()
+        serviceScope.cancel()
         super.onDestroy()
-        runCatching { serviceScope.cancel() } // Prevent garbage collection issue, close and free the task if any
     }
 
     override fun onCallAdded(call: Call) {
@@ -120,6 +127,10 @@ class InCallService : InCallService() {
         AppLogger.v( "Received onStateChanged callback for call: ${call.details}, current state: $state")
         // Restrict state change handling to the primary tracked call. This prevents issues with parallel calls (not supported in this implementation).
         if (call != activeTrackedCall) return
+        if (state == Call.STATE_DISCONNECTED) {
+            releasePrimaryTrackedCall()
+            return
+        }
         AppLogger.d( "Primary call state changed to ${callStateToString(call.details.state)} (${call.details.state})")
 
 
@@ -130,7 +141,11 @@ class InCallService : InCallService() {
         }
         val telecomManager = this.getSystemService(TELECOM_SERVICE) as? TelecomManager
         // Name of the app package responsible for this call (e.g. system dialer, default dialer, or a third-party app)
-        val packageName = call.details.accountHandle.componentName.packageName
+        val packageName = call.details.accountHandle?.componentName?.packageName
+        if (packageName == null) {
+            AppLogger.d("Call account is not available yet; waiting for updated details.")
+            return
+        }
         val isCallFromSystemDialer = packageName == telecomManager?.systemDialerPackage ||
                 packageName == telecomManager?.defaultDialerPackage || // Could be a third-party dialer, but it also means it handle carriers calls.
                 packageName == "com.android.phone"
@@ -176,11 +191,11 @@ class InCallService : InCallService() {
                 isCallAudioVoIpBased = isVoip,
             )
 
-            serviceScope.launch {
+            decisionJob = serviceScope.launch {
                 val intentSentSuccessfully = RecordingDecisionEngine.getInstance(this@InCallService).executeDecisionPipeline(rawCallData)
 
                 // If the Intent IPC pipeline fails structurally (e.g. FGS launching exception), reset flag to allow retries
-                if (!intentSentSuccessfully) {
+                if (!intentSentSuccessfully && activeTrackedCall == call) {
                     AppLogger.e( "Failed to start recording foreground service, intent dispatch failed. Resetting execution flag.")
                     isPipelineExecuted = false
                 }
@@ -194,6 +209,8 @@ class InCallService : InCallService() {
     private fun releasePrimaryTrackedCall() {
         val trackedCall = activeTrackedCall ?: return
 
+        decisionJob?.cancel()
+        decisionJob = null
         // Sever the listener relation to prevent framework memory leaks
         trackedCall.unregisterCallback(callCallback)
 

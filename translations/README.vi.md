@@ -77,6 +77,12 @@ AVault là ứng dụng ghi âm cuộc gọi và kho âm thanh mã hóa miễn p
 <a id="features"></a>
 ## Tính năng
 
+<!-- APP_FEATURES_START -->
+- **Ngôn ngữ.** Giao diện và thông báo bằng 20 ngôn ngữ.
+- **Bắt đầu ghi âm thủ công.** Chạm Bắt đầu trong thông báo AVault khi có cuộc gọi đến hoặc đi. Cuộc gọi bị bỏ qua sẽ không tạo bản ghi.
+- **Xuất bản ghi (Âm thanh gốc / MP3 / WAV).** Chọn định dạng âm thanh. Bản sao xuất ra không được mã hóa; bản ghi gốc vẫn ở trong kho.
+<!-- APP_FEATURES_END -->
+
 - **Thư viện gọn gàng.** Tìm theo liên hệ, số điện thoại hoặc ứng dụng, cùng các bộ lọc cho cuộc gọi điện thoại, ứng dụng gọi điện được hỗ trợ và bản ghi đã lưu.
 - **Âm thanh mã hóa.** Khi bật, AES-256-GCM mã hóa bản ghi với khóa do Android Keystore quản lý. Khả năng bảo vệ bằng phần cứng tùy thiết bị.
 - **Khóa ứng dụng.** Bảo vệ truy cập bằng PIN riêng hoặc xác thực sinh trắc học/thiết bị được hỗ trợ. Cấu hình tự động khóa và quyền riêng tư màn hình.

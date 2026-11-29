@@ -50,13 +50,11 @@ import kotlin.math.min
  */
 class RecordingOverlayController(private val context: Context) {
     private val overlayContext: Context by lazy {
-        // Get a display context on Android 12+
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+        val windowContext = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
             val display = context.getSystemService(DisplayManager::class.java).getDisplay(Display.DEFAULT_DISPLAY)
             context.createDisplayContext(display).createWindowContext(WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY, null)
-        } else {
-            context
-        }
+        } else context
+        androidx.core.content.ContextCompat.getContextForLanguage(windowContext)
     }
 
     private val windowManager by lazy { overlayContext.getSystemService(WindowManager::class.java) }
@@ -71,7 +69,9 @@ class RecordingOverlayController(private val context: Context) {
      * If the overlay is disabled in preferences or the app lacks overlay permission, it will hide the overlay instead.
      */
     fun showOverlay(state: RecordingServiceState) {
-        if (!appPreferences.isOverlayEnabled() || !PermissionChecks.hasOverlayPermission(context)) {
+        if (state.metadata == null || state.isStarting || state is RecordingServiceState.Finalizing ||
+            !appPreferences.isOverlayEnabled() || !PermissionChecks.hasOverlayPermission(context)
+        ) {
             hideOverlay()
             return
         }
@@ -190,7 +190,10 @@ class RecordingOverlayController(private val context: Context) {
             state.isRecordingPaused -> RecordingForegroundService.ACTION_RESUME_RECORDING
             else -> RecordingForegroundService.ACTION_PAUSE_RECORDING
         }
-        context.startService(Intent(context, RecordingForegroundService::class.java).apply { action = intentAction })
+        context.startService(Intent(context, RecordingForegroundService::class.java).apply {
+            action = intentAction
+            identifier = (state as? RecordingServiceState.Standby)?.startActionId
+        })
     }
 
     /**

@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Legacy locales retain English fallback; CI validates all 20 completed app languages. -->
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+    <string name="dashboard_file_missing">Audio file not found on disk</string>
+    <string name="dashboard_play_failed">Cannot play this recording. Check the file and try again.</string>
+    <string name="dashboard_search">Search</string>
+    <string name="dashboard_lock">Lock</string>
+    <string name="dashboard_clear">Clear</string>
+    <string name="dashboard_search_hint">Search by name, number, or app…</string>
+    <string name="dashboard_close_player">Close player</string>
+    <string name="dashboard_headline">Your conversations,\nkept close.</string>
+    <string name="dashboard_ready">Ready to record</string>
+    <string name="dashboard_connect">Connect to Shizuku</string>
+    <string name="dashboard_recording_settings">Recording follows your settings</string>
+    <string name="dashboard_connect_description">Open Shizuku to finish connecting</string>
+    <string name="dashboard_open_shizuku">Open Shizuku</string>
+    <string name="dashboard_library">YOUR LIBRARY</string>
+    <string name="dashboard_recordings_count">Recordings: %1$d</string>
+    <string name="dashboard_auto_delete">AUTO-DELETE</string>
+    <string name="dashboard_delete_after">After %1$d days</string>
+    <string name="dashboard_keep">Keep recordings</string>
+    <string name="dashboard_empty_search">No matching recordings</string>
+    <string name="dashboard_empty_filter">No recordings in this filter</string>
+    <string name="dashboard_empty_title">A little space for your calls</string>
+    <string name="dashboard_empty_search_hint">Try a different name, number or app.</string>
+    <string name="dashboard_empty_filter_hint">Choose All to see your other recordings.</string>
+    <string name="dashboard_empty_hint">Your recordings will appear here. Connect Shizuku and check your recording settings to get started.</string>
+    <string name="dashboard_bookmark_added">Bookmarked. Excluded from auto-delete.</string>
+    <string name="dashboard_bookmark_removed">Bookmark removed</string>
+    <string name="dashboard_delete_title">Delete entry?</string>
+    <string name="dashboard_delete_message">Delete the recording with %1$s? The audio file will be permanently removed.</string>
+    <string name="dashboard_entry_deleted">Entry deleted</string>
+    <string name="dashboard_bookmarked">Bookmarked</string>
+    <string name="dashboard_options">Options</string>
+    <string name="dashboard_export">Export audio</string>
+    <string name="dashboard_remove_bookmark">Remove bookmark</string>
+    <string name="dashboard_add_bookmark">Bookmark recording</string>
+    <string name="dashboard_delete_permanently">Delete permanently</string>
+    <string name="dashboard_all">All</string>
+    <string name="dashboard_saved">Saved</string>
+    <string name="dashboard_phone">Phone</string>
+    <string name="dashboard_cellular">Cellular</string>
+    <string name="dashboard_filter_count">%1$s  %2$d</string>
+</resources>

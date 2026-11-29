@@ -76,6 +76,12 @@ La aplicación utiliza **Shizuku** para acceder al sistema sin root. Se instala 
 <a id="features"></a>
 ## Funciones
 
+<!-- APP_FEATURES_START -->
+- **Idioma.** Interfaz y notificaciones en 20 idiomas.
+- **Iniciar grabaciones manualmente.** Toca Iniciar en la notificación de AVault durante una llamada entrante o saliente. Las llamadas omitidas no crean grabaciones.
+- **Exportar grabación (Audio original / MP3 / WAV).** Elige un formato de audio. La copia exportada no está cifrada; la grabación permanece en la bóveda.
+<!-- APP_FEATURES_END -->
+
 - **Una biblioteca organizada.** Busca por contacto, número de teléfono o aplicación, con filtros para llamadas telefónicas, aplicaciones de llamadas compatibles y grabaciones guardadas.
 - **Audio cifrado.** AES-256-GCM cifra las grabaciones cuando está habilitado, con claves gestionadas por Android Keystore. El respaldo por hardware depende del dispositivo.
 - **Bloqueo de la aplicación.** Protege el acceso con un PIN dedicado o con autenticación biométrica o del dispositivo compatible. Configura el bloqueo automático y la privacidad de pantalla.

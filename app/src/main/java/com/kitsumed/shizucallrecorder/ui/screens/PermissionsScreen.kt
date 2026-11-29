@@ -106,19 +106,6 @@ fun PermissionsScreen(
         }
         onPermissionGranted()
     }
-    val folderPickerLauncher = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocumentTree()) { uri ->
-        if (uri != null) {
-            // takePersistableUriPermission locks in long-term read/write access so the
-            // folder URI remains valid after a device reboot.
-            activityContext.contentResolver.takePersistableUriPermission(
-                uri,
-                Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_GRANT_WRITE_URI_PERMISSION
-            )
-            AppPreferences(activityContext).setRecordingFolderUri(uri)
-        }
-        onPermissionGranted()
-    }
-
     // Run safety check once Shizuku permission is granted
     if (status.shizukuPermissionGranted && ShizukuConnectionManager.hasPermission(activityContext)) {
         // We still need to check if the Shell app has all required permissions.
@@ -264,7 +251,6 @@ fun PermissionsScreen(
                 status = status,
                 onPermissionGranted = onPermissionGranted,
                 requestRuntimePermission = { permission -> permissionRequestLauncher.launch(permission) },
-                launchFolderPicker = { folderPickerLauncher.launch(null) },
             )
         },
         onCallDetectionModeChanged = { newMode ->
@@ -349,7 +335,7 @@ fun PermissionsContent(
                     Triple(stringResource(R.string.permission_notifications_label), stringResource(R.string.permission_notifications_description), status.notificationsGranted to Icons.Default.QuestionAnswer),
                     Triple(stringResource(R.string.permission_contacts_label), stringResource(R.string.permission_contacts_description), status.contactsGranted to Icons.Default.RecentActors),
                     Triple(stringResource(R.string.permission_battery_label), stringResource(R.string.permission_battery_description), status.batteryExempted to Icons.Default.BatterySaver),
-                    Triple(stringResource(R.string.settings_recording_folder_label), stringResource(R.string.permission_storage_description), status.storageSelected to Icons.Default.Folder)
+                    Triple(stringResource(R.string.settings_private_vault), stringResource(R.string.permission_private_vault_description), true to Icons.Default.Lock)
                 )
 
                 // How global permissions

@@ -49,6 +49,7 @@ enum class DebugAction {
  * This abstraction allows Compose overloads without concrete ViewModels, allowing Previews of the Stateless UI.
  */
 interface SettingsActions {
+    fun setManualRecordingStart(enabled: Boolean)
     fun setAutoRecordIncoming(enabled: Boolean)
     fun setAutoRecordOutgoing(enabled: Boolean)
     fun setVibrationEnabled(enabled: Boolean)
@@ -132,9 +133,9 @@ class SettingsViewModel(application: Application) : AndroidViewModel(application
     override fun getAppVersion(): String {
         return try {
             val packageInfo = appContext.packageManager.getPackageInfo(appContext.packageName, 0)
-            "Version ${packageInfo.versionName} (${packageInfo.longVersionCode})"
+            appContext.getString(com.kitsumed.shizucallrecorder.R.string.app_version, packageInfo.versionName ?: "", packageInfo.longVersionCode)
         } catch (_: android.content.pm.PackageManager.NameNotFoundException) {
-            "Unknown Version"
+            appContext.getString(com.kitsumed.shizucallrecorder.R.string.app_version_unknown)
         }
     }
 
@@ -157,6 +158,11 @@ class SettingsViewModel(application: Application) : AndroidViewModel(application
     }
 
     // -------- Recording settings
+    override fun setManualRecordingStart(enabled: Boolean) {
+        preferences.setManualRecordingStartEnabled(enabled)
+        refresh()
+    }
+
 
     /** Turn automatic recording of incoming calls on or off.
      *

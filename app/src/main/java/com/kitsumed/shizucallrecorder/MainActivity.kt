@@ -18,6 +18,7 @@ import com.kitsumed.shizucallrecorder.data.AppPreferences
 import com.kitsumed.shizucallrecorder.system.permissions.PermissionChecks
 import com.kitsumed.shizucallrecorder.system.security.AppLockManager
 import com.kitsumed.shizucallrecorder.system.security.VaultEncryptionManager
+import com.kitsumed.shizucallrecorder.utils.AppLogger
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 
@@ -46,14 +47,21 @@ class MainActivity : AppCompatActivity() {
 
         // Automatically encrypt any legacy or existing plain audio recordings in the background
         lifecycleScope.launch(Dispatchers.IO) {
-            VaultEncryptionManager.encryptExistingRecordings(applicationContext)
+            runCatching {
+                com.kitsumed.shizucallrecorder.system.export.AudioExporter.cleanupExpiredExports(applicationContext)
+            }.onFailure { AppLogger.w("Temporary export cleanup failed", it) }
+            if (appPreferences.isEncryptionEnabled()) {
+                VaultEncryptionManager.encryptExistingRecordings(applicationContext)
+            }
         }
 
         // Automatically purge expired recordings if auto-delete is enabled
         if (appPreferences.isAutoDeleteEnabled()) {
             lifecycleScope.launch(Dispatchers.IO) {
                 val days = appPreferences.getAutoDeleteDays()
-                com.kitsumed.shizucallrecorder.data.call.CallLogRepository.getInstance(applicationContext).purgeExpiredRecordings(days)
+                runCatching {
+                    com.kitsumed.shizucallrecorder.data.call.CallLogRepository.getInstance(applicationContext).purgeExpiredRecordings(days)
+                }.onFailure { AppLogger.w("Automatic retention cleanup failed; preserving the call index", it) }
             }
         }
 

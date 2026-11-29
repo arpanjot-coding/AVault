@@ -77,6 +77,12 @@ Aplikasi memakai **Shizuku** untuk mengakses sistem tanpa root. Aplikasi dapat d
 <a id="features"></a>
 ## Fitur
 
+<!-- APP_FEATURES_START -->
+- **Bahasa.** Antarmuka dan notifikasi dalam 20 bahasa.
+- **Mulai merekam secara manual.** Ketuk Mulai di notifikasi AVault selama panggilan masuk atau keluar. Panggilan yang dilewati tidak membuat rekaman.
+- **Ekspor rekaman (Audio asli / MP3 / WAV).** Pilih format audio. Salinan ekspor tidak dienkripsi; rekaman tetap berada di brankas.
+<!-- APP_FEATURES_END -->
+
 - **Pustaka yang teratur.** Cari berdasarkan kontak, nomor telepon, atau aplikasi, dengan filter untuk panggilan telepon, aplikasi panggilan yang didukung, dan rekaman tersimpan.
 - **Audio terenkripsi.** Saat diaktifkan, AES-256-GCM mengenkripsi rekaman dengan kunci yang dikelola Android Keystore. Dukungan perangkat keras bergantung pada perangkat.
 - **Kunci aplikasi.** Lindungi akses dengan PIN khusus atau autentikasi biometrik/perangkat yang didukung. Atur penguncian otomatis dan privasi layar.

@@ -76,6 +76,12 @@ Die App verwendet **Shizuku** für Systemzugriff ohne Root. Sie lässt sich auf 
 <a id="features"></a>
 ## Funktionen
 
+<!-- APP_FEATURES_START -->
+- **Sprache.** Benutzeroberfläche und Benachrichtigungen in 20 Sprachen.
+- **Aufnahmen manuell starten.** Tippe während eines eingehenden oder ausgehenden Anrufs in der AVault-Benachrichtigung auf Starten. Übersprungene Anrufe erzeugen keine Aufnahme.
+- **Aufnahme exportieren (Original-Audio / MP3 / WAV).** Wähle ein Audioformat. Die exportierte Kopie ist unverschlüsselt; deine Aufnahme bleibt im Tresor.
+<!-- APP_FEATURES_END -->
+
 - **Eine geordnete Bibliothek.** Suche nach Kontakt, Telefonnummer oder App, mit Filtern für Telefonanrufe, unterstützte Anruf-Apps und gespeicherte Aufnahmen.
 - **Verschlüsseltes Audio.** Wenn aktiviert, verschlüsselt AES-256-GCM die Aufnahmen mit Schlüsseln, die Android Keystore verwaltet. Die Hardwareabsicherung hängt vom Gerät ab.
 - **App-Sperre.** Schütze den Zugriff mit einer eigenen PIN oder unterstützter biometrischer/Geräteauthentifizierung. Konfiguriere die automatische Sperre und den Bildschirmschutz.

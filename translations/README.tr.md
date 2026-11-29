@@ -76,6 +76,12 @@ Uygulama, root olmadan sistem erişimi için **Shizuku** kullanır. **Android 11
 <a id="features"></a>
 ## Özellikler
 
+<!-- APP_FEATURES_START -->
+- **Dil.** Arayüz ve bildirimler 20 dilde.
+- **Kayıtları elle başlat.** Gelen veya giden bir arama sırasında AVault bildirimindeki Başlat’a dokunun. Atlanan aramalar için kayıt oluşturulmaz.
+- **Kaydı dışa aktar (Özgün ses / MP3 / WAV).** Bir ses biçimi seçin. Dışa aktarılan kopya şifrelenmez; kaydınız kasada kalır.
+<!-- APP_FEATURES_END -->
+
 - **Düzenli bir kitaplık.** Telefon çağrıları, desteklenen arama uygulamaları ve kaydedilmiş kayıtlar için filtrelerle kişiye, telefon numarasına veya uygulamaya göre arayın.
 - **Şifreli ses.** Etkinleştirildiğinde AES-256-GCM, Android Keystore tarafından yönetilen anahtarlarla kayıtları şifreler. Donanım desteği cihaza bağlıdır.
 - **Uygulama kilidi.** Erişimi ayrı bir PIN veya desteklenen biyometrik/cihaz kimlik doğrulamasıyla koruyun. Otomatik kilitlemeyi ve ekran gizliliğini yapılandırın.

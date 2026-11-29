@@ -76,6 +76,12 @@ L'application utilise **Shizuku** pour accéder au système sans root. Elle s'in
 <a id="features"></a>
 ## Fonctionnalités
 
+<!-- APP_FEATURES_START -->
+- **Langue.** Interface et notifications en 20 langues.
+- **Démarrer les enregistrements manuellement.** Touchez Démarrer dans la notification AVault pendant un appel entrant ou sortant. Les appels ignorés ne créent aucun enregistrement.
+- **Exporter l’enregistrement (Audio d’origine / MP3 / WAV).** Choisissez un format audio. La copie exportée n’est pas chiffrée ; votre enregistrement reste dans le coffre.
+<!-- APP_FEATURES_END -->
+
 - **Une bibliothèque organisée.** Recherchez par contact, numéro de téléphone ou application, avec des filtres pour les appels téléphoniques, les applications d'appel prises en charge et les enregistrements sauvegardés.
 - **Audio chiffré.** AES-256-GCM chiffre les enregistrements lorsque l'option est activée, avec des clés gérées par Android Keystore. La protection matérielle dépend de l'appareil.
 - **Verrouillage de l'application.** Protégez l'accès avec un code PIN dédié ou une authentification biométrique/de l'appareil prise en charge. Configurez le verrouillage automatique et la confidentialité de l'écran.

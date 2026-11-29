@@ -123,6 +123,7 @@ class AppPreferences(context: Context) {
         POST_RECORDING_FILE_ACTIONS_NOTIFICATION_ENABLED ("post_recording_file_actions_notification_enabled"),
         AUTO_RECORD_INCOMING("auto_record_incoming"),
         AUTO_RECORD_OUTGOING("auto_record_outgoing"),
+        MANUAL_RECORDING_START("manual_recording_start"),
         IGNORE_ANONYMOUS_INCOMING("ignore_anonymous_incoming"),
         IGNORE_CROSS_COUNTRY_INCOMING("ignore_cross_country_incoming"),
         IGNORE_CROSS_COUNTRY_OUTGOING("ignore_cross_country_outgoing"),
@@ -371,6 +372,10 @@ class AppPreferences(context: Context) {
     
     /** Sets whether auto-recording for outgoing calls is enabled. */
     fun setAutoRecordOutgoingEnabled(enabled: Boolean) = setBoolean(Key.AUTO_RECORD_OUTGOING, enabled)
+
+    fun isManualRecordingStartEnabled() = getBoolean(Key.MANUAL_RECORDING_START)
+
+    fun setManualRecordingStartEnabled(enabled: Boolean) = setBoolean(Key.MANUAL_RECORDING_START, enabled)
 
     // -------- Filters & Contacts --------
 

@@ -41,7 +41,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
+import com.kitsumed.shizucallrecorder.R
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
@@ -59,6 +62,7 @@ fun LockScreen(
     modifier: Modifier = Modifier
 ) {
     val context = LocalContext.current
+    val resources = LocalResources.current
     val activity = context as? AppCompatActivity
     val preferences = remember { AppPreferences(context) }
     val scope = rememberCoroutineScope()
@@ -67,8 +71,7 @@ fun LockScreen(
     var isError by remember { mutableStateOf(false) }
     var errorMessage by remember { mutableStateOf("") }
 
-    var hasCustomPin by remember { mutableStateOf(AppLockManager.hasPin(context)) }
-    var showSetPinDialog by remember { mutableStateOf(false) }
+    val hasCustomPin = remember { AppLockManager.hasPin(context) }
 
     val isBiometricEnabled = remember { preferences.isBiometricLockEnabled() }
     val shakeOffset = remember { Animatable(0f) }
@@ -112,15 +115,18 @@ fun LockScreen(
         }
     }
 
+    var wasLockedOut by remember { mutableStateOf(lockoutSeconds > 0) }
+
     // Rate-limiting lockout countdown ticker
     LaunchedEffect(Unit) {
         while (true) {
             val remaining = AppLockManager.getRemainingLockoutSeconds(context)
             lockoutSeconds = remaining
             if (remaining > 0) {
-                errorMessage = "Too many attempts. Try again in ${remaining}s"
+                wasLockedOut = true
                 isError = true
-            } else if (errorMessage.startsWith("Too many attempts")) {
+            } else if (wasLockedOut) {
+                wasLockedOut = false
                 errorMessage = ""
                 isError = false
             }
@@ -150,9 +156,9 @@ fun LockScreen(
                         isError = true
                         if (remaining > 0) {
                             lockoutSeconds = remaining
-                            errorMessage = "Too many attempts. Try again in ${remaining}s"
+                            wasLockedOut = true
                         } else {
-                            errorMessage = "Incorrect PIN"
+                            errorMessage = resources.getString(R.string.pin_incorrect)
                         }
                         scope.launch {
                             repeat(3) {
@@ -167,9 +173,6 @@ fun LockScreen(
                             }
                         }
                     }
-                } else {
-                    AppLockManager.unlock()
-                    onUnlocked()
                 }
             }
         }
@@ -220,7 +223,7 @@ fun LockScreen(
             Spacer(modifier = Modifier.height(20.dp))
 
             Text(
-                text = "Your vault is locked",
+                text = stringResource(R.string.lock_title),
                 style = MaterialTheme.typography.headlineMedium.copy(
                     fontWeight = FontWeight.Bold,
                     fontSize = 24.sp
@@ -231,7 +234,7 @@ fun LockScreen(
             Spacer(modifier = Modifier.height(6.dp))
 
             Text(
-                text = if (hasCustomPin) "Enter your 4-digit PIN" else "Confirm identity to access conversations",
+                text = if (hasCustomPin) stringResource(R.string.lock_enter_pin) else stringResource(R.string.lock_confirm_identity),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
@@ -265,10 +268,10 @@ fun LockScreen(
                     }
                 }
 
-                if (errorMessage.isNotEmpty()) {
+                if (lockoutSeconds > 0 || errorMessage.isNotEmpty()) {
                     Spacer(modifier = Modifier.height(10.dp))
                     Text(
-                        text = errorMessage,
+                        text = if (lockoutSeconds > 0) stringResource(R.string.lock_too_many_attempts, lockoutSeconds) else errorMessage,
                         style = MaterialTheme.typography.bodySmall,
                         color = Color(0xFFFF5252)
                     )
@@ -312,7 +315,7 @@ fun LockScreen(
                                             ) {
                                                 Icon(
                                                     imageVector = Icons.Default.Fingerprint,
-                                                    contentDescription = "Biometric Unlock",
+                                                    contentDescription = stringResource(R.string.lock_biometric_unlock),
                                                     tint = MaterialTheme.colorScheme.primary,
                                                     modifier = Modifier.size(28.dp)
                                                 )
@@ -337,7 +340,7 @@ fun LockScreen(
                                         ) {
                                             Icon(
                                                 imageVector = Icons.Default.Backspace,
-                                                contentDescription = "Delete",
+                                                contentDescription = stringResource(R.string.general_delete),
                                                 tint = Color(0xFFC0C7D5),
                                                 modifier = Modifier.size(26.dp)
                                             )
@@ -378,7 +381,7 @@ fun LockScreen(
                 Spacer(modifier = Modifier.height(16.dp))
                 if (isBiometricEnabled) TextButton(onClick = { triggerBiometrics() }) {
                     Text(
-                        text = "Unlock with Biometrics / Screen Lock",
+                        text = stringResource(R.string.lock_unlock_biometrics),
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         style = MaterialTheme.typography.bodySmall
                     )
@@ -405,93 +408,14 @@ fun LockScreen(
                     )
                     Spacer(modifier = Modifier.width(8.dp))
                     Text(
-                        text = "Unlock with Biometrics / Screen Lock",
+                        text = stringResource(R.string.lock_unlock_biometrics),
                         style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.SemiBold)
                     )
                 }
 
-                Spacer(modifier = Modifier.height(14.dp))
 
-                OutlinedButton(
-                    onClick = { showSetPinDialog = true },
-                    shape = RoundedCornerShape(24.dp),
-                    colors = ButtonDefaults.outlinedButtonColors(contentColor = MaterialTheme.colorScheme.primary),
-                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.surfaceContainerHigh),
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .height(52.dp)
-                ) {
-                    Icon(
-                        imageVector = Icons.Default.Key,
-                        contentDescription = null,
-                        modifier = Modifier.size(20.dp)
-                    )
-                    Spacer(modifier = Modifier.width(8.dp))
-                    Text(
-                        text = "Set 4-Digit App PIN",
-                        style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.SemiBold)
-                    )
-                }
             }
         }
     }
 
-    if (showSetPinDialog) {
-        var pinInput by remember { mutableStateOf("") }
-        var confirmPinInput by remember { mutableStateOf("") }
-        var pinError by remember { mutableStateOf("") }
-
-        AlertDialog(
-            onDismissRequest = { showSetPinDialog = false },
-            title = { Text("Set 4-Digit App PIN") },
-            text = {
-                Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                    Text(
-                        text = "Enter a 4-digit numeric PIN for AVault:",
-                        style = MaterialTheme.typography.bodyMedium
-                    )
-                    OutlinedTextField(
-                        value = pinInput,
-                        onValueChange = { if (it.length <= 4 && it.all { c -> c.isDigit() }) pinInput = it },
-                        label = { Text("4-digit PIN") },
-                        singleLine = true,
-                        visualTransformation = PasswordVisualTransformation(),
-                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.NumberPassword)
-                    )
-                    OutlinedTextField(
-                        value = confirmPinInput,
-                        onValueChange = { if (it.length <= 4 && it.all { c -> c.isDigit() }) confirmPinInput = it },
-                        label = { Text("Confirm PIN") },
-                        singleLine = true,
-                        visualTransformation = PasswordVisualTransformation(),
-                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.NumberPassword)
-                    )
-                    if (pinError.isNotEmpty()) {
-                        Text(pinError, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall)
-                    }
-                }
-            },
-            confirmButton = {
-                TextButton(onClick = {
-                    if (pinInput.length != 4) {
-                        pinError = "PIN must be exactly 4 digits"
-                    } else if (pinInput != confirmPinInput) {
-                        pinError = "PINs do not match"
-                    } else {
-                        AppLockManager.setPin(context, pinInput)
-                        hasCustomPin = true
-                        Toast.makeText(context, "App PIN configured", Toast.LENGTH_SHORT).show()
-                        showSetPinDialog = false
-                    }
-                }) {
-                    Text("Save")
-                }
-            },
-            dismissButton = {
-                TextButton(onClick = { showSetPinDialog = false }) {
-                    Text("Cancel")
-                }
-            }
-        )
-    }
 }

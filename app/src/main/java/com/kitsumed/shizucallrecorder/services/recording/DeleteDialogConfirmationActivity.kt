@@ -12,17 +12,29 @@ import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
 import android.widget.Toast
-import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
+import androidx.activity.compose.setContent
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.ui.res.stringResource
 import androidx.core.content.IntentCompat
-import androidx.documentfile.provider.DocumentFile
+import androidx.lifecycle.lifecycleScope
 import com.kitsumed.shizucallrecorder.R
-import com.kitsumed.shizucallrecorder.utils.AppLogger
+import com.kitsumed.shizucallrecorder.data.AppPreferences
+import com.kitsumed.shizucallrecorder.data.call.CallLogRepository
+import com.kitsumed.shizucallrecorder.system.security.AppLockManager
+import com.kitsumed.shizucallrecorder.system.storage.HierarchicalStorageManager
+import com.kitsumed.shizucallrecorder.ui.screens.LockScreen
+import com.kitsumed.shizucallrecorder.ui.theme.AVaultTheme
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 /**
  * This is a simple activity that shows a confirmation dialog to the user before deleting a recording file.
  */
 class DeleteDialogConfirmationActivity : AppCompatActivity() {
+    private var deleting by mutableStateOf(false)
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -34,29 +46,44 @@ class DeleteDialogConfirmationActivity : AppCompatActivity() {
             return
         }
 
-        AlertDialog.Builder(this)
-            .setTitle(getString(R.string.delete_recording_confirmation_title))
-            .setMessage(getString(R.string.delete_recording_confirmation_message))
-            .setPositiveButton(getString(R.string.general_delete)) { dialog, _ ->
-                try {
-                    val deleted = DocumentFile.fromSingleUri(this, fileUri)?.delete() == true
-                    if (deleted) {
-                        Toast.makeText(this, getString(R.string.general_deleted), Toast.LENGTH_SHORT).show()
-                        // Remove the notifications from the notification tray since file no longer exists
-                        val manager = getSystemService(android.app.NotificationManager::class.java)
-                        manager.cancel(RecordingNotificationHelper.POST_RECORDING_FILE_ACTIONS_NOTIFICATION_ID)
-                    }
-                } catch (e: Exception) {
-                    AppLogger.e( "Failed to delete file: $fileUri", e)
-                    Toast.makeText(this, getString(R.string.delete_recording_confirmation_failed), Toast.LENGTH_LONG).show()
+        if (AppPreferences(this).isHideRecentsContentEnabled()) {
+            window.addFlags(android.view.WindowManager.LayoutParams.FLAG_SECURE)
+        }
+        setContent {
+            val unlocked by AppLockManager.isUnlocked.collectAsState()
+            AVaultTheme {
+                if (AppPreferences(this).isAppLockEnabled() && !unlocked) {
+                    LockScreen(onUnlocked = { AppLockManager.unlock() })
+                } else {
+                    AlertDialog(
+                        onDismissRequest = { if (!deleting) finish() },
+                        title = { Text(stringResource(R.string.delete_recording_confirmation_title)) },
+                        text = { Text(stringResource(R.string.delete_recording_confirmation_message)) },
+                        confirmButton = {
+                            TextButton(enabled = !deleting, onClick = {
+                                deleting = true
+                                lifecycleScope.launch {
+                                    val deleted = withContext(Dispatchers.IO) {
+                                        runCatching {
+                                            val repository = CallLogRepository.getInstance(this@DeleteDialogConfirmationActivity)
+                                            val entry = repository.getAll().firstOrNull {
+                                                runCatching { HierarchicalStorageManager.getShareableUri(this@DeleteDialogConfirmationActivity, it.getEffectiveFile()) == fileUri }.getOrDefault(false)
+                                            }
+                                            entry != null && repository.delete(entry.id)
+                                        }.getOrDefault(false)
+                                    }
+                                    Toast.makeText(this@DeleteDialogConfirmationActivity, if (deleted) R.string.general_deleted else R.string.delete_recording_confirmation_failed, Toast.LENGTH_LONG).show()
+                                    if (deleted) getSystemService(android.app.NotificationManager::class.java).cancel(RecordingNotificationHelper.POST_RECORDING_FILE_ACTIONS_NOTIFICATION_ID)
+                                    finish()
+                                }
+                            }) { Text(stringResource(R.string.general_delete)) }
+                        },
+                        dismissButton = { TextButton(enabled = !deleting, onClick = { finish() }) { Text(stringResource(R.string.general_cancel)) } }
+                    )
                 }
-                dialog.dismiss()
             }
-            .setNegativeButton(getString(R.string.general_cancel)) { dialog, _ ->
-                dialog.dismiss()
-            }
-            .setOnDismissListener {
-                finish()
-            }.show()
+        }
     }
+    override fun onResume() { super.onResume(); AppLockManager.onAppForegrounded(this) }
+    override fun onPause() { super.onPause(); AppLockManager.onAppBackgrounded() }
 }

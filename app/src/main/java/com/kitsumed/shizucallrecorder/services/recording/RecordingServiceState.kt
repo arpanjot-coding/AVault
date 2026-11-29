@@ -9,6 +9,7 @@
 package com.kitsumed.shizucallrecorder.services.recording
 
 import com.kitsumed.shizucallrecorder.data.call.EnrichedCallData
+import java.util.UUID
 
 /**
  * Represents the state of the recording service, including the current recording metadata and session state.
@@ -35,7 +36,8 @@ sealed class RecordingServiceState {
      * @param metadata The metadata associated with the previous or upcoming recording session, or null if none exists.
      */
     data class Standby(
-        override val metadata: EnrichedCallData? = null
+        override val metadata: EnrichedCallData? = null,
+        val startActionId: String? = metadata?.let { UUID.randomUUID().toString() }
     ) : RecordingServiceState()
 
     /**
@@ -43,6 +45,11 @@ sealed class RecordingServiceState {
      * @param metadata The metadata associated with the recording session currently being initialized.
      */
     data class Starting(
+        override val metadata: EnrichedCallData
+    ) : RecordingServiceState()
+
+    /** Encoder flush, encryption and index persistence after the call has ended. */
+    data class Finalizing(
         override val metadata: EnrichedCallData
     ) : RecordingServiceState()
 

@@ -71,6 +71,12 @@ The app uses **Shizuku** for system access without root. It installs on **Androi
 
 ## Features
 
+<!-- APP_FEATURES_START -->
+- **Language.** Interface and notifications in 20 languages.
+- **Start recordings manually.** Tap Start in the AVault notification during an incoming or outgoing call. Skipped calls do not create recordings.
+- **Export recording (Original audio / MP3 / WAV).** Choose an audio format. The exported copy is unencrypted; your recording stays in the vault.
+<!-- APP_FEATURES_END -->
+
 - **An organised library.** Search by contact, phone number or app, with filters for phone calls, supported calling apps and saved recordings.
 - **Encrypted audio.** AES-256-GCM encrypts recordings when enabled, with keys managed by Android Keystore. Hardware backing depends on the device.
 - **App lock.** Protect access with a dedicated PIN or supported biometric/device authentication. Configure automatic locking and screen privacy.

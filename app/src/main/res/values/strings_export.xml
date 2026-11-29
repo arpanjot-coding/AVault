@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Legacy locales retain English fallback; CI validates all 20 completed app languages. -->
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+    <string name="export_title">Export recording</string>
+    <string name="export_privacy_note">Choose an audio format. The exported copy is unencrypted; your recording stays in the vault.</string>
+    <string name="export_original">Original audio</string>
+    <string name="export_original_description">Keep the recorded format and quality, usually OGG.</string>
+    <string name="export_mp3">MP3</string>
+    <string name="export_mp3_description">Widely compatible audio for sharing.</string>
+    <string name="export_wav">WAV</string>
+    <string name="export_wav_description">Uncompressed audio for editing; larger file size.</string>
+    <string name="export_preparing">Preparing audio…</string>
+    <string name="export_save_file">Save file</string>
+    <string name="export_saved">Audio file saved</string>
+    <string name="export_failed">Could not export this recording. Check the file and available storage, then try again.</string>
+    <string name="notification_channel_service">AVault service</string>
+    <string name="notification_channel_errors">System notices</string>
+    <string name="notification_channel_saved">Saved recordings</string>
+</resources>

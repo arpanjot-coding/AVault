@@ -71,14 +71,12 @@ class PermissionsViewModel(application: Application) : AndroidViewModel(applicat
      *
      * @param status                   Current state of every permission and setup step.
      * @param requestRuntimePermission Launches the system permission dialog for a given permission.
-     * @param launchFolderPicker       Opens the folder picker to choose a recording folder.
      * @param onPermissionGranted      Called after any step completes so the UI can refresh.
      */
     @SuppressLint("BatteryLife")
     fun onGrantAccess(
         status: OnboardingStatus.Status,
         requestRuntimePermission: (String) -> Unit,
-        launchFolderPicker: () -> Unit,
         onPermissionGranted: () -> Unit
     ) {
         // NOTE: Don't forget to return after each action, otherwise it will call dynamic permission requests prematurely and break the flow.
@@ -96,7 +94,6 @@ class PermissionsViewModel(application: Application) : AndroidViewModel(applicat
                 )
                 return
             }
-            !status.storageSelected          -> {launchFolderPicker() ; return}
             else                             -> { /* All steps completed, all global permission granted.*/ }
         }
 
@@ -105,7 +102,7 @@ class PermissionsViewModel(application: Application) : AndroidViewModel(applicat
             status.callDetectionModeGrantedPermissions.contains(currentPermission)
         }
 
-        when (val nextToRequest = missingPermissions.first()) {
+        when (val nextToRequest = missingPermissions.firstOrNull() ?: return) {
             is AppPermission.Runtime -> {
                 requestRuntimePermission(nextToRequest.manifestString)
             }

@@ -234,7 +234,12 @@ class PhoneStateSessionManager private constructor(context: Context) {
         if (direction != null) {
             withContext(Dispatchers.Main) {
                 // This is automatically locked after the first transition from IDLE. Only allow updating the phone number for the same direction.
-                session.currentMetadata = RawCallData(normalizedNumber, direction)
+                // OFFHOOK does not distinguish incoming from outgoing. Preserve a
+                // RINGING/restored direction while accepting the later real number.
+                val lockedDirection = if (state == TelephonyManager.CALL_STATE_OFFHOOK) {
+                    session.currentMetadata?.direction ?: direction
+                } else direction
+                session.currentMetadata = RawCallData(normalizedNumber, lockedDirection)
             }
         }
 
@@ -248,7 +253,7 @@ class PhoneStateSessionManager private constructor(context: Context) {
                 // Meaning we would restart a new 500ms window.
             }
 
-            val currentMetadata = session.currentMetadata ?: throw IllegalStateException("Current metadata should not be null at this point. There is a logic error in the flow.")
+            val currentMetadata = session.currentMetadata ?: return
 
             withContext(Dispatchers.Main) {
                 // Guard clause: Prevent re-entry if a pipeline execution is already successfully acknowledged

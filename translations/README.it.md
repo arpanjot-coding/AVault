@@ -76,6 +76,12 @@ L'app usa **Shizuku** per accedere al sistema senza root. Si installa su **Andro
 <a id="features"></a>
 ## Funzionalità
 
+<!-- APP_FEATURES_START -->
+- **Lingua.** Interfaccia e notifiche in 20 lingue.
+- **Avvia le registrazioni manualmente.** Tocca Avvia nella notifica di AVault durante una chiamata in entrata o in uscita. Le chiamate ignorate non creano registrazioni.
+- **Esporta registrazione (Audio originale / MP3 / WAV).** Scegli un formato audio. La copia esportata non è crittografata; la registrazione resta nella cassaforte.
+<!-- APP_FEATURES_END -->
+
 - **Una libreria ordinata.** Cerca per contatto, numero di telefono o app, con filtri per chiamate telefoniche, app di chiamata supportate e registrazioni salvate.
 - **Audio crittografato.** AES-256-GCM crittografa le registrazioni quando attivato, con chiavi gestite da Android Keystore. Il supporto hardware dipende dal dispositivo.
 - **Blocco dell'app.** Proteggi l'accesso con un PIN dedicato o con l'autenticazione biometrica/del dispositivo supportata. Configura il blocco automatico e la privacy dello schermo.

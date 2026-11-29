@@ -32,7 +32,8 @@ import com.kitsumed.shizucallrecorder.data.call.EnrichedCallData
 import com.kitsumed.shizucallrecorder.utils.RecordingFileNameFormatter
 import com.kitsumed.shizucallrecorder.ui.theme.Green40
 
-class RecordingNotificationHelper(private val context: Context) {
+class RecordingNotificationHelper(private val baseContext: Context) {
+    private val context: Context get() = androidx.core.content.ContextCompat.getContextForLanguage(baseContext)
 
     companion object {
         const val CHANNEL_ID_SERVICE = "recording_channel_service"
@@ -56,12 +57,12 @@ class RecordingNotificationHelper(private val context: Context) {
 
         // Recording Group
         val groupId = "recording_channel_group"
-        val group = NotificationChannelGroup(groupId, "AVault Service")
+        val group = NotificationChannelGroup(groupId, context.getString(R.string.notification_channel_service))
         manager.createNotificationChannelGroup(group)
 
         // Recording Service Channel
         val serviceChannel = NotificationChannel(
-            CHANNEL_ID_SERVICE, "AVault Service", NotificationManager.IMPORTANCE_HIGH
+            CHANNEL_ID_SERVICE, context.getString(R.string.notification_channel_service), NotificationManager.IMPORTANCE_HIGH
         ).apply {
             this.group = groupId
             // Alert channel should be visible but we handle vibration manually
@@ -75,7 +76,7 @@ class RecordingNotificationHelper(private val context: Context) {
 
         // Error Channel
         val errorChannel = NotificationChannel(
-            CHANNEL_ID_ERROR, "System Notices", NotificationManager.IMPORTANCE_HIGH
+            CHANNEL_ID_ERROR, context.getString(R.string.notification_channel_errors), NotificationManager.IMPORTANCE_HIGH
         ).apply {
             this.group = groupId
             enableVibration(false) // We handle vibration manually
@@ -86,7 +87,7 @@ class RecordingNotificationHelper(private val context: Context) {
 
         // Post Recording File Actions Channel
         val postCallChannel = NotificationChannel(CHANNEL_ID_POST_RECORDING_FILE_ACTIONS,
-            "Saved Actions",
+            context.getString(R.string.notification_channel_saved),
             NotificationManager.IMPORTANCE_HIGH
         ).apply {
             this.group = groupId
@@ -114,6 +115,13 @@ class RecordingNotificationHelper(private val context: Context) {
         val subRes: Int = if (state.metadata == null || state.metadata?.isCrossCountry == true) R.string.recording_notification_cross_country_tip else R.string.recording_notification_current_country_tip
 
         when (state) {
+            is RecordingServiceState.Finalizing -> {
+                titleRes = R.string.recording_finalizing_title
+                contentRes = R.string.recording_finalizing_message
+                actionIcon = null
+                actionText = null
+                actionIntentAction = null
+            }
             is RecordingServiceState.Starting -> {
                 titleRes = R.string.recording_standby_notification_title
                 contentRes = R.string.recording_notification_waiting_shizuku
@@ -137,7 +145,7 @@ class RecordingNotificationHelper(private val context: Context) {
                 }
             }
             is RecordingServiceState.Standby -> {
-                titleRes = R.string.recording_standby_notification_title
+                titleRes = R.string.recording_notification_ready_title
                 contentRes = R.string.recording_notification_press_to_start
                 actionIcon = R.drawable.ic_vault_stat
                 actionText = context.getString(R.string.general_record)
@@ -176,6 +184,7 @@ class RecordingNotificationHelper(private val context: Context) {
                 context, 1,
                 Intent(context, RecordingForegroundService::class.java).apply {
                     action = actionIntentAction
+                    identifier = (state as? RecordingServiceState.Standby)?.startActionId
                 },
                 PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
             )
@@ -196,8 +205,9 @@ class RecordingNotificationHelper(private val context: Context) {
         when (newState) {
             is RecordingServiceState.Standby  -> {
                 if (newState.metadata == null) {
-                    // Stealth: No toast on call end as requested
-                    vibrate(VibrationEffect.createWaveform(longArrayOf(0, 300, 150, 300), intArrayOf(0, 64, 0, 128), -1))
+                    if (oldState.isRecordingActive) {
+                        vibrate(VibrationEffect.createWaveform(longArrayOf(0, 300, 150, 300), intArrayOf(0, 64, 0, 128), -1))
+                    }
                 } else {
                     val dirLabel = newState.metadata.direction.labelResId.let { context.getString(it) }
                     showToast(context.getString(R.string.recording_toast_standby, dirLabel))
@@ -221,6 +231,12 @@ class RecordingNotificationHelper(private val context: Context) {
                     vibrate(VibrationEffect.createWaveform(longArrayOf(0, 300, 150, 300), intArrayOf(0, 64, 0, 128), -1))
                 }
             }
+            is RecordingServiceState.Finalizing -> {
+                if (oldState is RecordingServiceState.Active) {
+                    showToast(context.getString(R.string.recording_finalizing_title))
+                    vibrate(VibrationEffect.createWaveform(longArrayOf(0, 200, 100, 200), intArrayOf(0, 128, 0, 64), -1))
+                }
+            }
             else -> {}
         }
     }
@@ -240,24 +256,21 @@ class RecordingNotificationHelper(private val context: Context) {
             else -> context.getString(R.string.post_recording_notification_unknown_caller)
         }
 
-        // Play action
-        val playIntent = Intent(Intent.ACTION_VIEW).apply {
-            setDataAndType(fileUri, "audio/*")
-            flags = Intent.FLAG_GRANT_READ_URI_PERMISSION // Allows the receiving app to read the SAF file
+        // Open the vault library so encrypted audio is only played after its app-lock gate.
+        val playIntent = Intent(context, com.kitsumed.shizucallrecorder.MainActivity::class.java).apply {
+            flags = Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP
         }
         val playPendingIntent = PendingIntent.getActivity(
             context, REQUEST_CODE_OPEN_RECORDING, playIntent, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
         )
 
-        // Share action
-        val shareIntent = Intent(Intent.ACTION_SEND).apply {
-            type = "audio/*"
+        // All exports use the same lock-protected format picker; never send ciphertext as audio.
+        val shareIntent = Intent(context, com.kitsumed.shizucallrecorder.ui.ExportRecordingActivity::class.java).apply {
             putExtra(Intent.EXTRA_STREAM, fileUri)
-            flags = Intent.FLAG_GRANT_READ_URI_PERMISSION
+            identifier = fileUri.toString()
         }
-        val chooserIntent = Intent.createChooser(shareIntent, null)
         val sharePendingIntent = PendingIntent.getActivity(
-            context, REQUEST_CODE_SHARE_RECORDING, chooserIntent, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+            context, REQUEST_CODE_SHARE_RECORDING, shareIntent, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
         )
 
         // Delete action (Triggers our DeleteDialogConfirmationActivity)

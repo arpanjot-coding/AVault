@@ -8,8 +8,13 @@
 
 package com.kitsumed.shizucallrecorder.data.call
 
+import android.content.Context
+import com.kitsumed.shizucallrecorder.R
 import java.io.File
 import java.text.SimpleDateFormat
+import java.time.Instant
+import java.time.LocalDate
+import java.time.ZoneId
 import java.util.Date
 import java.util.Locale
 import java.util.UUID
@@ -50,12 +55,13 @@ data class CallLogEntry(
         }
     }
 
-    fun getDateGroup(): String {
-        val now = System.currentTimeMillis()
-        val diff = now - timestamp
+    fun getDateGroup(context: Context): String {
+        val zone = ZoneId.systemDefault()
+        val callDate = Instant.ofEpochMilli(timestamp).atZone(zone).toLocalDate()
+        val today = LocalDate.now(zone)
         return when {
-            diff < 24 * 60 * 60 * 1000L -> "Today"
-            diff < 48 * 60 * 60 * 1000L -> "Yesterday"
+            callDate == today -> context.getString(R.string.date_group_today)
+            callDate == today.minusDays(1) -> context.getString(R.string.date_group_yesterday)
             else -> {
                 val sdfDate = SimpleDateFormat("MMM d, yyyy", Locale.getDefault())
                 sdfDate.format(Date(timestamp))
@@ -64,7 +70,7 @@ data class CallLogEntry(
     }
 
     fun getFormattedDuration(): String {
-        if (durationSeconds <= 0) return "< 5s"
+        if (durationSeconds <= 0) return "00:00"
         val min = durationSeconds / 60
         val sec = durationSeconds % 60
         return String.format(Locale.US, "%02d:%02d", min, sec)

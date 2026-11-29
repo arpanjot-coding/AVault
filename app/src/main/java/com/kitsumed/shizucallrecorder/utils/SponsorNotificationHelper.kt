@@ -17,6 +17,7 @@ import android.content.Intent
 import android.content.pm.PackageManager
 import android.graphics.BitmapFactory
 import androidx.core.app.NotificationCompat
+import androidx.core.content.ContextCompat
 import com.kitsumed.shizucallrecorder.R
 import java.util.concurrent.TimeUnit
 
@@ -24,16 +25,17 @@ object SponsorNotificationHelper {
     private const val CHANNEL_ID_REMINDER = "support_project_reminder_channel"
     private const val REMINDER_NOTIFICATION_ID = 228
 
-    fun showSupportReminderNotification(context: Context) {
+    fun showSupportReminderNotification(baseContext: Context) {
+        val context = ContextCompat.getContextForLanguage(baseContext)
         val manager = context.getSystemService(NotificationManager::class.java)
 
         val groupId = "app_info_channel_group"
-        val group = NotificationChannelGroup(groupId, "App General & Support")
+        val group = NotificationChannelGroup(groupId, context.getString(R.string.sponsor_title))
         manager.createNotificationChannelGroup(group)
 
         val reminderChannel = NotificationChannel(
             CHANNEL_ID_REMINDER,
-            "Project Support Reminder",
+            context.getString(R.string.sponsor_title),
             NotificationManager.IMPORTANCE_DEFAULT
         ).apply {
             this.group = groupId

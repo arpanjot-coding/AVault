@@ -74,7 +74,7 @@
         <section id="test">
           <h2>Make a test recording</h2>
           <p>Make a short call with someone who agrees to the recording. Look for AVault’s recording notification. When the call ends, open the library, play the saved recording and check that both sides are audible. Repeat the test for each calling app you plan to use.</p>
-          <p>If you enable encryption, check that your test recording saves as a <code>.vault</code> file before relying on encrypted storage. Android denied that write in shared storage during testing on an Android 16 emulator, and the app retained the unencrypted audio.</p>
+          <p>Starting with AVault 2.1.0, new recordings are saved in private app storage. This fixes an earlier shared-storage restriction that could prevent encryption. When encryption is enabled, completed recordings use the <code>.vault</code> format. Export creates an unencrypted audio copy in the original format, MP3 or WAV. Existing recordings remain accessible; uninstalling AVault or clearing app data removes private recordings and encryption keys.</p>
         </section>
         <section id="manual">
           <h2>Record only the calls you choose</h2>

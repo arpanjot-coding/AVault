@@ -77,6 +77,12 @@ Gumagamit ang app ng **Shizuku** para ma-access ang sistema nang walang root. Ma
 <a id="features"></a>
 ## Mga tampok
 
+<!-- APP_FEATURES_START -->
+- **Wika.** Interface at mga notification sa 20 wika.
+- **Manu-manong simulan ang recording.** I-tap ang Simulan sa notification ng AVault habang may papasok o papalabas na tawag. Walang recording para sa mga nilaktawang tawag.
+- **I-export ang recording (Orihinal na audio / MP3 / WAV).** Pumili ng format ng audio. Hindi naka-encrypt ang ie-export na kopya; mananatili ang recording sa vault.
+<!-- APP_FEATURES_END -->
+
 - **Maayos na aklatan.** Maghanap ayon sa contact, numero ng telepono o app, na may mga filter para sa tawag sa telepono, suportadong app sa pagtawag at naka-save na recording.
 - **Naka-encrypt na audio.** Kapag pinagana, ini-encrypt ng AES-256-GCM ang mga recording gamit ang mga key na pinamamahalaan ng Android Keystore. Nakasalalay sa device ang proteksiyon ng hardware.
 - **Lock ng app.** Protektahan ang pag-access gamit ang hiwalay na PIN o suportadong biometric/device authentication. Itakda ang awtomatikong pag-lock at pagkapribado ng screen.

@@ -60,6 +60,9 @@ jobs:
     steps:
       - name: Checkout Repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 #v7.0.1
+
+      - name: Check Android translations
+        run: python3 tools/check_android_localization.py
       
       # Set up Java 17 (recommended Android Gradle Plugin & Supported By F-Droid)
       - name: Setup Java 17

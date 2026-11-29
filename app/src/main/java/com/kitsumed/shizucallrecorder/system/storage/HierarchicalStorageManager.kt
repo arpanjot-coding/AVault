@@ -10,7 +10,6 @@ package com.kitsumed.shizucallrecorder.system.storage
 
 import android.content.Context
 import android.net.Uri
-import android.os.Environment
 import android.os.ParcelFileDescriptor
 import androidx.core.content.FileProvider
 import com.kitsumed.shizucallrecorder.data.call.CallDirection
@@ -21,6 +20,7 @@ import java.io.File
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
+import java.util.UUID
 
 object HierarchicalStorageManager {
 
@@ -32,35 +32,12 @@ object HierarchicalStorageManager {
     )
 
     fun getBaseRecordingsDirectory(context: Context): File {
-        // Option A: Primary AVault folder on external storage with seamless legacy migration
-        val avaultDir = File(Environment.getExternalStorageDirectory(), "Recordings/AVault")
-        val legacyDir = File(Environment.getExternalStorageDirectory(), "Recordings/ShizuCalls")
-        if (legacyDir.exists()) {
-            if (!avaultDir.exists()) avaultDir.mkdirs()
-            legacyDir.listFiles()?.forEach { file ->
-                val target = File(avaultDir, file.name)
-                if (!target.exists()) {
-                    file.renameTo(target)
-                }
-            }
-            if (legacyDir.listFiles()?.isEmpty() == true) {
-                legacyDir.delete()
-            }
+        // Both unfinished audio and encrypted files must stay in the private vault.
+        // Scoped storage may allow .ogg in public Recordings but reject .vault/.tmp.
+        // Existing indexed paths remain readable; never rename legacy folders here.
+        return File(context.filesDir, "Recordings").also {
+            check(it.isDirectory || it.mkdirs()) { "Cannot create private recordings directory" }
         }
-        if (avaultDir.exists() || avaultDir.mkdirs()) {
-            return avaultDir
-        }
-
-        // Option B: App-specific external recordings directory (always writable on Android 11-16)
-        val extDir = context.getExternalFilesDir(Environment.DIRECTORY_RECORDINGS)
-        if (extDir != null && (extDir.exists() || extDir.mkdirs())) {
-            return extDir
-        }
-
-        // Option C: Internal storage fallback
-        val fallback = File(context.filesDir, "Recordings")
-        fallback.mkdirs()
-        return fallback
     }
 
     fun resolveAppType(metadata: EnrichedCallData): String {
@@ -77,8 +54,8 @@ object HierarchicalStorageManager {
     }
 
     private fun sanitizePathComponent(raw: String): String {
-        val sanitized = raw.replace(Regex("[^a-zA-Z0-9._ -]"), "_").trim()
-        return sanitized.ifBlank { "Unknown" }
+        val sanitized = raw.replace(Regex("[^\\p{L}\\p{N}._ -]"), "_").trim().take(40)
+        return sanitized.takeUnless { it.isBlank() || it == "." || it == ".." } ?: "Unknown"
     }
 
     fun getDestinationFile(
@@ -104,7 +81,7 @@ object HierarchicalStorageManager {
         val targetDir = File(baseDir, "$appType/$safeContact/$monthFolder")
         targetDir.mkdirs()
 
-        val fileName = "${datePrefix}_${directionStr}_${safeContact}.$extension"
+        val fileName = "${datePrefix}_${directionStr}_${safeContact}_${UUID.randomUUID()}.$extension"
         return File(targetDir, fileName)
     }
 
@@ -116,10 +93,7 @@ object HierarchicalStorageManager {
         return try {
             val file = getDestinationFile(context, metadata, codec)
             file.parentFile?.mkdirs()
-            if (file.exists()) {
-                file.delete()
-            }
-            file.createNewFile()
+            check(file.createNewFile()) { "Recording file already exists" }
 
             val pfd = ParcelFileDescriptor.open(
                 file,
@@ -150,14 +124,10 @@ object HierarchicalStorageManager {
     }
 
     fun getShareableUri(context: Context, file: File): Uri {
-        return try {
-            FileProvider.getUriForFile(
+        return FileProvider.getUriForFile(
                 context,
                 "${context.packageName}.fileprovider",
                 file
             )
-        } catch (e: Exception) {
-            Uri.fromFile(file)
-        }
     }
 }
