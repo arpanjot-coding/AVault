@@ -1,61 +1,19 @@
-[Back to Support Documentation](./SUPPORT.md)
-# AVault Configuration Guide
+# Recording and storage
 
-This guide covers setup, permissions, security settings, and storage retention options for **AVault**.
+[Setup and permissions](SETUP.md) · [Troubleshooting](troubleshooting.md) · [Support](SUPPORT.md)
 
-## Recording start and export in 2.1.0
+## Choose when to record
 
-Enable **Start recordings manually** in Recording settings to receive a **Start** notification during a call. No audio is captured until you tap Start. Pause and Resume remain available, and hanging up saves the recording. Skipped calls create no recording.
+Get permission from everyone involved before recording. Make a short, agreed test call and play it back before relying on any configuration.
 
-New recordings use AVault's private app storage. Existing indexed recordings remain accessible. Uninstalling AVault or clearing app data removes private recordings and their encryption keys.
+- **Phone calls.** Set AVault as the default Phone app to handle mobile calls. Check the incoming and outgoing recording switches separately. With **Start recordings manually** enabled, tap **Start** in the call notification. Skipping that step leaves no recording.
+- **Calls in other apps.** Pair the [companion app](https://www.humnod.com/products/avault/helper). Check **Automatically record app calls** in AVault and **App call detection (VoIP)** in Helper. On Android 14 or later, review notification access under **Calls in other apps** in Helper. To opt in to starts from those notifications, turn on **Record detected calls automatically**. [Review the call rules](SETUP.md#calls-in-other-apps) before turning it on. Android may still require you to tap to start. Detection and audio capture vary by device and calling app.
+- **Finding a call.** Use Recents for phone call history. Look in the Vault for saved recordings, including those from other apps. Opening a recent call and finding no playback action can simply mean there is no matching recording.
 
-Open a recording's options and choose **Export audio**, then select **Original audio**, **MP3**, or **WAV**. Original preserves the recorded bytes and quality; MP3 is widely compatible; WAV is uncompressed and larger. Choose **Share** or **Save file**. Exported audio is unencrypted and is controlled by the destination app or folder.
+## Protect recordings
 
-Under Visual settings, **Language** supports the same 20 languages as the website, including Arabic, Persian and Urdu with right-to-left layouts. Language changes also apply to recording notifications.
+Check the app lock and encryption settings separately. A PIN controls access to the app. The Android Keystore protects the encryption key on that installation. A PIN cannot recover a lost key.
 
----
+Check the retention period before enabling automatic cleanup. Export anything you need to keep before clearing app data, uninstalling, switching installation sources or changing devices.
 
-## 1. System Integration & Permissions
-
-AVault requires specific Android runtime permissions to detect call state transitions and integrate with system audio capture:
-- **Phone / Telecom Permissions:** Required to detect incoming and outgoing calls, identify contacts, and interface with the Android Telecom subsystem.
-- **Battery Exemption:** Required to ensure Android's Power Manager does not terminate the vault during background call state transitions.
-- **System Shell Integration:** Supported through [Shizuku](https://shizuku.rikka.app) to authorize internal audio capture without requiring device rooting.
-
----
-
-## 2. Security & Privacy Settings
-
-Inside AVault's **Settings > Security and App Lock**:
-- **App Lock Protection:** Toggle authentication requirement to open AVault and view recorded conversations.
-- **Biometric and Screen Lock:** Unlock using Fingerprint, Face recognition, or your device passcode.
-- **App PIN:** Configure an independent four-digit PIN. PIN hashes use PBKDF2-HMAC-SHA256; the PIN gates the interface and is separate from the audio encryption key.
-- **Screen & Recents Privacy:** Activates Android `FLAG_SECURE` to block screenshots and blur/hide conversation contents in the Recent Apps overview.
-- **Recording encryption:** Encrypt recorded audio using AES-256-GCM via Android Keystore (`.vault`). Hardware backing depends on the device. See [security notes](../SECURITY.md) for playback and export limits.
-
----
-
-## 3. Storage & Auto-Cleanup Settings
-
-Inside AVault's **Settings > Storage & Auto-Cleanup**:
-- **Auto-Delete Old Conversations:** Automatically cleans up expired conversations to optimize storage space.
-- **Retention Period:** Configurable thresholds including:
-  - 7 days (1 week)
-  - 14 days (2 weeks)
-  - 30 days (1 month, default)
-  - 60 days (2 months)
-  - 90 days (3 months)
-  - 180 days (6 months)
-  - 365 days (1 year)
-- **Bookmarks:** Open a recording’s options menu to bookmark it. Bookmarks are available whether auto-delete is on or off; bookmarked recordings are excluded from automatic cleanup. They can still be deleted manually.
-- **Run Auto-Cleanup Now:** Perform an on-demand cleanup pass to immediately reclaim storage.
-
----
-
-## 4. Audio Engine Configuration
-
-Inside AVault's **Settings > Audio configuration**:
-- **Audio Source:** Configure Voice Call, Playback Capture, or system microphone routes.
-- **Audio Codec:** Select high-efficiency **Opus** or widely compatible **AAC**.
-- **Bitrate:** Adjustable audio compression from 16 kbps to 128 kbps.
-- **Split Uplink/Downlink Audio:** Records caller audio on the left channel and remote participant audio on the right channel for clean stereo separation.
+In the Vault, open the recording’s options and choose **Export audio**. Original audio keeps the recorded format. MP3 is widely supported, and WAV uses more space. Exported copies are unencrypted. Choose a trusted destination, then open the exported file to check it.

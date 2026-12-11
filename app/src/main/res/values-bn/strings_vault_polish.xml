@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vault_review_cleanup">মুছে ফেলার আগে যাচাই করুন</string>
+    <string name="vault_none_eligible">মুছে ফেলার উপযুক্ত কোনো রেকর্ডিং নেই।</string>
+    <string name="vault_cleanup_cutoff">%1$s এর আগে করা যেসব রেকর্ডিংয়ে বুকমার্ক নেই, সেগুলো স্থায়ীভাবে মুছে যাবে। বুকমার্ক করা রেকর্ডিংগুলো রাখা হবে।</string>
+    <plurals name="vault_cleanup_confirm">
+        <item quantity="one">%1$dটি রেকর্ডিং মুছুন</item>
+        <item quantity="other">%1$dটি রেকর্ডিং মুছুন</item>
+    </plurals>
+    <string name="vault_cleanup_skipped">%2$dটির মধ্যে %1$dটি মুছে ফেলা হয়েছে। কিছু রেকর্ডিং বদলে গেছে বা পাওয়া যায়নি।</string>
+    <string name="vault_encrypt_new">নতুন রেকর্ডিং এনক্রিপ্ট করুন</string>
+    <string name="vault_encrypt_scope">AES-256 দিয়ে নতুন রেকর্ডিং সুরক্ষিত রাখুন। আগের রেকর্ডিং এনক্রিপ্ট করতে নিচের বিকল্পটি ব্যবহার করুন।</string>
+    <string name="vault_encrypt_previous">আগের রেকর্ডিং এনক্রিপ্ট করুন</string>
+    <string name="vault_helper_connected">AVault Helper সংযুক্ত আছে</string>
+    <string name="vault_helper_checking">AVault Helper যাচাই করা হচ্ছে…</string>
+    <string name="vault_helper_untrusted">AVault Helper ঠিকমতো ইনস্টল হয়েছে কি না দেখুন</string>
+    <string name="vault_empty_description">কল শেষ হলে আপনার রেকর্ডিং এখানে দেখা যাবে।</string>
+    <string name="vault_details">রেকর্ডিংয়ের বিবরণ</string>
+    <string name="vault_check_audio">অডিও যাচাই করুন</string>
+    <string name="vault_no_audio">অডিও নেই</string>
+    <string name="vault_playback_speed">প্লেব্যাকের গতি, %1$s</string>
+    <string name="vault_screening_on">কল ফিল্টার চালু আছে।</string>
+    <string name="vault_screening_off">কল ফিল্টার বন্ধ আছে। এই নম্বরগুলো ব্লক করতে স্প্যাম সুরক্ষা চালু করুন।</string>
+    <string name="vault_pin_retry">এখন আবার পিন দিতে পারেন।</string>
+    <string name="vault_pin_wait">অনেকবার চেষ্টা করা হয়েছে। পিন দেওয়া সাময়িকভাবে বন্ধ আছে।</string>
+    <string name="vault_filter_recordings">রেকর্ডিং ফিল্টার করুন</string>
+</resources>

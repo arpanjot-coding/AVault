@@ -1,0 +1,11 @@
+<resources>
+    <string name="setup_access_intro">اپنی پسند کی سہولتیں منتخب کریں۔ آپ ریکارڈ کیے بغیر بھی کال کر سکتے ہیں۔ مائیکروفون تک رسائی کی اجازت بعد میں سیٹنگز سے دے سکتے ہیں۔</string>
+    <string name="setup_continue_without_recording">ریکارڈ کیے بغیر جاری رکھیں</string>
+    <string name="setup_mic_needed">کالز ریکارڈ کرنے کے لیے مائیکروفون تک رسائی کی اجازت دیں۔</string>
+    <string name="setup_open_settings">سیٹنگز کھولیں</string>
+    <string name="setup_done">ہو گیا</string>
+    <string name="setup_accept_continue">اتفاق کریں اور آگے بڑھیں</string>
+    <string name="setup_storage_notice">ریکارڈنگز اسی ڈیوائس کے والٹ میں رہتی ہیں۔ آپ جو کاپیاں ایکسپورٹ یا شیئر کرتے ہیں وہ والٹ سے باہر ہوتی ہیں۔</string>
+    <string name="setup_storage_title">اس ڈیوائس پر</string>
+    <string name="setup_welcome_body">کالز، رابطوں اور ریکارڈنگز کا نظم ایک ہی جگہ کریں۔</string>
+</resources>

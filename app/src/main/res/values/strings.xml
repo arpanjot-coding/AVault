@@ -1,11 +1,3 @@
-<!--
-  ~ AVault: FOSS Call recording powered through ADB/Shizuku!
-  ~  Copyright (C) 2026-present AVault Team
-  ~  This software is licensed under the GNU General Public License v3 or later, 
-  ~  The full license text is available in the LICENSE file at the root of this project.
-  ~  This software is distributed WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
-  -->
-
 <resources tools:ignore="MissingTranslation" xmlns:tools="http://schemas.android.com/tools">
     <!-- ========================================== -->
     <!-- GENERAL MESSAGES & APP LEVEL               -->
@@ -29,7 +21,6 @@
     <string name="general_deleted">Deleted</string>
     <string name="general_system_limitation">System Limitation</string>
     <string name="general_system_limitation_message">AVault will not work on this device as your shell application does not have the required permissions:\n\n%1$s\n\nThere is nothing you can do about this, the app cannot function and will now close.</string>
-    <string name="general_permission_escalation_exhausted">Failed to gain \'%1$s\' permission \'%2$s\'.\nAll escalation steps (%3$d) were exhausted.\n\nPlease ensure that Shizuku is currently running as this may be causing this error.\n\nYour OEM may also be actively blocking or reverting all of our permission changes. Please look into your phone settings to see if there is anything that could disable that behavior.\n\nDevices from Vivo, Oppo, Xiaomi, and other Chinese vendors often include aggressive system restrictions that may completely block access to this permission.\n\nIf you find a way to grant yourself the required permission manually with ADB, please report it to us by creating an issue on GitHub!</string>
 
     <!-- ========================================== -->
     <!-- ACCESSIBILITY (TalkBack)                   -->
@@ -61,7 +52,10 @@
     <string name="sponsor_title">Support the Project</string>
     <string name="sponsor_body_title">Support AVault Development</string>
     <string name="sponsor_body">AVault is a free, open-source Android app for organising call recordings. It offers optional AES-256-GCM encryption using Android Keystore, app lock and retention controls. Hardware backing depends on the device.\n\nThere are no ads, tracking or analytics. Recording compatibility varies by phone and calling app. If AVault is useful to you, please consider supporting its development.</string>
-    <string name="sponsor_days_used">You\'ve been using AVault for %1$d days!</string>
+    <plurals name="sponsor_days_used">
+        <item quantity="one">You\'ve been using AVault for %1$d day!</item>
+        <item quantity="other">You\'ve been using AVault for %1$d days!</item>
+    </plurals>
 
     <string name="sponsor_way_to_help">Ways you can help:</string>
     <string name="sponsor_way_github_sponsor_title">Become a GitHub Sponsor</string>
@@ -76,6 +70,8 @@
     <string name="sponsor_github_sponsor_button">Sponsor on GitHub</string>
     <string name="sponsor_github_star_button">Star Repo</string>
     <string name="sponsor_maybe_later_button">Maybe Later</string>
+    <string name="sponsor_share_chooser">Share AVault</string>
+    <string name="sponsor_share_text">Check out AVault, a private open-source call recorder and dialer by HumNod.</string>
 
     <string name="sponsor_notification_body">This project is free, open-source, and contains zero ads. If this tool helped you in your daily life, consider checking out ways to support the project development!</string>
     <string name="sponsor_notification_action">View Support Options</string>
@@ -84,7 +80,7 @@
 
     <!-- Permissions Screen -->
     <string name="permissions_title">Permissions Setup</string>
-    <string name="permissions_intro">We need a few permissions to start recoding. Tap "Grant Access" and approve each item.</string>
+    <string name="permissions_intro">We need a few permissions to start recording. Tap "Grant Access" and approve each item.</string>
     <string name="permissions_grant_access">Grant Access</string>
     <string name="permissions_status_granted">Granted</string>
     <string name="permissions_status_required">Required</string>
@@ -93,27 +89,19 @@
     <string name="permission_notifications_description">Used for recording status and error alerts.</string>
 
     <string name="permission_contacts_label">Contacts</string>
-    <string name="permission_contacts_description">Used to filter known contacts for ignore rules.</string>
+    <string name="permission_contacts_description">Show caller names and choose which contacts to exclude from recording.</string>
 
     <string name="permission_phone_state_label">Phone State</string>
     <string name="permission_phone_state_description">Required to detect when a call starts or ends.</string>
 
     <string name="permission_call_log_label">Call Log</string>
-    <string name="permission_call_log_description">Required so we receive the unredacted phone number on phone state events.</string>
-
-    <string name="permission_manage_ongoing_calls_label">Manage Ongoing Calls</string>
-    <string name="permission_manage_ongoing_calls_description">AppOps permission automatically granted with Shizuku. Required to detect calls with InCallService.</string>
+    <string name="permission_call_log_description">Shows recent call history linked with your encrypted recordings.</string>
 
     <string name="permission_battery_label">Battery Optimization</string>
-    <string name="permission_battery_description">Keeps the app alive when it needs and allow to bypass possible background startup limitations.</string>
+    <string name="permission_battery_description">Allow AVault to run in the background so Android is less likely to interrupt call recording.</string>
 
     <!-- Same label as settings_recording_folder_label -->
     <string name="permission_storage_description">Select where recordings will be saved.</string>
-
-    <string name="permission_shizuku_label" translatable="false">Shizuku</string>
-    <string name="permission_shizuku_description">Required to start the audio recording (ShellService) with scrcpy.</string>
-    <string name="permission_shizuku_not_running">Not running</string>
-    <string name="permission_shizuku_open">Open Shizuku</string>
 
     <!-- Settings Screen: Section Titles -->
     <string name="settings_section_about">About</string>
@@ -124,13 +112,6 @@
     <string name="settings_section_security">Security</string>
 
     <!-- Settings Screen: Security Section -->
-    <string name="settings_shizuku_auto_manage">Manage Shizuku</string>
-    <string name="settings_shizuku_auto_manage_desc">Automatically start and stop Shizuku</string>
-    <string name="settings_shizuku_auth_key">Shizuku Intents Auth Key</string>
-    <string name="settings_shizuku_start_on_record">Start only when recording</string>
-    <string name="settings_shizuku_start_on_record_desc">Shizuku will only start when you press record or an auto-recording rule matches</string>
-    <string name="settings_shizuku_keep_alive">Keep Shizuku alive</string>
-    <string name="settings_shizuku_keep_alive_desc">Do not send the stop intent</string>
 
     <!-- Settings Screen: Recording Section -->
     <string name="settings_call_detection_method">Call Detection Method</string>
@@ -141,10 +122,11 @@
     <string name="call_detection_mode_incallservice_title" translatable="false">InCallService</string>
     <string name="call_detection_mode_incallservice_description">Use the modern InCallService API. This mode is more efficient and should provide better detection with a lot of informations.</string>
 
-    <string name="settings_record_third_party_calls">Record third-party apps</string>>
-    <string name="settings_record_third_party_calls_description">Record calls from third-party that integrate with Android telecom system. May result in silent or one-sided recordings.</string>
+    <string name="settings_record_third_party_calls">Automatically record app calls</string>
+    <string name="settings_record_third_party_calls_description">Records app calls when Android reports the call and allows audio capture. Availability depends on the calling app, phone and Android version.</string>
+    <string name="settings_helper_app_call_detection_off">App-call detection is turned off in AVault Helper.</string>
 
-    <string name="settings_tap_to_select_folder">Tap to select folder...</string>
+    <string name="settings_tap_to_select_folder">Tap to select folder…</string>
     <string name="settings_recording_folder_label">Recording Folder</string>
 
     <string name="settings_file_name_template">File Name Template</string>
@@ -267,7 +249,7 @@
     <string name="settings_open_github_Wiki">Open Wiki</string>
 
     <!-- ContactSelection Dialog -->
-    <string name="contact_search_hint">Search by name or number...</string>
+    <string name="contact_search_hint">Search by name or number…</string>
     <string name="contact_select_all">Select all</string>
     <string name="contact_unselect_all">Unselect all</string>
 
@@ -282,7 +264,6 @@
     <string name="recording_notification_current_country_tip">🏠Home-Country</string>
     <string name="recording_notification_title">Started</string>
     <string name="recording_notification_press_to_start">Tap to activate</string>
-    <string name="recording_notification_waiting_shizuku">Connecting to service...</string>
     <string name="recording_notification_press_to_pause">Tap to pause</string>
     <string name="recording_notification_press_to_resume">Tap to resume</string>
     <string name="recording_toast_standby">Entering standby for %1$s call.</string>
@@ -300,15 +281,10 @@
     <string name="recording_error_title">Recording Error</string>
     <string name="recording_error_folder_missing">Recording storage is unavailable. Check available device storage and try again.</string>
     <string name="recording_error_file_creation">Could not create the recording file. Check available device storage and try again.</string>
-    <string name="recording_error_cannot_reach_binder">Failed to start the recording. An error occurred when calling the ShellService binder method.</string>
+    <string name="recording_error_cannot_reach_binder">Recording service connection unavailable.</string>
     <string name="recording_unexpected_error">An unexpected error occurred during recording. Please report this with the steps to reproduce and the apps logs.</string>
     <string name="recording_failure_capture_start_failed">An error occurred when the audio capture started.</string>
     <string name="recording_failure_capture_read_failed">An error occurred when reading and processing the captured audio.</string>
-    <!-- Recording Service: Errors Shizuku -->
-    <string name="recording_error_shizuku_disconnected_unexpectedly">Shizuku disconnected unexpectedly, causing the recording process to stop. (Shizuku-Server process died)</string>
-    <string name="recording_shizuku_not_started">Shizuku-Server process is stopped. Please start Shizuku and ensure it is always able to run when the app wants to record audio.</string>
-    <string name="recording_shizuku_permission_denied">Please allow the application to use Shizuku. Permission was denied.</string>
-    <string name="recording_shizuku_auth_key_missing">Shizuku Intents authentication key is missing. Please enter it in the app settings.</string>
     <string name="settings_category_recording">Recording</string>
     <string name="settings_category_privacy">Privacy</string>
     <string name="settings_category_storage">Storage</string>

@@ -1,11 +1,5 @@
 <div lang="fa" dir="rtl">
 
-<p align="center">
-  <a href="https://arpanjot-coding.github.io/AVault/fa/">
-    <img src="../docs/assets/social-card.jpg" alt="AVault — تماس را نگه دارید. آن را برای خودتان نگه دارید. خزانهٔ صوتی خصوصی برای Android." width="100%">
-  </a>
-</p>
-
 <a id="avault"></a>
 <h1 align="center">AVault</h1>
 <!-- README_LANGUAGES_START -->
@@ -34,9 +28,9 @@
 <!-- README_LANGUAGES_END -->
 <p align="center">جایی خصوصی برای گفت‌وگوهای شما.</p>
 <p align="center">
-  <a href="https://arpanjot-coding.github.io/AVault/fa/">وب‌سایت</a> ·
-  <a href="https://github.com/arpanjot-coding/AVault/releases/latest">دریافت</a> ·
-  <a href="../docs/configuration.md">راه‌اندازی و پیکربندی</a> ·
+  <a href="https://www.humnod.com/products/avault">وب‌سایت</a> ·
+  <a href="https://www.humnod.com/products/avault#downloads">دریافت</a> ·
+  <a href="../docs/SETUP.md">راه‌اندازی و پیکربندی</a> ·
   <a href="../SECURITY.md">امنیت</a>
 </p>
 
@@ -44,33 +38,27 @@ AVault یک ضبط‌کنندهٔ تماس Android و خزانهٔ صوتی رم
 
 > **کاربرد موردنظر:** پژوهش قانونی، آموزش و ارزیابی مبتنی بر رضایت، روی دستگاه‌ها و گفت‌وگوهایی که مجاز به ضبط آن‌ها هستید. AVault از طرف شما رضایت نمی‌گیرد و مجوز قانونی را تعیین نمی‌کند. نرم‌افزار به همان شکل موجود و تابع اعلان‌های مجوز مربوط و قوانین غیرقابل‌استثنا ارائه می‌شود. پیش از استفاده، [سلب مسئولیت استفاده، ضمانت و مسئولیت](../DISCLAIMER.md) را بخوانید.
 
-برنامه برای دسترسی به سیستم بدون root از **Shizuku** استفاده می‌کند. روی **Android 11 (API 30) و نسخه‌های جدیدتر** نصب می‌شود؛ پشتیبانی ضبط به گوشی، نسخهٔ Android، منبع صدا و برنامهٔ تماس بستگی دارد. پیش از اتکا به تنظیمات، یک ضبط آزمایشی انجام دهید.
+**Android 11+** · [AVault 2.2.0 (49)](https://www.humnod.com/products/avault#downloads) · [AVault Helper 1.0.13 (14)](https://www.humnod.com/products/avault/helper)
 
 <a id="a-look-inside"></a>
 ## نگاهی به درون
 
 <p align="center">
-  <img src="../docs/assets/library.webp" alt="کتابخانهٔ AVault با ضبط‌های نمونه، جست‌وجو، فیلتر و نشانک" width="29%">
-  &nbsp;
-  <img src="../docs/assets/lock.webp" alt="صفحهٔ قفل PIN در AVault" width="29%">
-  &nbsp;
-  <img src="../docs/assets/settings.webp" alt="تنظیمات AVault دسته‌بندی‌شده بر اساس موضوع" width="29%">
+  <img src="../docs/assets/current/recents.png" alt="AVault · Recents" width="30%">
+  <img src="../docs/assets/current/call.png" alt="AVault · Call" width="30%">
+  <img src="../docs/assets/current/vault.png" alt="AVault · Vault" width="30%">
 </p>
-<p align="center"><sub>صفحه‌های واقعی برنامهٔ Android. مخاطبان و ضبط‌ها داده‌های نمونهٔ نمایشی هستند.</sub></p>
 
 <a id="contents"></a>
 ## فهرست
 
 - [ویژگی‌ها](#features)
-- [نصب و راه‌اندازی Shizuku](#get-started)
+- [نصب و راه‌اندازی AVault Helper](#get-started)
 - [مرجع پیکربندی](#configuration-reference)
-- [برنامه چگونه کار می‌کند](#how-the-application-works)
 - [قالب رمزگذاری و مدیریت کلید](#encryption-format-and-key-management)
 - [مرزهای حریم خصوصی و امنیت](#privacy-accurately-described)
 - [ساخت از کد منبع](#build-from-source)
 - [عیب‌یابی](#troubleshooting)
-- [اعتبارسنجی و سازگاری](#validation-and-compatibility)
-- [وب‌سایت و ترجمه‌ها](#website-and-product-images)
 - [استفادهٔ مسئولانه، ضمانت و مسئولیت](#responsible-use-warranty-and-liability)
 - [یادداشت‌های مجوز](#licensing-notes)
 
@@ -94,42 +82,10 @@ AVault یک ضبط‌کنندهٔ تماس Android و خزانهٔ صوتی رم
 <a id="get-started"></a>
 ## شروع کنید
 
-1. یک APK از [GitHub Releases](https://github.com/arpanjot-coding/AVault/releases/latest) دریافت و روی گوشی نصب کنید.
-2. [Shizuku](https://shizuku.rikka.app/) را نصب کنید و برای اجرای سرویس با اشکال‌زدایی بی‌سیم یا ADB، [راهنمای راه‌اندازی](https://shizuku.rikka.app/guide/setup/) آن را دنبال کنید.
-3. AVault را باز کنید، اعلان اجرای نخست را بخوانید و فهرست مجوزها را دنبال کنید. در Shizuku به AVault مجوز دهید.
-4. قواعد ضبط، رمزگذاری، قفل برنامه و تنظیمات نگهداری را انتخاب کنید. یک ضبط آزمایشی انجام دهید و هر دو سوی گفت‌وگو را بررسی کنید.
+1. [AVault](https://www.humnod.com/products/avault#downloads) را از HumNod نصب کنید و آن را به‌عنوان برنامهٔ پیش‌فرض تماس انتخاب کنید. پیش از تماس، تنظیمات ضبط خودکار را بررسی کنید و رضایت همهٔ شرکت‌کنندگان را بگیرید.
+2. برای ضبط، [AVault Helper](https://www.humnod.com/products/avault/helper) را نیز از HumNod روی همان گوشی نصب کنید. مراحل جفت‌سازی را از طریق وای‌فای یا USB دنبال کنید. صدای ضبط‌شدهٔ تماس‌های برنامه‌های دیگر فقط در صندوق نمایش داده می‌شود. امکان ضبط صدا به دستگاه و برنامه بستگی دارد، پس ابتدا با رضایت همه آن را آزمایش کنید.
 
-ممکن است پس از راه‌اندازی مجدد گوشی، اجرای دوبارهٔ Shizuku لازم باشد. برنامه‌های تماس شخص ثالث ممکن است ضبط را محدود کنند یا صدای یک‌طرفه/بی‌صدا تولید کنند. [راهنمای پیکربندی](../docs/configuration.md) و [راهنمای عیب‌یابی](../docs/troubleshooting.md) را ببینید.
-
-<a id="wireless-debugging"></a>
-### اشکال‌زدایی بی‌سیم
-
-روی دستگاه Android پشتیبانی‌شده از روند جفت‌سازی Shizuku استفاده کنید. به شبکهٔ Wi-Fi قابل‌اعتماد وصل شوید، Developer options و Wireless debugging را فعال کنید و سپس دستورهای جفت‌سازی در Shizuku را دنبال کنید. سرویس را اجرا کنید و هنگام درخواست به AVault مجوز دهید. کد جفت‌سازی یا جزئیات اتصال اشکال‌زدایی را منتشر نکنید.
-
-<a id="usb--adb"></a>
-### USB / ADB
-
-USB debugging را فعال کنید و رایانه را روی گوشی تأیید کنید. مطمئن شوید ADB دستگاه موردنظر را با وضعیت `device` نشان می‌دهد، نه `unauthorized` یا `offline`:
-
-<div dir="ltr">
-
-```sh
-adb devices -l
-```
-
-</div>
-
-پس از نصب Shizuku، دستور راه‌اندازی USB در مستندات آن چنین است:
-
-<div dir="ltr">
-
-```sh
-adb shell sh /sdcard/Android/data/moe.shizuku.privileged.api/start.sh
-```
-
-</div>
-
-اگر مسیر راه‌اندازی متفاوت بود، از دستورهای فعلی برنامهٔ Shizuku استفاده کنید. مجوزدهی همچنان تصمیمی روی خود دستگاه است. هنگام اتصال چند دستگاه، برای نصب و عیب‌یابی از `adb -s DEVICE_SERIAL ...` استفاده کنید.
+[Wi-Fi / USB](../docs/SETUP.md#connect-avault-helper) · [AVault Helper · VoIP](../docs/SETUP.md#calls-in-other-apps)
 
 <a id="updating-an-existing-vault"></a>
 ### به‌روزرسانی خزانهٔ موجود
@@ -144,7 +100,6 @@ adb shell sh /sdcard/Android/data/moe.shizuku.privileged.api/start.sh
 <a id="recording"></a>
 ### ضبط
 
-- روش شناسایی تماس پشتیبانی‌شده را انتخاب کنید. InCallService و شناسایی وضعیت تلفن به مجوزهای متفاوتی نیاز دارند.
 - ضبط خودکار تماس ورودی و خروجی را خاموش کنید تا برنامه منتظر لمس **شروع** در اعلان AVault بماند. با لمس شما ضبط شروع و با قطع تماس ذخیره می‌شود. تماس‌هایی که ضبطشان را شروع نمی‌کنید، ضبطی ایجاد نمی‌کنند.
 - ضبط خودکار تماس ورودی و خروجی را جداگانه تنظیم کنید.
 - هرگاه حالت انتخابی اطلاعات لازم را فراهم کند، تماس‌گیرندگان ناشناس، تماس‌های میان کشورها و مخاطبان انتخابی را شامل یا مستثنا کنید.
@@ -166,7 +121,7 @@ adb shell sh /sdcard/Android/data/moe.shizuku.privileged.api/start.sh
 - قفل برنامه را فعال و یک PIN چهاررقمی اختصاصی تنظیم کنید.
 - احراز هویت زیستی/دستگاهی پشتیبانی‌شده و زمان قفل خودکار را انتخاب کنید.
 - رمزگذاری ضبط و گزینهٔ حریم خصوصی صفحه/برنامه‌های اخیر را فعال کنید.
-- گزینه‌های اتصال Shizuku را بررسی کنید و فقط مجوزهای لازم برای پیکربندی خود را بدهید.
+- گزینه‌های اتصال AVault Helper را بررسی کنید و فقط مجوزهای لازم برای پیکربندی خود را بدهید.
 
 PIN و احراز هویت زیستی روش‌های جایگزین دسترسی‌اند؛ AVault آن‌ها را با هم به‌عنوان احراز هویت چندعاملی الزامی نمی‌کند. PIN دسترسی به رابط را کنترل می‌کند و کلید ضبط از آن مشتق نمی‌شود.
 
@@ -182,46 +137,10 @@ PIN و احراز هویت زیستی روش‌های جایگزین دسترس�
 
 از کنترل‌های ظاهر، حالت روشن، تاریک، سیستم یا رنگ‌های پویای پشتیبانی‌شده را انتخاب کنید. تنظیمات پیشرفته شامل قابلیت‌های عیب‌یابی و اطلاعات پروژه است. گزارش‌های عیب‌یابی ممکن است جزئیات حساس داشته باشند: پیش از اشتراک‌گذاری گزارش، آن‌ها را بررسی و اطلاعات حساس را حذف یا پنهان کنید.
 
-<a id="how-the-application-works"></a>
-## برنامه چگونه کار می‌کند
-
-AVault یک برنامهٔ Android با Kotlin / Jetpack Compose، مؤلفه‌های Material 3 و یکپارچگی جداگانه با سرویس shell دارای دسترسی ویژه است.
-
-1. **شناسایی تماس:** InCallService یا گیرندهٔ وضعیت تلفن، تغییرهای وضعیت تماس را گزارش می‌کند.
-2. **تصمیم:** RecordingDecisionEngine قواعد ضبط تنظیم‌شده و اطلاعات موجود تماس‌گیرنده را اعمال می‌کند.
-3. **دریافت صدا:** RecordingForegroundService ضبط را از طریق سرویس shell در Shizuku و مسیر دریافت صدای انتخابی هماهنگ می‌کند.
-4. **رمزگذاری رسانه:** رمزگذار رسانهٔ Android انتخاب‌شده یک فایل صوتی می‌سازد. ضبط به رفتار پلتفرم و برنامهٔ تماس وابسته است.
-5. **نهایی‌سازی:** وقتی رمزگذاری فعال است، سرویس تلاش می‌کند فایل صوتی کامل‌شده را در محفظهٔ `.vault` رمزگذاری و اصل را حذف کند. هنگام ضبط یا شکست رمزگذاری، دادهٔ بدون رمزگذاری ممکن است وجود داشته باشد؛ این جریان رمزگذاری‌شدهٔ مستقیم از میکروفون نیست.
-6. **نمایه‌سازی:** CallLogRepository نمایهٔ ضبط را به‌طور پایدار ذخیره می‌کند و به‌روزرسانی کتابخانه را به UI می‌فرستد.
-7. **پخش / خروجی:** رابط برای پخش یا اشتراک‌گذاری صریح، رمزگشایی موقت درخواست می‌کند. حفاظت و طول عمر این نسخه‌های موقت با اصل رمزگذاری‌شده متفاوت است.
-
-بخش‌های اصلی کد منبع:
-
-<div dir="ltr">
-
-```text
-app/src/main/java/com/kitsumed/shizucallrecorder/
-  data/                  Preferences, call index and recording models
-  integrations/shizuku/  Binder connection and permission handling
-  onboarding/            Setup and permission status
-  services/              Call detection, foreground recording and shell capture
-  system/security/       Keystore encryption and app lock
-  system/storage/        Recording locations and shareable URIs
-  ui/screens/            Library, settings, setup and lock screens
-  ui/theme/              Colour and typography system
-android-framework-hidden-stubs/
-                         Compile-time Android framework type stubs
-app/src/screenshots/     Isolated sample app for product photography
-```
-
-</div>
-
-تعریف‌های جایگزین چارچوب پنهان، ارجاع‌های زمان کامپایل را برآورده می‌کنند؛ چارچوب واقعی Android پیاده‌سازی‌های زمان اجرا را فراهم می‌کند. نسخهٔ اسکرین‌شات شناسهٔ برنامهٔ جداگانه دارد و خزانهٔ عادی را به‌روزرسانی نمی‌کند.
-
 <a id="encryption-format-and-key-management"></a>
 ## قالب رمزگذاری و مدیریت کلید
 
-قالب فعلی `.vault` در [VaultEncryptionManager](../app/src/main/java/com/kitsumed/shizucallrecorder/system/security/VaultEncryptionManager.kt) پیاده‌سازی شده است:
+قالب فعلی `.vault` در [VaultEncryptionManager](../app/src/main/java/io/avault/dialer/system/security/VaultEncryptionManager.kt) پیاده‌سازی شده است:
 
 - **بایت‌های 0–7:** سرآیند ASCII هشت‌بایتی `AVAULT01`.
 - **بایت‌های 8–19:** بردار مقداردهی اولیهٔ تصادفی 12‌بایتی.
@@ -233,7 +152,7 @@ app/src/screenshots/     Isolated sample app for product photography
 
 برنامه StrongBox را الزامی نمی‌کند و به‌طور مستقل نیز وجودش را گواهی نمی‌دهد. پشتوانهٔ سخت‌افزاری به دستگاه بستگی دارد. حفاظتی در برابر سیستم‌عامل نفوذشده، فرایند برنامهٔ نفوذشده، دسترسی اشکال‌زدایی ویژه یا کسی که بتواند از نشست بازشده استفاده کند وعده نمی‌دهد.
 
-هش‌های PIN برنامه از **PBKDF2-HMAC-SHA256**، نمک تصادفی 16‌بایتی، **150,000 تکرار** و مقدار مشتق‌شدهٔ 256‌بیتی استفاده می‌کنند. هش‌های قدیمی SHA-256 پس از تأیید موفق ارتقا می‌یابند. تلاش ناموفق، مهلت انتظار تحت مدیریت برنامه را فعال می‌کند؛ این قفل تصاعدیِ نمایی اعمال‌شده توسط سخت‌افزار نیست. [AppLockManager](../app/src/main/java/com/kitsumed/shizucallrecorder/system/security/AppLockManager.kt) را ببینید.
+هش‌های PIN برنامه از **PBKDF2-HMAC-SHA256**، نمک تصادفی 16‌بایتی، **150,000 تکرار** و مقدار مشتق‌شدهٔ 256‌بیتی استفاده می‌کنند. هش‌های قدیمی SHA-256 پس از تأیید موفق ارتقا می‌یابند. تلاش ناموفق، مهلت انتظار تحت مدیریت برنامه را فعال می‌کند؛ این قفل تصاعدیِ نمایی اعمال‌شده توسط سخت‌افزار نیست. [AppLockManager](../app/src/main/java/io/avault/dialer/system/security/AppLockManager.kt) را ببینید.
 
 <a id="privacy-accurately-described"></a>
 ## توضیح دقیق حریم خصوصی
@@ -265,7 +184,7 @@ cd AVault
 <div dir="ltr">
 
 ```sh
-./gradlew assembleDebug
+./gradlew :app:assembleDebug :helper:assembleDebug
 ```
 
 </div>
@@ -275,18 +194,15 @@ cd AVault
 <div dir="ltr">
 
 ```powershell
-.\gradlew.bat assembleDebug
+.\gradlew.bat :app:assembleDebug :helper:assembleDebug
 ```
 
 </div>
 
-APK در `app/build/outputs/apk/debug/app-debug.apk` نوشته می‌شود.
-
 <div dir="ltr">
 
-```sh
-adb install -r app/build/outputs/apk/debug/app-debug.apk
-```
+- AVault · `app/build/outputs/apk/debug/`
+- AVault Helper · `helper/build/outputs/apk/debug/`
 
 </div>
 
@@ -299,11 +215,6 @@ adb install -r app/build/outputs/apk/debug/app-debug.apk
 ### گوشی شناسایی نمی‌شود
 
 کابل USB، گزینهٔ USB debugging و تأیید رایانه روی دستگاه را بررسی کنید. `adb devices -l` باید شمارهٔ سریال موردنظر را متصل نشان دهد. شبیه‌ساز آفلاین هدفی جداگانه است؛ اگر هر دو فهرست شده‌اند، گوشی واقعی را صریحاً انتخاب کنید.
-
-<a id="shizuku-is-not-available"></a>
-### Shizuku در دسترس نیست
-
-Shizuku را باز کنید و مطمئن شوید سرویس اجراست. در صورت نیاز پس از راه‌اندازی مجدد دستگاه آن را دوباره اجرا کنید، سپس به AVault برگردید و اتصال را مجاز کنید. وضعیت اتصال کتابخانه هنگام بازگشت و تغییر اتصال Binder تازه می‌شود.
 
 <a id="a-recording-is-silent-or-one-sided"></a>
 ### ضبط بی‌صدا یا یک‌طرفه است
@@ -331,36 +242,6 @@ Shizuku را باز کنید و مطمئن شوید سرویس اجراست. د�
 نسخهٔ AVault، نسخهٔ Android، مدل دستگاه، برنامهٔ تماس، تنظیمات انتخابی ضبط/شناسایی و گام‌های بازتولید را بنویسید. در صورت امکان از دادهٔ مصنوعی استفاده کنید. ضبط واقعی، شمارهٔ تلفن پنهان‌نشده، اطلاعات ورود اشکال‌زدایی یا محتوای Keystore را به گزارش عمومی پیوست نکنید.
 
 جزئیات بیشتر در [عیب‌یابی](../docs/troubleshooting.md) و [پشتیبانی](../docs/SUPPORT.md) موجود است.
-
-<a id="validation-and-compatibility"></a>
-## اعتبارسنجی و سازگاری
-
-بازنگری 2.0.1 با زنجیره‌ابزار تثبیت‌شدهٔ Gradle ساخته و روی خزانهٔ موجود در **Samsung Galaxy A26، Android 16 / API 36** نصب شد. بررسی دستی رابط از برنامهٔ نمونهٔ جداگانه استفاده کرد و بازکردن با PIN، جست‌وجوی نام، فیلتر ذخیره‌شده‌ها، پیمایش حریم خصوصی/ذخیره‌سازی و ظاهر روشن/تاریک را پوشش داد.
-
-وب‌سایت در عرض دسکتاپ و گوشی، از جمله راست‌به‌چپ و خط‌های غیرلاتین بررسی شد. صفحه‌های تولیدشده از نظر کامل‌بودن ترجمه، کارکرد دارایی‌های محلی، URL معیار هر زبان، پیوندهای متقابل زبان‌های جایگزین و نقشهٔ سایت 20 زبانه بررسی می‌شوند.
-
-این بررسی‌ها سازگاری با همهٔ گوشی‌های Android یا برنامه‌های تماس را ثابت نمی‌کنند. **در این بازنگری، آزمایش دریافت صدای تماس زنده انجام نشد.** ادعایی دربارهٔ ممیزی امنیتی مستقل، گواهی قانونی یا تأیید مشتری حرفه‌ای مطرح نمی‌شود. APK قابل دریافت، صریحاً نسخهٔ توسعه با امضای اشکال‌زدایی است.
-
-<a id="website-and-product-images"></a>
-## وب‌سایت و تصاویر محصول
-
-صفحهٔ محصول یک سایت ایستا در `docs/` است که از طریق GitHub Pages منتشر می‌شود. این سایت 20 زبان با URL جداگانهٔ قابل خزش، محتوا و فرادادهٔ ترجمه‌شده و پیوندهای متقابل زبان دارد. عربی، فارسی و اردو از چیدمان راست‌به‌چپ استفاده می‌کنند. API عمومی GitHub تعداد ستاره‌ها را تازه می‌کند و در صورت دردسترس‌نبودن، تصویر ثابت تاریخ‌دار نمایش داده می‌شود.
-
-README به انگلیسی، اسپانیایی، فرانسوی، ایتالیایی، آلمانی، عربی، چینی ساده‌شده، تایلندی، فیلیپینی، ویتنامی، روسی، ژاپنی، هندی، پرتغالی، اندونزیایی، کره‌ای، ترکی، بنگالی، اردو و فارسی موجود است. از پیوندهای زبان در بالای این صفحه استفاده کنید. ترجمه‌ها در `translations/README.<language>.md` هستند و به صفحهٔ محصول مربوط پیوند می‌دهند.
-
-`tools/site-template.html` و `docs/locales/*.json` را ویرایش کنید، سپس با `python tools/build_website.py` صفحه‌ها را دوباره بسازید. فقط از کتابخانهٔ استاندارد Python استفاده می‌شود؛ دارایی‌ها و قلم‌های سیستم محلی‌اند.
-
-<div dir="ltr">
-
-```sh
-python -m http.server 4173 --directory docs
-```
-
-</div>
-
-`http://localhost:4173` را باز کنید. فرادادهٔ جست‌وجو شامل URL معیار، کارت Open Graph / Twitter، دادهٔ ساخت‌یافتهٔ SoftwareApplication، نقشهٔ سایت و فایل robots است. در صورت تغییر دامنهٔ عمومی، مبدأ معیار و URL تصاویر شبکه‌های اجتماعی را هماهنگ نگه دارید.
-
-برای عکاسی بازتولیدپذیر، `assembleScreenshots` برنامهٔ نمونهٔ جداگانه‌ای با شناسهٔ برنامهٔ `.screenshots` می‌سازد. این برنامه خزانهٔ نصب‌شده را به‌روزرسانی نمی‌کند و از سکوت تولیدشده و مخاطبان خیالی استفاده می‌کند. `com.kitsumed.shizucallrecorder.screenshots.ScreenshotActivity` را با مقدار اضافی رشته‌ای `screen` برابر با `library`، `lock` یا `settings` اجرا کنید. PIN مخصوص نمونه `2468` است. این ویرایش برای تصاویر محصول و بررسی دستی رابط است، نه ضبط روزانه.
 
 <a id="contribute"></a>
 ## مشارکت

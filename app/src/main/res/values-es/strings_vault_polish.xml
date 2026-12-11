@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vault_review_cleanup">Revisar limpieza</string>
+    <string name="vault_none_eligible">No hay grabaciones que se puedan eliminar.</string>
+    <string name="vault_cleanup_cutoff">Las grabaciones sin marcador anteriores al %1$s se eliminarán de forma permanente. Las que tienen marcador se conservarán.</string>
+    <plurals name="vault_cleanup_confirm">
+        <item quantity="one">Eliminar %1$d grabación</item>
+        <item quantity="many">Eliminar %1$d grabaciones</item>
+        <item quantity="other">Eliminar %1$d grabaciones</item>
+    </plurals>
+    <string name="vault_cleanup_skipped">Se han eliminado %1$d de %2$d. Algunas grabaciones han cambiado o no estaban disponibles.</string>
+    <string name="vault_encrypt_new">Cifrar nuevas grabaciones</string>
+    <string name="vault_encrypt_scope">Protege las nuevas grabaciones con AES-256. Para cifrar las anteriores, usa la opción de abajo.</string>
+    <string name="vault_encrypt_previous">Cifrar grabaciones existentes</string>
+    <string name="vault_helper_connected">AVault Helper conectado</string>
+    <string name="vault_helper_checking">Comprobando AVault Helper…</string>
+    <string name="vault_helper_untrusted">Revisa la instalación de AVault Helper</string>
+    <string name="vault_empty_description">Tus grabaciones aparecerán aquí después de cada llamada.</string>
+    <string name="vault_details">Detalles de la grabación</string>
+    <string name="vault_check_audio">Comprobar audio</string>
+    <string name="vault_no_audio">Sin audio</string>
+    <string name="vault_playback_speed">Velocidad de reproducción, %1$s</string>
+    <string name="vault_screening_on">El filtro de llamadas está activado.</string>
+    <string name="vault_screening_off">El filtro de llamadas está desactivado. Activa la protección contra spam para bloquear estos números.</string>
+    <string name="vault_pin_retry">Ya puedes volver a introducir el PIN.</string>
+    <string name="vault_pin_wait">Demasiados intentos. La introducción del PIN está bloqueada temporalmente.</string>
+    <string name="vault_filter_recordings">Filtrar grabaciones</string>
+</resources>

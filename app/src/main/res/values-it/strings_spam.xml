@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="spam_protection_title">Protezione antispam</string>
+    <string name="spam_protection_description">Segnala i numeri potenzialmente falsificati e blocca quelli nel tuo elenco. I controlli avvengono sul telefono.</string>
+    <string name="spam_role_unavailable">Il filtro chiamate non è disponibile su questo dispositivo.</string>
+    <string name="spam_role_required">Seleziona AVault come app per ID chiamante e spam per attivare la protezione.</string>
+    <string name="spam_blocked_numbers">Numeri bloccati</string>
+    <string name="spam_no_blocked_numbers">Aggiungi numeri qui o dalle chiamate recenti. L’elenco si applica quando la protezione è attiva.</string>
+    <string name="spam_invalid_number">Inserisci un numero di telefono completo.</string>
+    <string name="spam_block_number">Blocca numero</string>
+    <string name="spam_unblock">Sblocca</string>
+    <string name="spam_block_confirm">Bloccare le chiamate da %1$s quando la protezione è attiva?</string>
+    <string name="spam_blocked_call">Bloccata</string>
+    <string name="spam_suspicious_caller">Numero potenzialmente falsificato</string>
+</resources>

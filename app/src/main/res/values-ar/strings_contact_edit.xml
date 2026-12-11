@@ -1,0 +1,4 @@
+<resources>
+    <string name="contact_edit_stale">تغيّرت جهة الاتصال. احتفظ بنسخة من تعديلاتك، ثم أغلق جهة الاتصال وافتحها مجددًا.</string>
+    <string name="contact_edit_account">عدّل جهة الاتصال في تطبيق جهات الاتصال على هاتفك لاختيار الحساب المناسب.</string>
+</resources>

@@ -1,54 +1,10 @@
-"""Verify website translations and the GitHub README language navigation."""
-from html.parser import HTMLParser
-import json
-from pathlib import Path
+"""Check README navigation, local links and the former site's static redirects."""
 import re
-from urllib.parse import unquote, urljoin, urlsplit
+from urllib.parse import unquote, urlsplit
 import xml.etree.ElementTree as ET
 
-ROOT = Path(__file__).resolve().parents[1]
-DOCS = ROOT / "docs"
-BASE = "https://arpanjot-coding.github.io/AVault/"
-LANGUAGES = json.loads((ROOT / "tools/site-languages.json").read_text(encoding="utf-8"))
-
-
-class Page(HTMLParser):
-    def __init__(self, source):
-        super().__init__()
-        self.elements = []
-        self.schemas = []
-        self.in_schema = False
-        self.feed(source)
-
-    def handle_starttag(self, tag, attrs):
-        attrs = dict(attrs)
-        self.elements.append((tag, attrs))
-        if tag == "script":
-            self.in_schema = attrs.get("type") == "application/ld+json"
-
-    def handle_endtag(self, tag):
-        if tag == "script":
-            self.in_schema = False
-
-    def handle_data(self, data):
-        if self.in_schema:
-            self.schemas.append(json.loads(data))
-
-    def find(self, tag, **attrs):
-        return [
-            value for name, value in self.elements
-            if name == tag and all(value.get(key) == expected for key, expected in attrs.items())
-        ]
-
-
-def homepage(code):
-    return BASE + (f"{code}/" if code != "en" else "")
-
-
-def local_website_path(url):
-    relative = urlsplit(url).path.removeprefix("/AVault/")
-    path = DOCS / unquote(relative)
-    return path / "index.html" if path.is_dir() else path
+from build_website import DOCS, LANGUAGES, PRODUCT, ROOT, redirects
+from update_readme_languages import language_navigation
 
 
 def markdown_ids(text):
@@ -59,8 +15,7 @@ def markdown_ids(text):
     return explicit
 
 
-def verify_readme(code):
-    path = ROOT / "README.md" if code == "en" else ROOT / "translations" / f"README.{code}.md"
+def verify_links(path):
     source = path.read_text(encoding="utf-8")
     prose = re.sub(r"^```.*?^```", "", source, flags=re.DOTALL | re.MULTILINE)
     targets = re.findall(r'\[[^\]]*\]\(([^\s)]+)\)|(?:href|src)="([^"]+)"', prose)
@@ -70,20 +25,32 @@ def verify_readme(code):
         if parsed.scheme or parsed.netloc:
             continue
         destination = path.parent / unquote(parsed.path) if parsed.path else path
-        assert destination.is_file(), f"{path.name}: broken path {target}"
+        assert destination.is_file() or (
+            destination.is_dir() and parsed.path.endswith("/")
+        ), f"{path.name}: broken path {target}"
         if parsed.fragment and destination.suffix == ".md":
             ids = markdown_ids(destination.read_text(encoding="utf-8"))
             assert unquote(parsed.fragment) in ids, f"{path.name}: broken anchor {target}"
+    return source
+
+
+def verify_readme(code):
+    path = ROOT / "README.md" if code == "en" else ROOT / "translations" / f"README.{code}.md"
+    source = verify_links(path)
     navigation = re.search(r"<!-- README_LANGUAGES_START -->(.*?)<!-- README_LANGUAGES_END -->", source, re.DOTALL)
     assert navigation, f"{path.name}: no language navigation"
     assert len(re.findall(r'<a href=', navigation[1])) == len(LANGUAGES) - 1, path.name
-    assert f'href="{homepage(code)}"' in source, f"{path.name}: no matching website"
+    assert language_navigation(code) in source, f"{path.name}: language links out of date"
+    for url in (PRODUCT + "#downloads", PRODUCT + "/helper"):
+        assert url in source, f"{path.name}: missing {url}"
+    assert "docs/SETUP.md" in source, f"{path.name}: missing setup guide"
+    assert "shizuku" not in source.lower(), f"{path.name}: obsolete setup"
     if code != "en":
         expected_sections = {
-            "features", "get-started", "configuration-reference", "how-the-application-works",
+            "features", "get-started", "configuration-reference",
             "encryption-format-and-key-management", "privacy-accurately-described",
-            "build-from-source", "troubleshooting", "validation-and-compatibility",
-            "website-and-product-images", "responsible-use-warranty-and-liability", "licensing-notes",
+            "build-from-source", "troubleshooting",
+            "responsible-use-warranty-and-liability", "licensing-notes",
         }
         assert expected_sections <= markdown_ids(source), f"{path.name}: missing sections"
         for detail in ("AVAULT01", "AES/GCM/NoPadding", "AVaultMasterEncryptionKey",
@@ -92,49 +59,22 @@ def verify_readme(code):
 
 
 def main():
-    expected_alternates = {
-        ("zh-Hans" if code == "zh" else code): homepage(code) for code in LANGUAGES
-    }
-    expected_alternates["x-default"] = BASE
-    english = json.loads((DOCS / "locales/en.json").read_text(encoding="utf-8"))
-    for code, language in LANGUAGES.items():
-        translated = json.loads((DOCS / "locales" / f"{code}.json").read_text(encoding="utf-8"))
-        assert translated.keys() == english.keys(), f"{code}: wrong translation keys"
-        assert all(isinstance(value, str) and value.strip() for value in translated.values()), code
-        url = homepage(code)
-        path = local_website_path(url)
-        page = Page(path.read_text(encoding="utf-8"))
-        assert page.find("html")[0] == {"lang": code, "dir": language["direction"]}, code
-        assert len(page.find("h1")) == len(page.find("title")) == 1, code
-        assert page.find("link", rel="canonical") == [{"rel": "canonical", "href": url}], code
-        alternates = {link["hreflang"]: link["href"] for link in page.find("link", rel="alternate")}
-        assert alternates == expected_alternates, code
-        assert "noindex" not in page.find("meta", name="robots")[0]["content"], code
-        choices = [link for link in page.find("a") if "hreflang" in link and link.get("dir") == "auto"]
-        assert len(choices) == len(LANGUAGES), f"{code}: language picker"
-        assert len([link for link in choices if link.get("aria-current") == "page"]) == 1, code
-        schema = {item["@type"]: item for item in page.schemas[0]["@graph"]}
-        assert schema["WebPage"]["url"] == url, code
-        for tag, attrs in page.elements:
-            for key in ("src", "href"):
-                if key not in attrs:
-                    continue
-                destination = urljoin(url, attrs[key])
-                if destination.startswith(BASE):
-                    assert local_website_path(destination).is_file(), f"{code}: {destination}"
-        if code != "en":
-            readme_url = f"https://github.com/arpanjot-coding/AVault/blob/main/translations/README.{code}.md#get-started"
-            assert page.find("a", href=readme_url), f"{code}: no localized setup link"
+    for code in LANGUAGES:
         verify_readme(code)
 
-    ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9", "x": "http://www.w3.org/1999/xhtml"}
-    entries = ET.parse(DOCS / "sitemap.xml").getroot()
-    entries = {item.find("s:loc", ns).text: item for item in entries}
-    assert set(entries) == {*(homepage(code) for code in LANGUAGES), BASE + "guides/android-call-recording/"}
-    for code in LANGUAGES:
-        alternate = {link.get("hreflang"): link.get("href") for link in entries[homepage(code)].findall("x:link", ns)}
-        assert alternate == expected_alternates, f"{code}: sitemap alternates"
-    print(f"Verified {len(LANGUAGES)} website languages and {len(LANGUAGES)} READMEs, including links, anchors, metadata and sitemap.")
+    for name in ("SETUP.md", "SUPPORT.md", "configuration.md", "troubleshooting.md"):
+        verify_links(DOCS / name)
+
+    pages = dict(redirects())
+    assert len(pages) == len(LANGUAGES) + 2, "Check the old guide and 404 routes"
+    for path, page in pages.items():
+        assert path.read_text(encoding="utf-8") == page, f"Run tools/build_website.py for {path}"
+        assert f'<meta http-equiv="refresh" content="0; url={PRODUCT}">' in page, path
+        assert f'<link rel="canonical" href="{PRODUCT}">' in page, path
+        assert f'<a href="{PRODUCT}">' in page and f'<a href="{PRODUCT}/helper">' in page, path
+        assert "<script" not in page.lower(), path
+    assert not list(ET.parse(DOCS / "sitemap.xml").getroot()), "Redirects should not be indexed"
+    print(f"Verified {len(LANGUAGES)} READMEs and {len(pages)} HumNod redirects.")
 
 
 if __name__ == "__main__":

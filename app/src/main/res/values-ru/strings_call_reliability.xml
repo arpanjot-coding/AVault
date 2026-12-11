@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="audio_check_silent">Похоже, в записи нет звука.</string>
+    <string name="audio_check_sample">В проверенной части нет звука. Прослушайте запись.</string>
+    <string name="audio_check_unverified">Не удалось проверить звук. Прослушайте запись.</string>
+    <string name="audio_check_empty">Звук этого звонка не был сохранён.</string>
+    <string name="call_select_account">Выберите SIM-карту для звонка</string>
+    <string name="call_account_number">SIM %1$d</string>
+    <string name="call_record_single">Для записи должен быть активен только один звонок.</string>
+</resources>

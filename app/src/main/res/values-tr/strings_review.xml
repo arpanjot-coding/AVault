@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="review_title">AVault’u beğendiniz mi?</string>
+    <string name="review_message">“Değerlendir” seçeneğiyle Play Store’u açıp AVault’a puan verebilirsiniz. “Daha sonra değerlendir” seçeneğini seçerseniz gelecek hafta tekrar sorarız.</string>
+    <string name="review_open">Değerlendir</string>
+    <string name="review_later">Daha sonra değerlendir</string>
+    <string name="review_settings">AVault’u Google Play’de değerlendir</string>
+</resources>

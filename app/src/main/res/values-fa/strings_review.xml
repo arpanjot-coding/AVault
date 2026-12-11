@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="review_title">از AVault راضی هستید؟</string>
+    <string name="review_message">با انتخاب «ثبت نظر»، فروشگاه Google Play باز می‌شود و می‌توانید به AVault امتیاز بدهید. اگر «بعداً نظر می‌دهم» را انتخاب کنید، هفتهٔ آینده دوباره از شما می‌پرسیم.</string>
+    <string name="review_open">ثبت نظر</string>
+    <string name="review_later">بعداً نظر می‌دهم</string>
+    <string name="review_settings">امتیاز دادن به AVault در Google Play</string>
+</resources>

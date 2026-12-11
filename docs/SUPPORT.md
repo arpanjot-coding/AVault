@@ -1,25 +1,15 @@
-# AVault Support Documentation
+# AVault support
 
-Welcome to the **AVault** support and user guide.
+[Download AVault](https://www.humnod.com/products/avault#downloads) · [Get AVault Helper](https://www.humnod.com/products/avault/helper) · [Set up both apps](SETUP.md)
 
-This guide provides setup, configuration, and troubleshooting information for AVault.
+| What do you need? | Start here |
+| --- | --- |
+| Set up the dialler, connect Helper or upgrade an existing installation | [Installation and pairing](SETUP.md) |
+| Choose what to record and protect saved calls | [Recording and storage](configuration.md) |
+| Fix a connection, missing recording or playback problem | [Troubleshooting](troubleshooting.md) |
+| Ask about device compatibility | [Community support](https://github.com/arpanjot-coding/AVault/discussions) |
+| Report a reproducible problem | [Bug reports](https://github.com/arpanjot-coding/AVault/issues/new/choose) |
 
----
+**Keep private information out of public reports.** Include the Android version, phone model, both app versions if installed, installation source and steps to reproduce. Omit phone numbers, contact names, recordings, pairing codes, USB commands and unedited logs. Follow the [security policy](../SECURITY.md) for vulnerabilities.
 
-## Getting Started
-
-1. **System Permission Integration:**
-   - AVault uses Android's telecom APIs combined with system shell capabilities (via Shizuku) to capture high-fidelity call audio without requiring root.
-   - Follow the [Configuration Guide](./configuration.md) to grant required telephony and notification permissions.
-2. **Built-in Vault Dashboard:**
-   - AVault provides an integrated, security-hardened UI to browse, play, search, filter, and preserve your encrypted conversations directly within the app.
-3. **Hardware Encryption:**
-   - All recorded audio is stored as `.vault` files using AES-256-GCM.
-   - You can manage auto-cleanup rules and protect vital conversations by tapping the bookmark icon in the Calls list.
-
----
-
-## Detailed Guides
-
-- [Configuration & Settings Guide](./configuration.md)
-- [Troubleshooting & Diagnostics](./troubleshooting.md)
+[Privacy notice](https://www.humnod.com/products/avault/privacy) · [Terms](https://www.humnod.com/products/avault/terms) · [Responsible use](../DISCLAIMER.md)

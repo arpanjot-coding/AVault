@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_helper_app_call_detection_off">Распознавание звонков из приложений отключено в AVault Helper.</string>
+    <string name="recording_background_start_title">Начать запись этого звонка</string>
+    <string name="recording_background_start_body">Android заблокировал автоматический запуск записи. Нажмите, чтобы записать звонок.</string>
+    <string name="recording_start_denied">Android заблокировал доступ к микрофону для этого звонка.</string>
+    <string name="recent_more_options">Другие варианты</string>
+    <string name="dialer_recents_load_failed">Не удалось загрузить историю звонков</string>
+    <string name="dialer_recents_no_search_matches">Подходящих звонков нет</string>
+    <string name="contact_details_load_failed">Не удалось загрузить данные контакта</string>
+    <string name="incall_audio_output">Звук</string>
+    <string name="incall_earpiece">Разговорный динамик</string>
+    <string name="incall_wired_headset">Проводная гарнитура</string>
+    <string name="incall_recording_active">Идёт запись</string>
+    <string name="incall_recording_paused">Запись приостановлена</string>
+    <string name="incall_hide_keypad">Скрыть клавиатуру</string>
+    <string name="incall_start">Начать</string>
+    <string name="incall_unknown_direction">Звонок из приложения</string>
+    <string name="incall_app_record_prompt">Записать этот звонок в %1$s</string>
+    <string name="incall_app_record_prompt_body">Нажмите, когда соединение будет установлено.</string>
+    <string name="recents_filter_calls">Фильтр звонков</string>
+    <string name="recents_filter_all">Все звонки</string>
+    <string name="recents_filter_app_calls">Звонки из приложений</string>
+    <string name="recents_no_calls_for_filter">Нет звонков, соответствующих фильтру</string>
+    <string name="recents_call_details_expanded">Развёрнуто</string>
+    <string name="recents_call_details_collapsed">Свёрнуто</string>
+    <string name="recents_call_details_show">Показать сведения о звонке</string>
+    <string name="recents_call_details_hide">Скрыть сведения о звонке</string>
+    <string name="recents_call_options">Параметры звонка</string>
+    <string name="recents_remove_call_title">Убрать звонок из раздела «Недавние»?</string>
+    <string name="recents_remove_call_body">Если у звонка есть запись, она останется в Сейфе.</string>
+</resources>

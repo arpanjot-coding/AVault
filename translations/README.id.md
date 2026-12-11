@@ -1,11 +1,5 @@
 <div lang="id" dir="ltr">
 
-<p align="center">
-  <a href="https://arpanjot-coding.github.io/AVault/id/">
-    <img src="../docs/assets/social-card.jpg" alt="AVault — Simpan panggilannya. Tetap milik Anda. Brankas audio privat untuk Android." width="100%">
-  </a>
-</p>
-
 <a id="avault"></a>
 <h1 align="center">AVault</h1>
 <!-- README_LANGUAGES_START -->
@@ -34,9 +28,9 @@
 <!-- README_LANGUAGES_END -->
 <p align="center">Tempat privat untuk percakapan Anda.</p>
 <p align="center">
-  <a href="https://arpanjot-coding.github.io/AVault/id/">Situs web</a> ·
-  <a href="https://github.com/arpanjot-coding/AVault/releases/latest">Unduh</a> ·
-  <a href="../docs/configuration.md">Penyiapan dan konfigurasi</a> ·
+  <a href="https://www.humnod.com/products/avault">Situs web</a> ·
+  <a href="https://www.humnod.com/products/avault#downloads">Unduh</a> ·
+  <a href="../docs/SETUP.md">Penyiapan dan konfigurasi</a> ·
   <a href="../SECURITY.md">Keamanan</a>
 </p>
 
@@ -44,33 +38,27 @@ AVault adalah perekam panggilan Android dan brankas audio terenkripsi yang grati
 
 > **Tujuan penggunaan:** riset yang sah, pendidikan, dan evaluasi dengan persetujuan pada perangkat dan percakapan yang boleh Anda rekam. AVault tidak memperoleh persetujuan atau menentukan izin hukum untuk Anda. Perangkat lunak disediakan apa adanya, tunduk pada pemberitahuan lisensi yang berlaku dan hukum yang tidak dapat dikesampingkan. Baca [penafian penggunaan, jaminan, dan tanggung jawab](../DISCLAIMER.md) sebelum menggunakannya.
 
-Aplikasi memakai **Shizuku** untuk mengakses sistem tanpa root. Aplikasi dapat dipasang pada **Android 11 (API 30) dan yang lebih baru**; dukungan perekaman bergantung pada ponsel, versi Android, sumber audio, dan aplikasi panggilan. Buat rekaman uji sebelum mengandalkan penyiapan Anda.
+**Android 11+** · [AVault 2.2.0 (49)](https://www.humnod.com/products/avault#downloads) · [AVault Helper 1.0.13 (14)](https://www.humnod.com/products/avault/helper)
 
 <a id="a-look-inside"></a>
 ## Tampilan aplikasi
 
 <p align="center">
-  <img src="../docs/assets/library.webp" alt="Pustaka AVault dengan rekaman contoh, pencarian, filter, dan penanda" width="29%">
-  &nbsp;
-  <img src="../docs/assets/lock.webp" alt="Layar kunci PIN AVault" width="29%">
-  &nbsp;
-  <img src="../docs/assets/settings.webp" alt="Pengaturan AVault yang dikelompokkan menurut kategori" width="29%">
+  <img src="../docs/assets/current/recents.png" alt="AVault · Recents" width="30%">
+  <img src="../docs/assets/current/call.png" alt="AVault · Call" width="30%">
+  <img src="../docs/assets/current/vault.png" alt="AVault · Vault" width="30%">
 </p>
-<p align="center"><sub>Layar aplikasi Android yang sesungguhnya. Kontak dan rekaman merupakan data contoh untuk ilustrasi.</sub></p>
 
 <a id="contents"></a>
 ## Daftar isi
 
 - [Fitur](#features)
-- [Pemasangan dan penyiapan Shizuku](#get-started)
+- [Pemasangan dan penyiapan AVault Helper](#get-started)
 - [Referensi konfigurasi](#configuration-reference)
-- [Cara kerja aplikasi](#how-the-application-works)
 - [Format enkripsi dan pengelolaan kunci](#encryption-format-and-key-management)
 - [Batas privasi dan keamanan](#privacy-accurately-described)
 - [Membangun dari kode sumber](#build-from-source)
 - [Pemecahan masalah](#troubleshooting)
-- [Validasi dan kompatibilitas](#validation-and-compatibility)
-- [Situs web dan terjemahan](#website-and-product-images)
 - [Penggunaan bertanggung jawab, jaminan, dan tanggung jawab](#responsible-use-warranty-and-liability)
 - [Catatan lisensi](#licensing-notes)
 
@@ -94,34 +82,10 @@ Aplikasi memakai **Shizuku** untuk mengakses sistem tanpa root. Aplikasi dapat d
 <a id="get-started"></a>
 ## Mulai
 
-1. Unduh APK dari [GitHub Releases](https://github.com/arpanjot-coding/AVault/releases/latest) dan pasang di ponsel Anda.
-2. Pasang [Shizuku](https://shizuku.rikka.app/) dan ikuti [panduan penyiapannya](https://shizuku.rikka.app/guide/setup/) untuk menjalankan layanan melalui proses debug nirkabel atau ADB.
-3. Buka AVault, baca pemberitahuan pertama kali dijalankan, dan ikuti daftar periksa izin. Izinkan AVault dalam Shizuku.
-4. Pilih aturan perekaman, enkripsi, kunci aplikasi, dan pengaturan penyimpanan. Buat rekaman uji dan periksa kedua sisi percakapan.
+1. Instal [AVault](https://www.humnod.com/products/avault#downloads) dari HumNod dan jadikan sebagai aplikasi telepon default. Sebelum menelepon, periksa pengaturan perekaman otomatis dan minta persetujuan semua peserta.
+2. Untuk merekam, instal juga [AVault Helper](https://www.humnod.com/products/avault/helper) dari HumNod di ponsel yang sama. Ikuti petunjuk penyandingan melalui Wi-Fi atau USB. Rekaman panggilan dari aplikasi lain hanya muncul di brankas. Perekaman audio bergantung pada perangkat dan aplikasi, jadi lakukan uji coba dengan persetujuan semua peserta.
 
-Shizuku mungkin perlu dijalankan kembali setelah ponsel dimulai ulang. Aplikasi panggilan pihak ketiga dapat membatasi perekaman atau menghasilkan audio satu sisi/tanpa suara. Lihat [panduan konfigurasi](../docs/configuration.md) dan [panduan pemecahan masalah](../docs/troubleshooting.md).
-
-<a id="wireless-debugging"></a>
-### Proses debug nirkabel
-
-Gunakan alur penyandingan Shizuku pada perangkat Android yang didukung. Hubungkan ke jaringan Wi-Fi tepercaya, aktifkan Opsi pengembang dan Proses debug nirkabel, lalu ikuti petunjuk penyandingan di Shizuku. Jalankan layanannya dan izinkan AVault saat diminta. Jangan publikasikan kode penyandingan atau detail koneksi debug.
-
-<a id="usb--adb"></a>
-### USB / ADB
-
-Aktifkan proses debug USB dan setujui komputer pada ponsel. Pastikan ADB mencantumkan perangkat yang dimaksud sebagai `device`, bukan `unauthorized` atau `offline`:
-
-```sh
-adb devices -l
-```
-
-Setelah memasang Shizuku, perintah untuk memulainya melalui USB menurut dokumentasinya adalah:
-
-```sh
-adb shell sh /sdcard/Android/data/moe.shizuku.privileged.api/start.sh
-```
-
-Gunakan petunjuk terkini dalam aplikasi Shizuku jika jalur mulainya berbeda. Otorisasi tetap merupakan keputusan pada perangkat. Jika beberapa perangkat terhubung, gunakan `adb -s DEVICE_SERIAL ...` untuk pemasangan dan diagnosis.
+[Wi-Fi / USB](../docs/SETUP.md#connect-avault-helper) · [AVault Helper · VoIP](../docs/SETUP.md#calls-in-other-apps)
 
 <a id="updating-an-existing-vault"></a>
 ### Memperbarui brankas yang ada
@@ -136,7 +100,6 @@ Pengaturan dikelompokkan berdasarkan tugas agar aturan perekaman dan kontrol pri
 <a id="recording"></a>
 ### Perekaman
 
-- Pilih metode deteksi panggilan yang didukung. InCallService dan deteksi status telepon memerlukan izin yang berbeda.
 - Nonaktifkan perekaman otomatis untuk panggilan masuk dan keluar agar aplikasi menunggu ketukan pada **Start (Mulai)** di notifikasi AVault. Perekaman dimulai saat diketuk dan disimpan saat panggilan berakhir. Panggilan yang dilewati tidak menghasilkan rekaman.
 - Atur perekaman otomatis panggilan masuk dan keluar secara terpisah.
 - Sertakan atau kecualikan penelepon anonim, panggilan lintas negara, dan kontak tertentu jika mode yang dipilih menyediakan informasi yang diperlukan.
@@ -158,7 +121,7 @@ Ubah satu pengaturan audio setiap kali dan periksa rekaman singkat yang diizinka
 - Aktifkan kunci aplikasi dan atur PIN khusus empat digit.
 - Pilih autentikasi biometrik/perangkat yang didukung dan batas waktu kunci otomatis.
 - Aktifkan enkripsi rekaman serta opsi privasi layar/aplikasi terbaru.
-- Tinjau opsi koneksi Shizuku dan berikan hanya izin yang dibutuhkan konfigurasi Anda.
+- Tinjau opsi koneksi AVault Helper dan berikan hanya izin yang dibutuhkan konfigurasi Anda.
 
 PIN aplikasi dan biometrik merupakan metode akses alternatif; AVault tidak mewajibkan keduanya sebagai autentikasi multifaktor. PIN membatasi antarmuka, bukan menurunkan kunci perekaman.
 
@@ -174,42 +137,10 @@ Pembersihan dapat berjalan saat aplikasi dimulai dan melalui tindakan dalam peng
 
 Pilih warna terang, gelap, sistem, atau dinamis yang didukung melalui kontrol tampilan. Pengaturan lanjutan berisi fungsi diagnostik dan informasi proyek. Log diagnostik dapat memuat detail sensitif: periksa dan samarkan sebelum membagikan laporan.
 
-<a id="how-the-application-works"></a>
-## Cara kerja aplikasi
-
-AVault adalah aplikasi Android Kotlin / Jetpack Compose dengan komponen Material 3 dan integrasi layanan shell berhak istimewa yang terpisah.
-
-1. **Deteksi panggilan:** InCallService atau penerima status telepon melaporkan perubahan status panggilan.
-2. **Keputusan:** RecordingDecisionEngine menerapkan aturan perekaman yang diatur dan informasi penelepon yang tersedia.
-3. **Pengambilan:** RecordingForegroundService mengoordinasikan perekaman melalui layanan shell Shizuku dan jalur pengambilan audio yang dipilih.
-4. **Pengodean:** Enkoder media Android yang dipilih menghasilkan berkas audio. Perekaman bergantung pada perilaku platform dan aplikasi panggilan.
-5. **Penyelesaian:** Saat enkripsi aktif, layanan mencoba mengenkripsi berkas audio yang sudah selesai ke dalam kontainer `.vault` dan menghapus berkas asli. Data tanpa enkripsi dapat ada selama perekaman atau jika enkripsi gagal; ini bukan streaming terenkripsi langsung dari mikrofon.
-6. **Pengindeksan:** CallLogRepository menyimpan indeks rekaman secara persisten dan mengirim pembaruan pustaka ke UI.
-7. **Pemutaran/ekspor:** UI meminta dekripsi sementara untuk pemutaran atau berbagi secara eksplisit. Salinan sementara memiliki perlindungan dan masa hidup yang berbeda dari berkas asli terenkripsi.
-
-Area kode sumber utama:
-
-```text
-app/src/main/java/com/kitsumed/shizucallrecorder/
-  data/                  Preferences, call index and recording models
-  integrations/shizuku/  Binder connection and permission handling
-  onboarding/            Setup and permission status
-  services/              Call detection, foreground recording and shell capture
-  system/security/       Keystore encryption and app lock
-  system/storage/        Recording locations and shareable URIs
-  ui/screens/            Library, settings, setup and lock screens
-  ui/theme/              Colour and typography system
-android-framework-hidden-stubs/
-                         Compile-time Android framework type stubs
-app/src/screenshots/     Isolated sample app for product photography
-```
-
-Stub framework tersembunyi memenuhi referensi saat kompilasi; framework Android asli menyediakan implementasi saat dijalankan. Build tangkapan layar memiliki ID aplikasi tersendiri dan tidak memperbarui brankas normal.
-
 <a id="encryption-format-and-key-management"></a>
 ## Format enkripsi dan pengelolaan kunci
 
-Format `.vault` saat ini diimplementasikan oleh [VaultEncryptionManager](../app/src/main/java/com/kitsumed/shizucallrecorder/system/security/VaultEncryptionManager.kt):
+Format `.vault` saat ini diimplementasikan oleh [VaultEncryptionManager](../app/src/main/java/io/avault/dialer/system/security/VaultEncryptionManager.kt):
 
 - **Byte 0–7:** header ASCII delapan byte `AVAULT01`.
 - **Byte 8–19:** vektor inisialisasi acak 12 byte.
@@ -221,7 +152,7 @@ Kegagalan autentikasi dilaporkan oleh implementasi kriptografi. Ekstensi nama be
 
 Aplikasi tidak mewajibkan atau mengesahkan StrongBox secara mandiri. Dukungan perangkat keras bergantung pada perangkat. Aplikasi tidak menjanjikan perlindungan dari OS yang disusupi, proses aplikasi yang disusupi, akses debug berhak istimewa, atau orang yang dapat memakai sesi yang tidak terkunci.
 
-Hash PIN aplikasi memakai **PBKDF2-HMAC-SHA256**, salt acak 16 byte, **150,000 iterasi**, dan nilai turunan 256 bit. Hash SHA-256 lama diperbarui setelah verifikasi berhasil. Upaya gagal memicu waktu tunggu yang dikelola aplikasi; ini bukan penguncian eksponensial yang diberlakukan perangkat keras. Lihat [AppLockManager](../app/src/main/java/com/kitsumed/shizucallrecorder/system/security/AppLockManager.kt).
+Hash PIN aplikasi memakai **PBKDF2-HMAC-SHA256**, salt acak 16 byte, **150,000 iterasi**, dan nilai turunan 256 bit. Hash SHA-256 lama diperbarui setelah verifikasi berhasil. Upaya gagal memicu waktu tunggu yang dikelola aplikasi; ini bukan penguncian eksponensial yang diberlakukan perangkat keras. Lihat [AppLockManager](../app/src/main/java/io/avault/dialer/system/security/AppLockManager.kt).
 
 <a id="privacy-accurately-described"></a>
 ## Penjelasan privasi yang akurat
@@ -247,20 +178,17 @@ Atur `ANDROID_HOME` ke SDK Anda, atau tambahkan jalurnya sebagai `sdk.dir` dalam
 Pada macOS / Linux:
 
 ```sh
-./gradlew assembleDebug
+./gradlew :app:assembleDebug :helper:assembleDebug
 ```
 
 Pada Windows PowerShell:
 
 ```powershell
-.\gradlew.bat assembleDebug
+.\gradlew.bat :app:assembleDebug :helper:assembleDebug
 ```
 
-APK ditulis ke `app/build/outputs/apk/debug/app-debug.apk`.
-
-```sh
-adb install -r app/build/outputs/apk/debug/app-debug.apk
-```
+- AVault · `app/build/outputs/apk/debug/`
+- AVault Helper · `helper/build/outputs/apk/debug/`
 
 Memperbarui pemasangan yang ada memerlukan kunci penandatanganan yang sama. Jangan hapus brankas yang ada untuk mengatasi ketidakcocokan tanda tangan: tindakan itu menghapus data aplikasi dan kunci Keystore. Build rilis resmi memerlukan kredensial penandatanganan rilis proyek; build debug lokal memakai kunci pengembangan.
 
@@ -271,11 +199,6 @@ Memperbarui pemasangan yang ada memerlukan kunci penandatanganan yang sama. Jang
 ### Ponsel tidak terdeteksi
 
 Periksa kabel USB, sakelar proses debug USB, dan otorisasi komputer pada perangkat. `adb devices -l` harus menampilkan nomor seri yang dimaksud sebagai terhubung. Emulator luring merupakan target terpisah; pilih ponsel fisik secara eksplisit jika keduanya tercantum.
-
-<a id="shizuku-is-not-available"></a>
-### Shizuku tidak tersedia
-
-Buka Shizuku dan pastikan layanannya berjalan. Jalankan kembali setelah perangkat dimulai ulang jika diperlukan, lalu kembali ke AVault dan izinkan koneksi. Status koneksi pustaka diperbarui saat kembali dan ketika koneksi Binder berubah.
 
 <a id="a-recording-is-silent-or-one-sided"></a>
 ### Rekaman tanpa suara atau hanya satu sisi
@@ -303,32 +226,6 @@ Ketidakcocokan tanda tangan memerlukan build yang ditandatangani dengan kunci as
 Sertakan versi AVault, versi Android, model perangkat, aplikasi panggilan, konfigurasi pengambilan/deteksi yang dipilih, dan langkah yang dapat direproduksi. Gunakan data sintetis jika memungkinkan. Jangan lampirkan rekaman asli, nomor telepon yang belum disamarkan, kredensial debug, atau materi Keystore dalam laporan publik.
 
 Detail lebih lanjut tersedia dalam [pemecahan masalah](../docs/troubleshooting.md) dan [dukungan](../docs/SUPPORT.md).
-
-<a id="validation-and-compatibility"></a>
-## Validasi dan kompatibilitas
-
-Pembaruan 2.0.1 dibangun dengan toolchain Gradle yang dipatok dan dipasang di atas brankas yang ada pada **Samsung Galaxy A26, Android 16 / API 36**. Pemeriksaan UI manual memakai aplikasi contoh terisolasi dan mencakup pembukaan kunci PIN, pencarian nama, filter Saved, navigasi Privasi/Penyimpanan, serta tampilan terang/gelap.
-
-Situs web diperiksa pada lebar desktop dan ponsel, termasuk tulisan kanan ke kiri dan aksara non-Latin. Halaman yang dihasilkan diperiksa untuk kelengkapan terjemahan, aset lokal yang berfungsi, URL kanonis per bahasa, alternatif bahasa timbal balik, dan peta situs 20 bahasa.
-
-Pemeriksaan ini tidak membuktikan kompatibilitas dengan setiap ponsel Android atau aplikasi panggilan. **Uji pengambilan audio panggilan langsung tidak dilakukan selama pembaruan ini.** Tidak ada klaim audit keamanan independen, sertifikasi hukum, atau dukungan pelanggan profesional. APK yang dapat diunduh secara tegas merupakan build pengembangan dengan tanda tangan debug.
-
-<a id="website-and-product-images"></a>
-## Situs web dan gambar produk
-
-Halaman produk adalah situs statis dalam `docs/`, diterbitkan melalui GitHub Pages. Tersedia 20 bahasa dengan URL terpisah yang dapat dirayapi, konten dan metadata terjemahan, serta tautan bahasa timbal balik. Bahasa Arab, Persia, dan Urdu menggunakan tata letak kanan ke kiri. GitHub API publik memperbarui jumlah bintang, dengan snapshot statis bertanggal saat tidak tersedia.
-
-README tersedia dalam bahasa Inggris, Spanyol, Prancis, Italia, Jerman, Arab, Mandarin Sederhana, Thai, Filipino, Vietnam, Rusia, Jepang, Hindi, Portugis, Indonesia, Korea, Turki, Bengali, Urdu, dan Persia. Gunakan tautan bahasa di bagian atas halaman ini. Terjemahan berada dalam `translations/README.<language>.md` dan menautkan ke halaman produk yang sesuai.
-
-Edit `tools/site-template.html` dan `docs/locales/*.json`, lalu hasilkan ulang halaman dengan `python tools/build_website.py`. Alat ini hanya memakai pustaka standar Python; aset dan font sistem bersifat lokal.
-
-```sh
-python -m http.server 4173 --directory docs
-```
-
-Buka `http://localhost:4173`. Metadata pencarian mencakup URL kanonis, kartu Open Graph / Twitter, data terstruktur SoftwareApplication, peta situs, dan berkas robots. Selaraskan origin kanonis dan URL gambar sosial jika domain publik berubah.
-
-Untuk pengambilan gambar yang dapat direproduksi, `assembleScreenshots` membangun aplikasi contoh terisolasi dengan ID aplikasi `.screenshots`. Aplikasi ini tidak memperbarui brankas yang terpasang dan menggunakan audio hening yang dihasilkan serta kontak fiktif. Jalankan `com.kitsumed.shizucallrecorder.screenshots.ScreenshotActivity` dengan extra string `screen` bernilai `library`, `lock`, atau `settings`. PIN khusus contoh adalah `2468`. Edisi ini untuk gambar produk dan pemeriksaan UI manual, bukan perekaman harian.
 
 <a id="contribute"></a>
 ## Berkontribusi

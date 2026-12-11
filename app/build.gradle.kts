@@ -56,18 +56,36 @@ tasks.register("writeVersionForCi") {
     }
 }
 
+val pinnedHelperCerts = providers.gradleProperty("AVAULT_PINNED_HELPER_SHA256")
+    .orElse(providers.environmentVariable("AVAULT_PINNED_HELPER_SHA256"))
+    .orElse("")
+    .get()
+    .trim()
+
+val strictReleasePins = providers.gradleProperty("strictReleasePins")
+    .orElse(providers.environmentVariable("AVAULT_STRICT_RELEASE_PINS"))
+    .map { it.toBoolean() }
+    .orElse(false)
+    .get()
+
 android {
-    namespace = "com.kitsumed.shizucallrecorder"
+    namespace = "io.avault.dialer"
     compileSdk = 37
 
     defaultConfig {
-        applicationId = "com.kitsumed.shizucallrecorder"
+        applicationId = "io.avault.dialer"
         minSdk = 30
         targetSdk = 37
         // Keep theses two values hard-coded here and update them per version. (To keep F-Droid compatibility since their parser is very basic)
-        versionCode = 23
-        versionName = "2.1.0"
-        testInstrumentationRunner = "com.kitsumed.shizucallrecorder.RegressionInstrumentation"
+        versionCode = 49
+        versionName = "2.2.0"
+        buildConfigField(
+            "String",
+            "PINNED_HELPER_CERT_SHA256",
+            "\"${pinnedHelperCerts.replace("\\", "\\\\").replace("\"", "\\\"")}\""
+        )
+        testInstrumentationRunner = providers.gradleProperty("avaultTestRunner")
+            .getOrElse("androidx.test.runner.AndroidJUnitRunner")
     }
     signingConfigs {
         // Signing config for CI environments.
@@ -113,7 +131,6 @@ android {
     }
     buildFeatures {
         compose = true
-        aidl = true
         buildConfig = true
     }
     packaging {
@@ -122,6 +139,28 @@ android {
     }
     androidResources {
         generateLocaleConfig = true
+        localeFilters += listOf(
+            "en",
+            "ar",
+            "b+fil",
+            "bn",
+            "de",
+            "es",
+            "fa",
+            "fr",
+            "hi",
+            "in",
+            "it",
+            "ja",
+            "ko",
+            "pt-rBR",
+            "ru",
+            "th",
+            "tr",
+            "ur",
+            "vi",
+            "zh-rCN",
+        )
     }
     dependenciesInfo {
         // Disables dependency metadata when building APKs (for IzzyOnDroid/F-Droid)
@@ -175,8 +214,10 @@ aboutLibraries {
 }
 
 dependencies {
+    implementation(project(":bridge-aidl"))
+    implementation(project(":core-common"))
     // Pure Java MP3 encoder; the Android-specific adapter uses only its codec core.
-    implementation("io.github.raphimc:jump3r:1.0.6")
+    implementation(libs.jump3r)
     // AndroidX Core & Lifecycle
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.documentfile)
@@ -207,14 +248,32 @@ dependencies {
     implementation(libs.libphonenumber)
     libphonenumberArtifact(libs.libphonenumber)
 
-    // Shizuku
-    implementation(libs.shizukuApi)
-    implementation(libs.shizukuProvider)
+    // Testing
+    testImplementation(libs.junit)
+}
 
-    /*
-     * Local Hidden Stubs for Android Framework (IContentProvider, etc)
-     * This is a compile-time only dependency to satisfy the compiler for hidden Android framework types.
-     * At runtime, the Android classloader prioritizes real framework classes of the OS, these stubs will not be part of the final APK.
-     */
-    compileOnly(project(":android-framework-hidden-stubs"))
+val verifyReleaseCertPins = tasks.register("verifyReleaseCertPins") {
+    val isPinMissing = pinnedHelperCerts.isBlank()
+    val isStrict = strictReleasePins
+    doLast {
+        if (isPinMissing) {
+            val message = "WARNING: AVAULT_PINNED_HELPER_SHA256 is empty for :app release build. " +
+                "Helper IPC trust verification will fail closed in release mode. " +
+                "Pass -PAVAULT_PINNED_HELPER_SHA256=<sha256> or set AVAULT_PINNED_HELPER_SHA256."
+            if (isStrict) {
+                throw GradleException(message)
+            } else {
+                logger.warn(message)
+            }
+        }
+    }
+}
+
+tasks.matching {
+    it.name == "assembleRelease" ||
+        it.name == "bundleRelease" ||
+        it.name == "packageRelease" ||
+        it.name == "packageReleaseBundle"
+}.configureEach {
+    dependsOn(verifyReleaseCertPins)
 }

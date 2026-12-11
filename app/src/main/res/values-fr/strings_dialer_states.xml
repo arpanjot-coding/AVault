@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_helper_app_call_detection_off">La détection des appels via des applications est désactivée dans AVault Helper.</string>
+    <string name="recording_background_start_title">Démarrer l’enregistrement de cet appel</string>
+    <string name="recording_background_start_body">Android a bloqué le démarrage automatique. Appuyez ici pour enregistrer cet appel.</string>
+    <string name="recording_start_denied">Android a bloqué l’accès au micro pour cet appel.</string>
+    <string name="recent_more_options">Plus d’options</string>
+    <string name="dialer_recents_load_failed">Impossible de charger l’historique des appels</string>
+    <string name="dialer_recents_no_search_matches">Aucun appel correspondant</string>
+    <string name="contact_details_load_failed">Impossible de charger les coordonnées du contact</string>
+    <string name="incall_audio_output">Audio</string>
+    <string name="incall_earpiece">Écouteur du téléphone</string>
+    <string name="incall_wired_headset">Casque filaire</string>
+    <string name="incall_recording_active">Enregistrement en cours</string>
+    <string name="incall_recording_paused">Enregistrement en pause</string>
+    <string name="incall_hide_keypad">Masquer le clavier</string>
+    <string name="incall_start">Démarrer</string>
+    <string name="incall_unknown_direction">Appel via une application</string>
+    <string name="incall_app_record_prompt">Enregistrer cet appel sur %1$s</string>
+    <string name="incall_app_record_prompt_body">Appuyez ici une fois la communication établie.</string>
+    <string name="recents_filter_calls">Filtrer les appels</string>
+    <string name="recents_filter_all">Tous les appels</string>
+    <string name="recents_filter_app_calls">Appels via des applications</string>
+    <string name="recents_no_calls_for_filter">Aucun appel ne correspond à ce filtre</string>
+    <string name="recents_call_details_expanded">Développé</string>
+    <string name="recents_call_details_collapsed">Réduit</string>
+    <string name="recents_call_details_show">Afficher les détails de l’appel</string>
+    <string name="recents_call_details_hide">Masquer les détails de l’appel</string>
+    <string name="recents_call_options">Options d’appel</string>
+    <string name="recents_remove_call_title">Retirer cet appel des appels récents ?</string>
+    <string name="recents_remove_call_body">Les enregistrements associés resteront dans le Coffre.</string>
+</resources>

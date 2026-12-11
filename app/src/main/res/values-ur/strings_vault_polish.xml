@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vault_review_cleanup">حذف کرنے سے پہلے جائزہ لیں</string>
+    <string name="vault_none_eligible">فی الحال کوئی ریکارڈنگ حذف کرنے کے معیار پر پوری نہیں اترتی۔</string>
+    <string name="vault_cleanup_cutoff">%1$s سے پہلے کی وہ ریکارڈنگز مستقل طور پر حذف ہو جائیں گی جن پر بُک مارک نہیں ہے۔ بُک مارک والی ریکارڈنگز محفوظ رہیں گی۔</string>
+    <plurals name="vault_cleanup_confirm">
+        <item quantity="one">%1$d ریکارڈنگ حذف کریں</item>
+        <item quantity="other">%1$d ریکارڈنگز حذف کریں</item>
+    </plurals>
+    <string name="vault_cleanup_skipped">%2$d میں سے %1$d ریکارڈنگز حذف ہو گئیں۔ کچھ ریکارڈنگز بدل گئی تھیں یا دستیاب نہیں تھیں۔</string>
+    <string name="vault_encrypt_new">نئی ریکارڈنگز کو انکرپٹ کریں</string>
+    <string name="vault_encrypt_scope">نئی ریکارڈنگز کو AES-256 سے محفوظ رکھیں۔ پرانی ریکارڈنگز کو انکرپٹ کرنے کے لیے نیچے والا اختیار استعمال کریں۔</string>
+    <string name="vault_encrypt_previous">موجودہ ریکارڈنگز کو انکرپٹ کریں</string>
+    <string name="vault_helper_connected">AVault Helper منسلک ہے</string>
+    <string name="vault_helper_checking">AVault Helper کی جانچ ہو رہی ہے…</string>
+    <string name="vault_helper_untrusted">AVault Helper کی انسٹالیشن چیک کریں</string>
+    <string name="vault_empty_description">کال ختم ہونے پر آپ کی ریکارڈنگز یہاں نظر آئیں گی۔</string>
+    <string name="vault_details">ریکارڈنگ کی تفصیلات</string>
+    <string name="vault_check_audio">آواز چیک کریں</string>
+    <string name="vault_no_audio">آواز نہیں ہے</string>
+    <string name="vault_playback_speed">پلے بیک کی رفتار، %1$s</string>
+    <string name="vault_screening_on">کال فلٹرنگ آن ہے۔</string>
+    <string name="vault_screening_off">کال فلٹرنگ آف ہے۔ ان نمبروں کو بلاک کرنے کے لیے اسپیم سے تحفظ آن کریں۔</string>
+    <string name="vault_pin_retry">اب آپ دوبارہ پن درج کر سکتے ہیں۔</string>
+    <string name="vault_pin_wait">بہت زیادہ کوششیں کی گئی ہیں۔ پن درج کرنے پر عارضی پابندی ہے۔</string>
+    <string name="vault_filter_recordings">ریکارڈنگز فلٹر کریں</string>
+</resources>

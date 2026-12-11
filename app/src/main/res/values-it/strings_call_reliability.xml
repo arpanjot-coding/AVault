@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="audio_check_silent">Questa registrazione sembra priva di audio.</string>
+    <string name="audio_check_sample">Nessun suono nella parte controllata. Ascolta per verificare.</string>
+    <string name="audio_check_unverified">Impossibile verificare l’audio. Ascolta la registrazione.</string>
+    <string name="audio_check_empty">Nessun audio salvato per questa chiamata.</string>
+    <string name="call_select_account">Scegli una SIM per questa chiamata</string>
+    <string name="call_account_number">SIM %1$d</string>
+    <string name="call_record_single">Per registrare deve esserci una sola chiamata attiva.</string>
+</resources>

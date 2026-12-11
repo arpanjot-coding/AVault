@@ -1,4 +1,2 @@
 User-agent: *
 Allow: /
-
-Sitemap: https://arpanjot-coding.github.io/AVault/sitemap.xml

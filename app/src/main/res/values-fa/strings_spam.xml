@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="spam_protection_title">محافظت در برابر تماس‌های مزاحم</string>
+    <string name="spam_protection_description">درباره شماره‌های احتمالاً جعلی هشدار می‌دهد و شماره‌های فهرستتان را مسدود می‌کند. بررسی روی گوشی انجام می‌شود.</string>
+    <string name="spam_role_unavailable">غربال تماس‌ها در این دستگاه در دسترس نیست.</string>
+    <string name="spam_role_required">برای فعال کردن محافظت، AVault را به‌عنوان برنامه شناسایی تماس‌گیرنده و تماس‌های مزاحم انتخاب کنید.</string>
+    <string name="spam_blocked_numbers">شماره‌های مسدودشده</string>
+    <string name="spam_no_blocked_numbers">شماره‌ها را اینجا یا از فهرست تماس‌های اخیر اضافه کنید. این فهرست هنگام فعال بودن محافظت اعمال می‌شود.</string>
+    <string name="spam_invalid_number">شماره تلفن را کامل وارد کنید.</string>
+    <string name="spam_block_number">مسدود کردن شماره</string>
+    <string name="spam_unblock">رفع مسدودی</string>
+    <string name="spam_block_confirm">هنگام فعال بودن محافظت، تماس‌های %1$s مسدود شوند؟</string>
+    <string name="spam_blocked_call">مسدودشده</string>
+    <string name="spam_suspicious_caller">احتمال جعل شماره</string>
+</resources>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="review_title">AVault vous plaît ?</string>
+    <string name="review_message">Choisissez « Donner mon avis » pour ouvrir le Play Store et noter AVault. Si vous choisissez « Plus tard », nous vous le redemanderons la semaine prochaine.</string>
+    <string name="review_open">Donner mon avis</string>
+    <string name="review_later">Plus tard</string>
+    <string name="review_settings">Noter AVault sur Google Play</string>
+</resources>

@@ -3,6 +3,10 @@
 <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
     <string name="dashboard_file_missing">Audio file not found on disk</string>
     <string name="dashboard_play_failed">Cannot play this recording. Check the file and try again.</string>
+    <string name="playback_err_unknown_title">Recording</string>
+    <string name="playback_err_file_missing">Could not open recording file</string>
+    <string name="playback_err_unsupported">Unsupported audio format</string>
+    <string name="playback_err_failed">Could not play recording</string>
     <string name="dashboard_search">Search</string>
     <string name="dashboard_lock">Lock</string>
     <string name="dashboard_clear">Clear</string>
@@ -10,21 +14,23 @@
     <string name="dashboard_close_player">Close player</string>
     <string name="dashboard_headline">Your conversations,\nkept close.</string>
     <string name="dashboard_ready">Ready to record</string>
-    <string name="dashboard_connect">Connect to Shizuku</string>
+    <string name="dashboard_connect">Standard Mic Capture</string>
     <string name="dashboard_recording_settings">Recording follows your settings</string>
-    <string name="dashboard_connect_description">Open Shizuku to finish connecting</string>
-    <string name="dashboard_open_shizuku">Open Shizuku</string>
+    <string name="dashboard_connect_description">Local microphone ready. Helper is active when paired.</string>
     <string name="dashboard_library">YOUR LIBRARY</string>
     <string name="dashboard_recordings_count">Recordings: %1$d</string>
     <string name="dashboard_auto_delete">AUTO-DELETE</string>
-    <string name="dashboard_delete_after">After %1$d days</string>
+    <plurals name="dashboard_delete_after">
+        <item quantity="one">After %1$d day</item>
+        <item quantity="other">After %1$d days</item>
+    </plurals>
     <string name="dashboard_keep">Keep recordings</string>
     <string name="dashboard_empty_search">No matching recordings</string>
     <string name="dashboard_empty_filter">No recordings in this filter</string>
     <string name="dashboard_empty_title">A little space for your calls</string>
     <string name="dashboard_empty_search_hint">Try a different name, number or app.</string>
     <string name="dashboard_empty_filter_hint">Choose All to see your other recordings.</string>
-    <string name="dashboard_empty_hint">Your recordings will appear here. Connect Shizuku and check your recording settings to get started.</string>
+    <string name="dashboard_empty_hint">Encrypted call recordings appear here automatically or when started manually.</string>
     <string name="dashboard_bookmark_added">Bookmarked. Excluded from auto-delete.</string>
     <string name="dashboard_bookmark_removed">Bookmark removed</string>
     <string name="dashboard_delete_title">Delete entry?</string>

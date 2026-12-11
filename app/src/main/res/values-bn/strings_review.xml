@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="review_title">AVault কেমন লাগছে?</string>
+    <string name="review_message">“রিভিউ দিন” বেছে নিলে Play Store খুলবে। সেখানে আপনি AVault-কে রেটিং দিতে পারবেন। “পরে রিভিউ দেব” বেছে নিলে আমরা আগামী সপ্তাহে আবার জিজ্ঞেস করব।</string>
+    <string name="review_open">রিভিউ দিন</string>
+    <string name="review_later">পরে রিভিউ দেব</string>
+    <string name="review_settings">Google Play-তে AVault-কে রেটিং দিন</string>
+</resources>

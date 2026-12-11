@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="review_title">¿Te gusta AVault?</string>
+    <string name="review_message">Pulsa «Valorar» para abrir Play Store y valorar AVault. Si eliges «Valorar más tarde», te lo volveremos a preguntar la semana que viene.</string>
+    <string name="review_open">Valorar</string>
+    <string name="review_later">Valorar más tarde</string>
+    <string name="review_settings">Valorar AVault en Google Play</string>
+</resources>

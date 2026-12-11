@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="audio_check_silent">Diese Aufnahme scheint stumm zu sein.</string>
+    <string name="audio_check_sample">Im geprüften Abschnitt war kein Ton zu hören. Zum Prüfen abspielen.</string>
+    <string name="audio_check_unverified">Der Ton konnte nicht geprüft werden. Bitte abspielen.</string>
+    <string name="audio_check_empty">Für diesen Anruf wurde kein Ton gespeichert.</string>
+    <string name="call_select_account">SIM für diesen Anruf auswählen</string>
+    <string name="call_account_number">SIM %1$d</string>
+    <string name="call_record_single">Zum Aufnehmen darf nur ein Anruf aktiv sein.</string>
+</resources>

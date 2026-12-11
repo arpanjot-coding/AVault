@@ -7,7 +7,10 @@
     <string name="settings_retention_period">Keep conversations for</string>
     <string name="settings_retention_tip">Bookmark a conversation in your library to keep it. Bookmarked recordings are excluded from automatic cleanup.</string>
     <string name="settings_cleanup_now">Run Auto-Cleanup Now</string>
-    <string name="settings_cleanup_description">Delete unbookmarked recordings older than %1$d days</string>
+    <plurals name="settings_cleanup_description">
+        <item quantity="one">Delete unbookmarked recordings older than %1$d day</item>
+        <item quantity="other">Delete unbookmarked recordings older than %1$d days</item>
+    </plurals>
     <string name="settings_cleanup_action">Clean</string>
     <string name="settings_security_lock">Security and App Lock</string>
     <string name="settings_app_lock">App Lock Protection</string>
@@ -17,6 +20,10 @@
     <string name="settings_app_pin">App PIN Code</string>
     <string name="settings_app_pin_configured">4-digit PIN is configured (tap to change)</string>
     <string name="settings_app_pin_description">Set a dedicated 4-digit PIN for AVault</string>
+    <string name="settings_auto_lock_timeout_title">Auto-lock timeout</string>
+    <string name="settings_auto_lock_immediate">Immediately</string>
+    <string name="settings_auto_lock_1m">After 1 minute</string>
+    <string name="settings_auto_lock_5m">After 5 minutes</string>
     <string name="settings_hide_recents">Hide in App Switcher</string>
     <string name="settings_hide_recents_description">Hide the app preview in the recent apps screen</string>
     <string name="settings_audio_encryption">AES-256 Audio Encryption</string>
@@ -29,7 +36,10 @@
     <string name="pin_confirm_label">Confirm PIN</string>
     <string name="general_save">Save</string>
     <string name="settings_cleanup_result">Deleted recordings: %1$d</string>
-    <string name="settings_cleanup_empty">No recordings older than %1$d days</string>
+    <plurals name="settings_cleanup_empty">
+        <item quantity="one">No recordings older than %1$d day</item>
+        <item quantity="other">No recordings older than %1$d days</item>
+    </plurals>
     <string name="settings_encrypt_progress">Encrypting recordings…</string>
     <string name="settings_encrypt_result">Encrypted recordings: %1$d</string>
     <string name="pin_error_length">PIN must be exactly 4 digits</string>
@@ -42,7 +52,10 @@
     <string name="retention_three_months">90 days (3 months)</string>
     <string name="retention_six_months">180 days (6 months)</string>
     <string name="retention_one_year">365 days (1 year)</string>
-    <string name="lock_too_many_attempts">Too many attempts. Try again in %1$d seconds.</string>
+    <plurals name="lock_too_many_attempts">
+        <item quantity="one">Too many attempts. Try again in %1$d second.</item>
+        <item quantity="other">Too many attempts. Try again in %1$d seconds.</item>
+    </plurals>
     <string name="lock_title">Your vault is locked</string>
     <string name="lock_enter_pin">Enter your 4-digit PIN</string>
     <string name="lock_confirm_identity">Confirm identity to access conversations</string>

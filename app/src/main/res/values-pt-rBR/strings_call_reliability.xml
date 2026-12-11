@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="audio_check_silent">Esta gravação parece estar sem som.</string>
+    <string name="audio_check_sample">Nenhum som no trecho verificado. Reproduza para conferir.</string>
+    <string name="audio_check_unverified">Não foi possível verificar o áudio. Reproduza para conferir.</string>
+    <string name="audio_check_empty">Nenhum áudio foi salvo para esta chamada.</string>
+    <string name="call_select_account">Escolha um chip para esta chamada</string>
+    <string name="call_account_number">Chip %1$d</string>
+    <string name="call_record_single">É preciso ter apenas uma chamada ativa para gravar.</string>
+</resources>

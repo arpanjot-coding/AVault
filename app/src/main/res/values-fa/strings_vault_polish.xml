@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vault_review_cleanup">بررسی پیش از پاک‌سازی</string>
+    <string name="vault_none_eligible">ضبطی برای پاک‌سازی وجود ندارد.</string>
+    <string name="vault_cleanup_cutoff">ضبط‌های بدون نشانک مربوط به پیش از %1$s برای همیشه حذف می‌شوند. ضبط‌های نشانک‌دار باقی می‌مانند.</string>
+    <plurals name="vault_cleanup_confirm">
+        <item quantity="one">حذف %1$d ضبط</item>
+        <item quantity="other">حذف %1$d ضبط</item>
+    </plurals>
+    <string name="vault_cleanup_skipped">%1$d مورد از %2$d مورد حذف شد. برخی ضبط‌ها تغییر کرده بودند یا در دسترس نبودند.</string>
+    <string name="vault_encrypt_new">رمزگذاری ضبط‌های جدید</string>
+    <string name="vault_encrypt_scope">ضبط‌های جدید را با AES-256 محافظت کنید. برای رمزگذاری ضبط‌های قبلی از گزینه زیر استفاده کنید.</string>
+    <string name="vault_encrypt_previous">رمزگذاری ضبط‌های موجود</string>
+    <string name="vault_helper_connected">AVault Helper متصل است</string>
+    <string name="vault_helper_checking">در حال بررسی AVault Helper…</string>
+    <string name="vault_helper_untrusted">نصب AVault Helper را بررسی کنید</string>
+    <string name="vault_empty_description">ضبط‌های شما پس از تماس اینجا نمایش داده می‌شوند.</string>
+    <string name="vault_details">جزئیات ضبط</string>
+    <string name="vault_check_audio">بررسی صدا</string>
+    <string name="vault_no_audio">بدون صدا</string>
+    <string name="vault_playback_speed">سرعت پخش، %1$s</string>
+    <string name="vault_screening_on">غربالگری تماس فعال است.</string>
+    <string name="vault_screening_off">غربالگری تماس غیرفعال است. برای مسدود کردن این شماره‌ها، محافظت در برابر هرزتماس را فعال کنید.</string>
+    <string name="vault_pin_retry">اکنون می‌توانید دوباره پین را وارد کنید.</string>
+    <string name="vault_pin_wait">تعداد تلاش‌ها بیش از حد مجاز است. ورود پین موقتاً مسدود شده است.</string>
+    <string name="vault_filter_recordings">فیلتر کردن ضبط‌ها</string>
+</resources>

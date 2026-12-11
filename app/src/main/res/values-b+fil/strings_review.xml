@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="review_title">Nagugustuhan mo ba ang AVault?</string>
+    <string name="review_message">Piliin ang “Magbigay ng review” para buksan ang Play Store at i-rate ang AVault. Kung pipiliin mo ang “Sa susunod na lang”, tatanungin ka ulit namin sa susunod na linggo.</string>
+    <string name="review_open">Magbigay ng review</string>
+    <string name="review_later">Sa susunod na lang</string>
+    <string name="review_settings">I-rate ang AVault sa Google Play</string>
+</resources>

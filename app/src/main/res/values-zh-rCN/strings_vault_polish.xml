@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vault_review_cleanup">检查清理内容</string>
+    <string name="vault_none_eligible">没有符合清理条件的录音。</string>
+    <string name="vault_cleanup_cutoff">将永久删除 %1$s 之前未添加书签的录音。已添加书签的录音会保留。</string>
+    <plurals name="vault_cleanup_confirm">
+        <item quantity="other">删除 %1$d 条录音</item>
+    </plurals>
+    <string name="vault_cleanup_skipped">已删除 %1$d 条，共 %2$d 条。部分录音已更改或无法访问。</string>
+    <string name="vault_encrypt_new">加密新录音</string>
+    <string name="vault_encrypt_scope">使用 AES-256 保护今后的录音。要加密以前的录音，请使用下方选项。</string>
+    <string name="vault_encrypt_previous">加密已有录音</string>
+    <string name="vault_helper_connected">已连接 AVault Helper</string>
+    <string name="vault_helper_checking">正在检查 AVault Helper…</string>
+    <string name="vault_helper_untrusted">请检查 AVault Helper 的安装情况</string>
+    <string name="vault_empty_description">通话结束后，录音会显示在这里。</string>
+    <string name="vault_details">录音详情</string>
+    <string name="vault_check_audio">检查音频</string>
+    <string name="vault_no_audio">无音频</string>
+    <string name="vault_playback_speed">播放速度，%1$s</string>
+    <string name="vault_screening_on">来电过滤已开启。</string>
+    <string name="vault_screening_off">来电过滤已关闭。要拦截这些号码，请开启骚扰电话防护。</string>
+    <string name="vault_pin_retry">现在可以重新输入 PIN 码。</string>
+    <string name="vault_pin_wait">尝试次数过多，暂时无法输入 PIN 码。</string>
+    <string name="vault_filter_recordings">筛选录音</string>
+</resources>

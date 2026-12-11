@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="review_title">क्या आपको AVault पसंद आ रहा है?</string>
+    <string name="review_message">“समीक्षा करें” चुनने पर Play Store खुलेगा, जहाँ आप AVault को रेटिंग दे सकते हैं। “बाद में समीक्षा करें” चुनने पर हम अगले हफ़्ते फिर पूछेंगे।</string>
+    <string name="review_open">समीक्षा करें</string>
+    <string name="review_later">बाद में समीक्षा करें</string>
+    <string name="review_settings">Google Play पर AVault को रेटिंग दें</string>
+</resources>

@@ -1,0 +1,11 @@
+<resources>
+    <string name="setup_access_intro">Choose what to enable. Calls work without recording. You can allow microphone access later in Settings.</string>
+    <string name="setup_continue_without_recording">Continue without recording</string>
+    <string name="setup_mic_needed">Allow microphone access to record calls.</string>
+    <string name="setup_open_settings">Open settings</string>
+    <string name="setup_done">Done</string>
+    <string name="setup_accept_continue">Agree and continue</string>
+    <string name="setup_storage_notice">Recordings stay in the Vault on this device. Copies you export or share are outside the Vault.</string>
+    <string name="setup_storage_title">On this device</string>
+    <string name="setup_welcome_body">Manage calls, contacts and recordings in one place.</string>
+</resources>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="review_title">Enjoying AVault?</string>
+    <string name="review_message">Review opens the Play Store so you can rate AVault. Choose Review later and we’ll ask again next week.</string>
+    <string name="review_open">Review</string>
+    <string name="review_later">Review later</string>
+    <string name="review_settings">Rate AVault on Google Play</string>
+</resources>

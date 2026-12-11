@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="spam_protection_title">Защита от спама</string>
+    <string name="spam_protection_description">Предупреждает о возможной подмене номера и блокирует номера из вашего списка. Проверка выполняется на телефоне.</string>
+    <string name="spam_role_unavailable">На этом устройстве проверка звонков недоступна.</string>
+    <string name="spam_role_required">Чтобы включить защиту, выберите AVault приложением для определения номера и защиты от спама.</string>
+    <string name="spam_blocked_numbers">Заблокированные номера</string>
+    <string name="spam_no_blocked_numbers">Добавляйте номера здесь или из списка недавних вызовов. Список действует, пока включена защита.</string>
+    <string name="spam_invalid_number">Введите номер телефона полностью.</string>
+    <string name="spam_block_number">Заблокировать номер</string>
+    <string name="spam_unblock">Разблокировать</string>
+    <string name="spam_block_confirm">Блокировать звонки с номера %1$s, пока включена защита?</string>
+    <string name="spam_blocked_call">Заблокирован</string>
+    <string name="spam_suspicious_caller">Возможна подмена номера</string>
+</resources>

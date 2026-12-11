@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="spam_protection_title">স্প্যাম সুরক্ষা</string>
+    <string name="spam_protection_description">কলারের নম্বর জাল হতে পারে বলে সতর্ক করে এবং আপনার তালিকায় থাকা নম্বর ব্লক করে। যাচাই আপনার ফোনেই হয়।</string>
+    <string name="spam_role_unavailable">এই ডিভাইসে কল যাচাইয়ের সুবিধা নেই।</string>
+    <string name="spam_role_required">সুরক্ষা চালু করতে কলার আইডি ও স্প্যাম অ্যাপ হিসেবে AVault বেছে নিন।</string>
+    <string name="spam_blocked_numbers">ব্লক করা নম্বর</string>
+    <string name="spam_no_blocked_numbers">এখানে বা সাম্প্রতিক কল থেকে নম্বর যোগ করুন। সুরক্ষা চালু থাকলে এই তালিকা কার্যকর হবে।</string>
+    <string name="spam_invalid_number">সম্পূর্ণ ফোন নম্বর লিখুন।</string>
+    <string name="spam_block_number">নম্বর ব্লক করুন</string>
+    <string name="spam_unblock">ব্লক খুলুন</string>
+    <string name="spam_block_confirm">সুরক্ষা চালু থাকলে %1$s থেকে আসা কল ব্লক করবেন?</string>
+    <string name="spam_blocked_call">ব্লক করা হয়েছে</string>
+    <string name="spam_suspicious_caller">নম্বরটি জাল হতে পারে</string>
+</resources>

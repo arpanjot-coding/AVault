@@ -1,0 +1,11 @@
+<resources>
+    <string name="setup_access_intro">Wähle die gewünschten Funktionen aus. Du kannst auch ohne Aufnahme telefonieren und den Mikrofonzugriff später in den Einstellungen erlauben.</string>
+    <string name="setup_continue_without_recording">Ohne Aufnahme fortfahren</string>
+    <string name="setup_mic_needed">Erlaube den Mikrofonzugriff, um Anrufe aufzunehmen.</string>
+    <string name="setup_open_settings">Einstellungen öffnen</string>
+    <string name="setup_done">Fertig</string>
+    <string name="setup_accept_continue">Zustimmen und fortfahren</string>
+    <string name="setup_storage_notice">Aufnahmen bleiben im Tresor auf diesem Gerät. Exportierte oder geteilte Kopien befinden sich außerhalb des Tresors.</string>
+    <string name="setup_storage_title">Auf diesem Gerät</string>
+    <string name="setup_welcome_body">Anrufe, Kontakte und Aufnahmen an einem Ort verwalten.</string>
+</resources>

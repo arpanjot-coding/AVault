@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_helper_app_call_detection_off">تشخیص تماس‌های برنامه‌ها در AVault Helper خاموش است.</string>
+    <string name="recording_background_start_title">شروع ضبط این تماس</string>
+    <string name="recording_background_start_body">‏Android از شروع خودکار ضبط جلوگیری کرد. برای ضبط این تماس ضربه بزنید.</string>
+    <string name="recording_start_denied">‏Android دسترسی به میکروفون را برای این تماس مسدود کرد.</string>
+    <string name="recent_more_options">گزینه‌های بیشتر</string>
+    <string name="dialer_recents_load_failed">تاریخچه تماس‌ها بارگیری نشد</string>
+    <string name="dialer_recents_no_search_matches">تماسی با این مشخصات پیدا نشد</string>
+    <string name="contact_details_load_failed">جزئیات مخاطب بارگیری نشد</string>
+    <string name="incall_audio_output">صدا</string>
+    <string name="incall_earpiece">بلندگوی مکالمه گوشی</string>
+    <string name="incall_wired_headset">هدست سیمی</string>
+    <string name="incall_recording_active">در حال ضبط</string>
+    <string name="incall_recording_paused">ضبط موقتاً متوقف شده است</string>
+    <string name="incall_hide_keypad">پنهان کردن صفحه‌کلید</string>
+    <string name="incall_start">شروع</string>
+    <string name="incall_unknown_direction">تماس درون‌برنامه‌ای</string>
+    <string name="incall_app_record_prompt">ضبط این تماس در %1$s</string>
+    <string name="incall_app_record_prompt_body">وقتی تماس وصل شد، ضربه بزنید.</string>
+    <string name="recents_filter_calls">فیلتر کردن تماس‌ها</string>
+    <string name="recents_filter_all">همه تماس‌ها</string>
+    <string name="recents_filter_app_calls">تماس‌های درون‌برنامه‌ای</string>
+    <string name="recents_no_calls_for_filter">هیچ تماسی با این فیلتر مطابقت ندارد</string>
+    <string name="recents_call_details_expanded">بازشده</string>
+    <string name="recents_call_details_collapsed">بسته‌شده</string>
+    <string name="recents_call_details_show">نمایش جزئیات تماس</string>
+    <string name="recents_call_details_hide">پنهان کردن جزئیات تماس</string>
+    <string name="recents_call_options">گزینه‌های تماس</string>
+    <string name="recents_remove_call_title">این تماس از فهرست تماس‌های اخیر حذف شود؟</string>
+    <string name="recents_remove_call_body">اگر صدای این تماس ضبط شده باشد، فایل آن در گاوصندوق می‌ماند.</string>
+</resources>

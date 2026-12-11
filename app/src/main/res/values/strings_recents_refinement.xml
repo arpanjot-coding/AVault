@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="recents_filter_calls">Filter calls</string>
+    <string name="recents_filter_all">All calls</string>
+    <string name="recents_filter_app_calls">App calls</string>
+    <string name="recents_no_calls_for_filter">No calls in this filter</string>
+    <string name="recents_call_details_expanded">Expanded</string>
+    <string name="recents_call_details_collapsed">Collapsed</string>
+    <string name="recents_call_details_show">Show call details</string>
+    <string name="recents_call_details_hide">Hide call details</string>
+    <string name="recents_call_options">Call options</string>
+    <string name="recents_remove_call_title">Remove call from Recents?</string>
+    <string name="recents_remove_call_body">Any linked recording stays in the Vault.</string>
+</resources>

@@ -6,14 +6,12 @@ documentfile = "1.1.0"
 lifecycleRuntimeKtx = "2.11.0"
 activityCompose = "1.13.0"
 androidxAppcompat = "1.8.0"
+coroutines = "1.10.2"
+junit = "4.13.2"
 
 # Compose
 kotlin = "2.4.21"
 composeBom = "2026.09.00"
-
-# Shizuku
-shizuku-api = "13.1.5"
-shizuku-provider = "13.1.5"
 
 # Utility
 aboutlibraries = "15.3.0"
@@ -42,9 +40,8 @@ androidx-compose-ui-tooling = { group = "androidx.compose.ui", name = "ui-toolin
 androidx-compose-ui-tooling-preview = { group = "androidx.compose.ui", name = "ui-tooling-preview" }
 androidx-compose-ui-test-manifest = { group = "androidx.compose.ui", name = "ui-test-manifest" }
 
-# Shizuku
-shizukuApi = { module = "dev.rikka.shizuku:api", version.ref = "shizuku-api" }
-shizukuProvider = { module = "dev.rikka.shizuku:provider", version.ref = "shizuku-provider" }
+# Audio
+jump3r = { module = "io.github.raphimc:jump3r", version = "1.0.6" }
 
 # AboutLibraries
 aboutlibraries-core = { module = "com.mikepenz:aboutlibraries-core", version.ref = "aboutlibraries" }
@@ -53,8 +50,17 @@ aboutlibraries-compose-m3 = { module = "com.mikepenz:aboutlibraries-compose-m3",
 # Libphonenumber
 libphonenumber = { module = "com.googlecode.libphonenumber:libphonenumber", version.ref = "libphonenumber" }
 
+# Kadb (Apache-2.0 Kotlin ADB client + mDNS for Wireless Debugging inside :helper)
+kadb = { module = "com.flyfishxu:kadb", version = "2.1.5" }
+kadb-mdns = { module = "com.flyfishxu:kadb-mdns", version = "2.1.4" }
+
+# Testing & Coroutines
+kotlinx-coroutines-android = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-android", version.ref = "coroutines" }
+junit = { module = "junit:junit", version.ref = "junit" }
+
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
+android-library = { id = "com.android.library", version.ref = "agp" }
 kotlin-compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
 kotlin-parcelize = { id = "org.jetbrains.kotlin.plugin.parcelize", version.ref = "kotlin" }
 aboutlibraries = { id = "com.mikepenz.aboutlibraries.plugin.android", version.ref = "aboutlibraries" }

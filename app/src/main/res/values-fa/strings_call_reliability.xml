@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="audio_check_silent">به نظر می‌رسد این فایل ضبط‌شده بی‌صداست.</string>
+    <string name="audio_check_sample">در بخش بررسی‌شده صدایی پیدا نشد. برای بررسی پخش کنید.</string>
+    <string name="audio_check_unverified">بررسی صدا ممکن نشد. برای بررسی پخش کنید.</string>
+    <string name="audio_check_empty">صدایی از این تماس ذخیره نشد.</string>
+    <string name="call_select_account">سیم‌کارت این تماس را انتخاب کنید</string>
+    <string name="call_account_number">سیم‌کارت %1$d</string>
+    <string name="call_record_single">برای ضبط باید تنها یک تماس فعال باشد.</string>
+</resources>

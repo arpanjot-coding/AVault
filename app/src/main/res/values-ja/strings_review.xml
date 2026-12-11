@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="review_title">AVault を気に入っていただけましたか？</string>
+    <string name="review_message">「レビューする」を選ぶと Play ストアが開き、AVault を評価できます。「後でレビューする」を選ぶと、来週もう一度お尋ねします。</string>
+    <string name="review_open">レビューする</string>
+    <string name="review_later">後でレビューする</string>
+    <string name="review_settings">Google Play で AVault を評価する</string>
+</resources>

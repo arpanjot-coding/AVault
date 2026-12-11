@@ -1,0 +1,11 @@
+<resources>
+    <string name="setup_access_intro">Chọn các tính năng bạn muốn bật. Bạn có thể gọi mà không cần ghi âm và cấp quyền truy cập micrô sau trong phần Cài đặt.</string>
+    <string name="setup_continue_without_recording">Tiếp tục mà không ghi âm</string>
+    <string name="setup_mic_needed">Cho phép truy cập micrô để ghi âm cuộc gọi.</string>
+    <string name="setup_open_settings">Mở phần Cài đặt</string>
+    <string name="setup_done">Xong</string>
+    <string name="setup_accept_continue">Đồng ý và tiếp tục</string>
+    <string name="setup_storage_notice">Bản ghi được lưu trong kho trên thiết bị này. Các bản sao bạn xuất hoặc chia sẻ sẽ nằm ngoài kho.</string>
+    <string name="setup_storage_title">Trên thiết bị này</string>
+    <string name="setup_welcome_body">Quản lý cuộc gọi, danh bạ và bản ghi âm ở cùng một nơi.</string>
+</resources>

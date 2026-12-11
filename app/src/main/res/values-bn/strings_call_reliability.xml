@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="audio_check_silent">এই রেকর্ডিংয়ে কোনও শব্দ শোনা যাচ্ছে না।</string>
+    <string name="audio_check_sample">পরীক্ষিত অংশে শব্দ পাওয়া যায়নি। শুনে দেখুন।</string>
+    <string name="audio_check_unverified">অডিও যাচাই করা যায়নি। শুনে দেখুন।</string>
+    <string name="audio_check_empty">এই কলের কোনও অডিও সংরক্ষিত হয়নি।</string>
+    <string name="call_select_account">এই কলের জন্য সিম বেছে নিন</string>
+    <string name="call_account_number">সিম %1$d</string>
+    <string name="call_record_single">রেকর্ড করতে একটিই সক্রিয় কল থাকতে হবে।</string>
+</resources>

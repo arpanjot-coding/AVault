@@ -1,0 +1,11 @@
+<resources>
+    <string name="setup_access_intro">Scegli quali funzioni attivare. Puoi telefonare senza registrare e consentire l’accesso al microfono in seguito nelle Impostazioni.</string>
+    <string name="setup_continue_without_recording">Continua senza registrare</string>
+    <string name="setup_mic_needed">Consenti l’accesso al microfono per registrare le chiamate.</string>
+    <string name="setup_open_settings">Apri Impostazioni</string>
+    <string name="setup_done">Fine</string>
+    <string name="setup_accept_continue">Accetta e continua</string>
+    <string name="setup_storage_notice">Le registrazioni restano nella cassaforte di questo dispositivo. Le copie esportate o condivise si trovano al di fuori della cassaforte.</string>
+    <string name="setup_storage_title">Su questo dispositivo</string>
+    <string name="setup_welcome_body">Gestisci chiamate, contatti e registrazioni in un unico posto.</string>
+</resources>

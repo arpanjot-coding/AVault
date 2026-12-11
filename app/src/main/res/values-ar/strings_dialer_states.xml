@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_helper_app_call_detection_off">ميزة اكتشاف مكالمات التطبيقات معطّلة في AVault Helper.</string>
+    <string name="recording_background_start_title">بدء تسجيل هذه المكالمة</string>
+    <string name="recording_background_start_body">منع Android بدء التسجيل تلقائيًا. انقر لتسجيل هذه المكالمة.</string>
+    <string name="recording_start_denied">منع Android الوصول إلى الميكروفون أثناء هذه المكالمة.</string>
+    <string name="recent_more_options">خيارات إضافية</string>
+    <string name="dialer_recents_load_failed">تعذّر تحميل سجل المكالمات</string>
+    <string name="dialer_recents_no_search_matches">لا توجد مكالمات مطابقة</string>
+    <string name="contact_details_load_failed">تعذّر تحميل تفاصيل جهة الاتصال</string>
+    <string name="incall_audio_output">الصوت</string>
+    <string name="incall_earpiece">سماعة الهاتف</string>
+    <string name="incall_wired_headset">سماعة رأس سلكية</string>
+    <string name="incall_recording_active">جارٍ التسجيل</string>
+    <string name="incall_recording_paused">تم إيقاف التسجيل مؤقتًا</string>
+    <string name="incall_hide_keypad">إخفاء لوحة المفاتيح</string>
+    <string name="incall_start">بدء</string>
+    <string name="incall_unknown_direction">مكالمة عبر تطبيق</string>
+    <string name="incall_app_record_prompt">تسجيل هذه المكالمة عبر %1$s</string>
+    <string name="incall_app_record_prompt_body">انقر عند بدء المكالمة.</string>
+    <string name="recents_filter_calls">تصفية المكالمات</string>
+    <string name="recents_filter_all">كل المكالمات</string>
+    <string name="recents_filter_app_calls">مكالمات التطبيقات</string>
+    <string name="recents_no_calls_for_filter">لا توجد مكالمات تطابق هذا الفلتر</string>
+    <string name="recents_call_details_expanded">موسّع</string>
+    <string name="recents_call_details_collapsed">مطويّ</string>
+    <string name="recents_call_details_show">عرض تفاصيل المكالمة</string>
+    <string name="recents_call_details_hide">إخفاء تفاصيل المكالمة</string>
+    <string name="recents_call_options">خيارات المكالمة</string>
+    <string name="recents_remove_call_title">إزالة المكالمة من المكالمات الأخيرة؟</string>
+    <string name="recents_remove_call_body">سيبقى أي تسجيل مرتبط بالمكالمة في الخزنة.</string>
+</resources>

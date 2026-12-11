@@ -1,0 +1,4 @@
+<resources>
+    <string name="contact_edit_stale">Bu kişi değişti. Düzenlemelerinizi kopyalayıp kişiyi kapatın ve yeniden açın.</string>
+    <string name="contact_edit_account">Doğru hesabı seçmek için bu kişiyi telefonunuzun Kişiler uygulamasında düzenleyin.</string>
+</resources>

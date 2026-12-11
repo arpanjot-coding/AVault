@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_helper_app_call_detection_off">AVault Helper에서 앱 통화 감지가 꺼져 있습니다.</string>
+    <string name="recording_background_start_title">이 통화 녹음 시작</string>
+    <string name="recording_background_start_body">Android에서 자동 녹음 시작을 차단했습니다. 이 통화를 녹음하려면 탭하세요.</string>
+    <string name="recording_start_denied">Android에서 이 통화에 대한 마이크 접근을 차단했습니다.</string>
+    <string name="recent_more_options">옵션 더보기</string>
+    <string name="dialer_recents_load_failed">통화 기록을 불러올 수 없습니다</string>
+    <string name="dialer_recents_no_search_matches">일치하는 통화가 없습니다</string>
+    <string name="contact_details_load_failed">연락처 세부정보를 불러올 수 없습니다</string>
+    <string name="incall_audio_output">오디오</string>
+    <string name="incall_earpiece">휴대전화 수화기</string>
+    <string name="incall_wired_headset">유선 헤드셋</string>
+    <string name="incall_recording_active">녹음 중</string>
+    <string name="incall_recording_paused">녹음 일시중지됨</string>
+    <string name="incall_hide_keypad">키패드 숨기기</string>
+    <string name="incall_start">시작</string>
+    <string name="incall_unknown_direction">앱 통화</string>
+    <string name="incall_app_record_prompt">이 %1$s 통화 녹음하기</string>
+    <string name="incall_app_record_prompt_body">통화가 연결되면 탭하세요.</string>
+    <string name="recents_filter_calls">통화 필터링</string>
+    <string name="recents_filter_all">모든 통화</string>
+    <string name="recents_filter_app_calls">앱 통화</string>
+    <string name="recents_no_calls_for_filter">필터와 일치하는 통화가 없습니다</string>
+    <string name="recents_call_details_expanded">펼쳐짐</string>
+    <string name="recents_call_details_collapsed">접힘</string>
+    <string name="recents_call_details_show">통화 세부정보 표시</string>
+    <string name="recents_call_details_hide">통화 세부정보 숨기기</string>
+    <string name="recents_call_options">통화 옵션</string>
+    <string name="recents_remove_call_title">최근 기록에서 이 통화를 삭제할까요?</string>
+    <string name="recents_remove_call_body">이 통화의 녹음 파일은 보관함에 그대로 남습니다.</string>
+</resources>

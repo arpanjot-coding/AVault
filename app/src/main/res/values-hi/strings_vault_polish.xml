@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vault_review_cleanup">हटाने से पहले जाँचें</string>
+    <string name="vault_none_eligible">अभी कोई भी रिकॉर्डिंग हटाने की शर्तें पूरी नहीं करती।</string>
+    <string name="vault_cleanup_cutoff">%1$s से पहले की जिन रिकॉर्डिंग पर बुकमार्क नहीं है, वे हमेशा के लिए हट जाएँगी। बुकमार्क वाली रिकॉर्डिंग सुरक्षित रहेंगी।</string>
+    <plurals name="vault_cleanup_confirm">
+        <item quantity="one">%1$d रिकॉर्डिंग हटाएँ</item>
+        <item quantity="other">%1$d रिकॉर्डिंग हटाएँ</item>
+    </plurals>
+    <string name="vault_cleanup_skipped">%2$d में से %1$d रिकॉर्डिंग हटाई गईं। कुछ रिकॉर्डिंग बदल गई थीं या उपलब्ध नहीं थीं।</string>
+    <string name="vault_encrypt_new">नई रिकॉर्डिंग एन्क्रिप्ट करें</string>
+    <string name="vault_encrypt_scope">नई रिकॉर्डिंग को AES-256 से सुरक्षित रखें। पुरानी रिकॉर्डिंग एन्क्रिप्ट करने के लिए नीचे दिए गए विकल्प का इस्तेमाल करें।</string>
+    <string name="vault_encrypt_previous">मौजूदा रिकॉर्डिंग एन्क्रिप्ट करें</string>
+    <string name="vault_helper_connected">AVault Helper कनेक्ट है</string>
+    <string name="vault_helper_checking">AVault Helper की जाँच हो रही है…</string>
+    <string name="vault_helper_untrusted">AVault Helper का इंस्टॉलेशन जाँचें</string>
+    <string name="vault_empty_description">कॉल खत्म होने पर आपकी रिकॉर्डिंग यहाँ दिखेंगी।</string>
+    <string name="vault_details">रिकॉर्डिंग की जानकारी</string>
+    <string name="vault_check_audio">आवाज़ जाँचें</string>
+    <string name="vault_no_audio">आवाज़ नहीं है</string>
+    <string name="vault_playback_speed">चलाने की गति, %1$s</string>
+    <string name="vault_screening_on">कॉल फ़िल्टर चालू है।</string>
+    <string name="vault_screening_off">कॉल फ़िल्टर बंद है। इन नंबरों को ब्लॉक करने के लिए स्पैम से सुरक्षा चालू करें।</string>
+    <string name="vault_pin_retry">अब आप दोबारा पिन डाल सकते हैं।</string>
+    <string name="vault_pin_wait">बहुत बार कोशिश की गई है। कुछ समय के लिए पिन डालने पर रोक लगा दी गई है।</string>
+    <string name="vault_filter_recordings">रिकॉर्डिंग फ़िल्टर करें</string>
+</resources>

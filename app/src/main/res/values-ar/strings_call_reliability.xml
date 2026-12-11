@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="audio_check_silent">يبدو أن هذا التسجيل صامت.</string>
+    <string name="audio_check_sample">لم يُكتشف صوت في الجزء المفحوص. شغّل التسجيل للتحقق.</string>
+    <string name="audio_check_unverified">تعذّر التحقق من الصوت. شغّل التسجيل للتحقق.</string>
+    <string name="audio_check_empty">لم يُحفظ أي صوت لهذه المكالمة.</string>
+    <string name="call_select_account">اختر شريحة لهذه المكالمة</string>
+    <string name="call_account_number">الشريحة %1$d</string>
+    <string name="call_record_single">يتطلب التسجيل مكالمة نشطة واحدة.</string>
+</resources>

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vault_review_cleanup">Suriin bago magtanggal</string>
+    <string name="vault_none_eligible">Walang recording na puwedeng tanggalin sa paglilinis na ito.</string>
+    <string name="vault_cleanup_cutoff">Permanenteng tatanggalin ang mga recording bago ang %1$s na walang bookmark. Mananatili ang mga recording na may bookmark.</string>
+    <plurals name="vault_cleanup_confirm">
+        <item quantity="one">Magtanggal ng %1$d recording</item>
+        <item quantity="other">Magtanggal ng %1$d na recording</item>
+    </plurals>
+    <string name="vault_cleanup_skipped">Natanggal ang %1$d sa %2$d. May mga recording na nagbago o hindi na available.</string>
+    <string name="vault_encrypt_new">I-encrypt ang mga bagong recording</string>
+    <string name="vault_encrypt_scope">Protektahan ang mga bagong recording gamit ang AES-256. Gamitin ang opsyon sa ibaba para i-encrypt ang mga naunang recording.</string>
+    <string name="vault_encrypt_previous">I-encrypt ang mga kasalukuyang recording</string>
+    <string name="vault_helper_connected">Nakakonekta ang AVault Helper</string>
+    <string name="vault_helper_checking">Sinusuri ang AVault Helper…</string>
+    <string name="vault_helper_untrusted">Tingnan kung maayos ang pagkaka-install ng AVault Helper</string>
+    <string name="vault_empty_description">Makikita rito ang mga recording mo pagkatapos ng tawag.</string>
+    <string name="vault_details">Mga detalye ng recording</string>
+    <string name="vault_check_audio">Suriin ang audio</string>
+    <string name="vault_no_audio">Walang audio</string>
+    <string name="vault_playback_speed">Bilis ng pag-play, %1$s</string>
+    <string name="vault_screening_on">Naka-on ang pag-filter ng tawag.</string>
+    <string name="vault_screening_off">Naka-off ang pag-filter ng tawag. I-on ang proteksyon laban sa spam para ma-block ang mga numerong ito.</string>
+    <string name="vault_pin_retry">Puwede mo nang ilagay ulit ang PIN mo.</string>
+    <string name="vault_pin_wait">Masyado nang maraming pagsubok. Pansamantalang naka-lock ang paglalagay ng PIN.</string>
+    <string name="vault_filter_recordings">I-filter ang mga recording</string>
+</resources>

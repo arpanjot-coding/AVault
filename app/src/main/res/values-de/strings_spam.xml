@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="spam_protection_title">Spamschutz</string>
+    <string name="spam_protection_description">Warnt vor möglicherweise gefälschten Rufnummern und blockiert Nummern auf deiner Liste. Die Prüfung erfolgt auf deinem Gerät.</string>
+    <string name="spam_role_unavailable">Die Anrufprüfung ist auf diesem Gerät nicht verfügbar.</string>
+    <string name="spam_role_required">Wähle AVault als App für Anrufer-ID und Spam aus, um den Schutz zu aktivieren.</string>
+    <string name="spam_blocked_numbers">Blockierte Nummern</string>
+    <string name="spam_no_blocked_numbers">Füge Nummern hier oder aus der Anrufliste hinzu. Die Liste gilt, solange der Spamschutz aktiv ist.</string>
+    <string name="spam_invalid_number">Gib eine vollständige Telefonnummer ein.</string>
+    <string name="spam_block_number">Nummer blockieren</string>
+    <string name="spam_unblock">Entsperren</string>
+    <string name="spam_block_confirm">Anrufe von %1$s blockieren, solange der Spamschutz aktiv ist?</string>
+    <string name="spam_blocked_call">Blockiert</string>
+    <string name="spam_suspicious_caller">Möglicherweise gefälschte Rufnummer</string>
+</resources>

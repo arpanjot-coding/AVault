@@ -1,0 +1,4 @@
+<resources>
+    <string name="contact_edit_stale">इस संपर्क की जानकारी बदल गई है। अपने बदलाव कॉपी कर लें, फिर संपर्क को बंद करके दोबारा खोलें।</string>
+    <string name="contact_edit_account">सही खाता चुनने के लिए फ़ोन के संपर्क ऐप में इस संपर्क को संपादित करें।</string>
+</resources>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dialer_call_destination">Telepon %1$s di %2$s</string>
+    <string name="dialer_no_contact_match">Tidak ada kontak yang cocok dengan “%1$s”</string>
+    <string name="dialer_clear_search">Hapus pencarian</string>
+    <string name="dialer_recent_history_count">Riwayat panggilan · %1$d terakhir dari %2$d</string>
+    <string name="incall_earpiece_short">Telepon</string>
+    <string name="incall_headset_short">Headset</string>
+    <string name="incall_switch_to_route">Beralih ke %1$s</string>
+    <string name="incall_select_audio">Pilih output audio</string>
+    <string name="incall_only_output">Satu-satunya output audio yang tersedia</string>
+</resources>

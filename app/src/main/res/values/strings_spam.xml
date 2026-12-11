@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="spam_protection_title">Spam protection</string>
+    <string name="spam_protection_description">Warn about possible spoofed callers and block numbers on your list. Checks run on your phone.</string>
+    <string name="spam_role_unavailable">Call screening is unavailable on this device.</string>
+    <string name="spam_role_required">Choose AVault as your caller ID and spam app to turn on protection.</string>
+    <string name="spam_blocked_numbers">Blocked numbers</string>
+    <string name="spam_no_blocked_numbers">Add numbers here or from Recents. Your list applies while spam protection is on.</string>
+    <string name="spam_invalid_number">Enter a full phone number.</string>
+    <string name="spam_block_number">Block number</string>
+    <string name="spam_unblock">Unblock</string>
+    <string name="spam_block_confirm">Block calls from %1$s while spam protection is on?</string>
+    <string name="spam_blocked_call">Blocked</string>
+    <string name="spam_suspicious_caller">Possible spoofed number</string>
+</resources>

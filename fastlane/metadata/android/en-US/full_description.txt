@@ -1,18 +1,18 @@
-<b>AVault</b> is a secure, privacy-first call management and encrypted audio vault for Android.
+AVault is a phone dialer for Android with a searchable call history, contacts and a private vault for call recordings. Make and receive calls, find a saved number or play a recording from the same app.
 
-<p><b>Features</b></p>
-<ul>
-<li><b>Hardware-Backed AES-256-GCM Encryption:</b> All conversations are securely stored in a cryptographic vault (.vault) with hardware KeyStore protection.</li>
-<li><b>App Lock Security:</b> Multi-factor authentication via PIN and Biometric verification (Fingerprint, Face, Passcode).</li>
-<li><b>Screen Privacy:</b> FLAG_SECURE prevents unauthorized screenshots and protects recent app previews.</li>
-<li><b>Storage Optimization & Auto-Cleanup:</b> Automated retention policies with configurable duration and permanent bookmark preservation.</li>
-<li><b>Integrated Audio Player:</b> Stream encrypted conversations on demand with zero plaintext audio left on disk.</li>
-<li><b>Dual-Channel Stereo Capture:</b> Separate uplink and downlink audio for local and remote voice isolation.</li>
-<li><b>Stealth Notifications:</b> Minimal, privacy-conscious status alerts.</li>
-</ul>
+<b>Find a recent call</b>
+Set AVault as your default Phone app to manage calls and see your phone history. Search or filter Recents, then tap a call to see your options. If a recording is available, tap Play to listen without leaving the list.
 
-<p><b>Requirements</b></p>
-<ul>
-<li>Android 12 or newer</li>
-<li>Supported system integration via Shizuku</li>
-</ul>
+<b>Choose when to record</b>
+On supported devices, use the in-call controls to start, pause or stop recording. Choose manual recording or set separate rules for incoming and outgoing calls. You can use the dialer without enabling recording.
+
+<b>Keep recordings organized</b>
+Search the Vault by name or number. Bookmark important conversations to keep them during automatic cleanup. Export the original audio or save a copy as MP3 or WAV. Exported files are unencrypted, so choose a private location.
+
+<b>Protect your Vault</b>
+Turn on encryption for new recordings and encrypt existing audio separately. Set an app PIN or use supported device authentication. You can also hide the app preview in the Android app switcher.
+
+<b>Screen unwanted calls</b>
+Optional spam protection can warn you about possible spoofed numbers and block numbers on your list. Checks run on your phone. Android may ask you to select AVault as your caller ID and spam app.
+
+AVault requires Android 11 or later. Recording depends on your phone, Android version and audio setup. Audio may be silent or one-sided. Tell everyone on the call and get their consent before recording. Follow applicable laws and test your setup before relying on it.

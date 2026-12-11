@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vault_review_cleanup">Tinjau pembersihan</string>
+    <string name="vault_none_eligible">Tidak ada rekaman yang memenuhi syarat untuk dihapus.</string>
+    <string name="vault_cleanup_cutoff">Rekaman tanpa penanda yang dibuat sebelum %1$s akan dihapus permanen. Rekaman yang ditandai akan disimpan.</string>
+    <plurals name="vault_cleanup_confirm">
+        <item quantity="other">Hapus %1$d rekaman</item>
+    </plurals>
+    <string name="vault_cleanup_skipped">%1$d dari %2$d rekaman dihapus. Beberapa rekaman telah berubah atau tidak tersedia.</string>
+    <string name="vault_encrypt_new">Enkripsi rekaman baru</string>
+    <string name="vault_encrypt_scope">Lindungi rekaman baru dengan AES-256. Untuk mengenkripsi rekaman sebelumnya, gunakan opsi di bawah.</string>
+    <string name="vault_encrypt_previous">Enkripsi rekaman yang ada</string>
+    <string name="vault_helper_connected">AVault Helper terhubung</string>
+    <string name="vault_helper_checking">Memeriksa AVault Helper…</string>
+    <string name="vault_helper_untrusted">Periksa pemasangan AVault Helper</string>
+    <string name="vault_empty_description">Rekaman Anda akan muncul di sini setelah panggilan berakhir.</string>
+    <string name="vault_details">Detail rekaman</string>
+    <string name="vault_check_audio">Periksa audio</string>
+    <string name="vault_no_audio">Tidak ada audio</string>
+    <string name="vault_playback_speed">Kecepatan pemutaran, %1$s</string>
+    <string name="vault_screening_on">Penyaringan panggilan aktif.</string>
+    <string name="vault_screening_off">Penyaringan panggilan nonaktif. Aktifkan perlindungan spam untuk memblokir nomor ini.</string>
+    <string name="vault_pin_retry">Anda dapat memasukkan PIN lagi.</string>
+    <string name="vault_pin_wait">Terlalu banyak percobaan. Entri PIN dikunci sementara.</string>
+    <string name="vault_filter_recordings">Filter rekaman</string>
+</resources>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dialer_call_destination">%1$s-কে %2$s নম্বরে কল করুন</string>
+    <string name="dialer_no_contact_match">“%1$s” এর সঙ্গে মেলে এমন কোনও পরিচিতি নেই</string>
+    <string name="dialer_clear_search">সার্চ মুছুন</string>
+    <string name="dialer_recent_history_count">কলের ইতিহাস · %2$dটির মধ্যে সাম্প্রতিক %1$dটি</string>
+    <string name="incall_earpiece_short">ফোনের ইয়ারপিস</string>
+    <string name="incall_headset_short">হেডসেট</string>
+    <string name="incall_switch_to_route">%1$s-এ বদলান</string>
+    <string name="incall_select_audio">অডিও আউটপুট বেছে নিন</string>
+    <string name="incall_only_output">একমাত্র উপলব্ধ অডিও আউটপুট</string>
+</resources>

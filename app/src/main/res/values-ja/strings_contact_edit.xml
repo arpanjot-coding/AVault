@@ -1,0 +1,4 @@
+<resources>
+    <string name="contact_edit_stale">連絡先が変更されました。編集した内容をコピーしてから、連絡先を閉じて開き直してください。</string>
+    <string name="contact_edit_account">スマートフォンの連絡先アプリで対象のアカウントを選んで編集してください。</string>
+</resources>

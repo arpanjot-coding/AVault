@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="spam_protection_title">Perlindungan spam</string>
+    <string name="spam_protection_description">Memberi peringatan jika nomor penelepon mungkin dipalsukan dan memblokir nomor dalam daftar Anda. Pemeriksaan dilakukan di ponsel.</string>
+    <string name="spam_role_unavailable">Penyaringan panggilan tidak tersedia di perangkat ini.</string>
+    <string name="spam_role_required">Pilih AVault sebagai aplikasi ID penelepon dan spam untuk mengaktifkan perlindungan.</string>
+    <string name="spam_blocked_numbers">Nomor yang diblokir</string>
+    <string name="spam_no_blocked_numbers">Tambahkan nomor di sini atau dari panggilan terbaru. Daftar berlaku selama perlindungan aktif.</string>
+    <string name="spam_invalid_number">Masukkan nomor telepon lengkap.</string>
+    <string name="spam_block_number">Blokir nomor</string>
+    <string name="spam_unblock">Buka blokir</string>
+    <string name="spam_block_confirm">Blokir panggilan dari %1$s selama perlindungan aktif?</string>
+    <string name="spam_blocked_call">Diblokir</string>
+    <string name="spam_suspicious_caller">Nomor mungkin dipalsukan</string>
+</resources>

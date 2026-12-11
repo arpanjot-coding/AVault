@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vault_review_cleanup">Проверить перед очисткой</string>
+    <string name="vault_none_eligible">Нет записей для удаления.</string>
+    <string name="vault_cleanup_cutoff">Записи без закладок, сделанные до %1$s, будут удалены без возможности восстановления. Записи с закладками сохранятся.</string>
+    <plurals name="vault_cleanup_confirm">
+        <item quantity="one">Удалить %1$d запись</item>
+        <item quantity="few">Удалить %1$d записи</item>
+        <item quantity="many">Удалить %1$d записей</item>
+        <item quantity="other">Удалить %1$d записи</item>
+    </plurals>
+    <string name="vault_cleanup_skipped">Удалено %1$d из %2$d. Некоторые записи изменились или были недоступны.</string>
+    <string name="vault_encrypt_new">Шифровать новые записи</string>
+    <string name="vault_encrypt_scope">Защищает новые записи с помощью AES-256. Чтобы зашифровать предыдущие записи, выберите пункт ниже.</string>
+    <string name="vault_encrypt_previous">Зашифровать существующие записи</string>
+    <string name="vault_helper_connected">AVault Helper подключён</string>
+    <string name="vault_helper_checking">Проверяем AVault Helper…</string>
+    <string name="vault_helper_untrusted">Проверьте установку AVault Helper</string>
+    <string name="vault_empty_description">Записи появятся здесь после звонка.</string>
+    <string name="vault_details">Сведения о записи</string>
+    <string name="vault_check_audio">Проверить звук</string>
+    <string name="vault_no_audio">Нет звука</string>
+    <string name="vault_playback_speed">Скорость воспроизведения, %1$s</string>
+    <string name="vault_screening_on">Фильтрация вызовов включена.</string>
+    <string name="vault_screening_off">Фильтрация вызовов выключена. Включите защиту от спама, чтобы блокировать эти номера.</string>
+    <string name="vault_pin_retry">Можно снова ввести PIN-код.</string>
+    <string name="vault_pin_wait">Слишком много попыток. Ввод PIN-кода временно заблокирован.</string>
+    <string name="vault_filter_recordings">Фильтр записей</string>
+</resources>

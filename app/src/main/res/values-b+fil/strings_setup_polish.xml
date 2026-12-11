@@ -1,0 +1,11 @@
+<resources>
+    <string name="setup_access_intro">Piliin ang mga gusto mong gamitin. Makakatawag ka kahit walang pagre-record. Puwede mong payagan ang paggamit ng mikropono sa Mga Setting sa ibang pagkakataon.</string>
+    <string name="setup_continue_without_recording">Magpatuloy nang walang pagre-record</string>
+    <string name="setup_mic_needed">Payagang magamit ang mikropono para makapag-record ng mga tawag.</string>
+    <string name="setup_open_settings">Buksan ang Mga Setting</string>
+    <string name="setup_done">Tapos na</string>
+    <string name="setup_accept_continue">Sumang-ayon at magpatuloy</string>
+    <string name="setup_storage_notice">Nananatili sa Vault sa device na ito ang mga recording. Nasa labas ng Vault ang mga kopyang ine-export o ibinabahagi mo.</string>
+    <string name="setup_storage_title">Sa device na ito</string>
+    <string name="setup_welcome_body">Pamahalaan ang mga tawag, contact at recording sa iisang lugar.</string>
+</resources>

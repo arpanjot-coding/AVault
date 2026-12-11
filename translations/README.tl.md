@@ -1,11 +1,5 @@
 <div lang="tl" dir="ltr">
 
-<p align="center">
-  <a href="https://arpanjot-coding.github.io/AVault/tl/">
-    <img src="../docs/assets/social-card.jpg" alt="AVault — Itago ang tawag. Panatilihing iyo. Isang pribadong vault ng audio para sa Android." width="100%">
-  </a>
-</p>
-
 <a id="avault"></a>
 <h1 align="center">AVault</h1>
 <!-- README_LANGUAGES_START -->
@@ -34,9 +28,9 @@
 <!-- README_LANGUAGES_END -->
 <p align="center">Isang pribadong lugar para sa mga usapan mo.</p>
 <p align="center">
-  <a href="https://arpanjot-coding.github.io/AVault/tl/">Website</a> ·
-  <a href="https://github.com/arpanjot-coding/AVault/releases/latest">I-download</a> ·
-  <a href="../docs/configuration.md">Pag-set up at configuration</a> ·
+  <a href="https://www.humnod.com/products/avault">Website</a> ·
+  <a href="https://www.humnod.com/products/avault#downloads">I-download</a> ·
+  <a href="../docs/SETUP.md">Pag-set up at configuration</a> ·
   <a href="../SECURITY.md">Seguridad</a>
 </p>
 
@@ -44,33 +38,27 @@ Ang AVault ay isang libre at bukas ang source code na pang-record ng tawag sa An
 
 > **Layuning paggamit:** legal na pananaliksik, edukasyon at pagsusuring may pahintulot sa mga device at usapang awtorisado kang i-record. Hindi kumukuha ng pahintulot o nagpapasya sa legal na karapatan para sa iyo ang AVault. Ibinibigay ang software ayon sa kasalukuyang kalagayan, alinsunod sa naaangkop na mga abiso ng lisensya at batas na hindi maaaring isantabi. Basahin ang [pagtatatwa tungkol sa paggamit, garantiya at pananagutan](../DISCLAIMER.md) bago gamitin.
 
-Gumagamit ang app ng **Shizuku** para ma-access ang sistema nang walang root. Mai-install ito sa **Android 11 (API 30) pataas**; nakasalalay ang suporta sa pag-record sa phone, bersyon ng Android, pinagmulan ng audio at app sa pagtawag. Gumawa ng pansubok na recording bago umasa sa iyong setup.
+**Android 11+** · [AVault 2.2.0 (49)](https://www.humnod.com/products/avault#downloads) · [AVault Helper 1.0.13 (14)](https://www.humnod.com/products/avault/helper)
 
 <a id="a-look-inside"></a>
 ## Silip sa loob
 
 <p align="center">
-  <img src="../docs/assets/library.webp" alt="Aklatan ng AVault na may mga halimbawang recording, paghahanap, filter at bookmark" width="29%">
-  &nbsp;
-  <img src="../docs/assets/lock.webp" alt="Screen ng PIN lock ng AVault" width="29%">
-  &nbsp;
-  <img src="../docs/assets/settings.webp" alt="Mga setting ng AVault na nakagrupo ayon sa kategorya" width="29%">
+  <img src="../docs/assets/current/recents.png" alt="AVault · Recents" width="30%">
+  <img src="../docs/assets/current/call.png" alt="AVault · Call" width="30%">
+  <img src="../docs/assets/current/vault.png" alt="AVault · Vault" width="30%">
 </p>
-<p align="center"><sub>Mga aktuwal na screen ng Android app. Halimbawang datos lamang ang mga contact at recording.</sub></p>
 
 <a id="contents"></a>
 ## Mga nilalaman
 
 - [Mga tampok](#features)
-- [Pag-install at pag-set up ng Shizuku](#get-started)
+- [Pag-install at pag-set up ng AVault Helper](#get-started)
 - [Sanggunian sa configuration](#configuration-reference)
-- [Paano gumagana ang application](#how-the-application-works)
 - [Format ng pag-encrypt at pamamahala ng key](#encryption-format-and-key-management)
 - [Saklaw ng pagkapribado at seguridad](#privacy-accurately-described)
 - [Buuin mula sa source code](#build-from-source)
 - [Paglutas ng problema](#troubleshooting)
-- [Pagpapatunay at pagiging tugma](#validation-and-compatibility)
-- [Website at mga salin](#website-and-product-images)
 - [Responsableng paggamit, garantiya at pananagutan](#responsible-use-warranty-and-liability)
 - [Mga tala sa paglilisensya](#licensing-notes)
 
@@ -94,34 +82,10 @@ Gumagamit ang app ng **Shizuku** para ma-access ang sistema nang walang root. Ma
 <a id="get-started"></a>
 ## Magsimula
 
-1. Mag-download ng APK mula sa [GitHub Releases](https://github.com/arpanjot-coding/AVault/releases/latest) at i-install sa phone mo.
-2. I-install ang [Shizuku](https://shizuku.rikka.app/) at sundin ang [gabay sa pag-set up](https://shizuku.rikka.app/guide/setup/) para simulan ang serbisyo gamit ang wireless debugging o ADB.
-3. Buksan ang AVault, basahin ang abiso sa unang paggamit at sundin ang listahan ng mga pahintulot. Pahintulutan ang AVault sa Shizuku.
-4. Piliin ang tuntunin sa pag-record, pag-encrypt, lock ng app at pag-iimbak. Gumawa ng pansubok na recording at suriin ang dalawang panig ng usapan.
+1. I-install ang [AVault](https://www.humnod.com/products/avault#downloads) mula sa HumNod at itakda ito bilang default na app para sa mga tawag. Bago tumawag, suriin ang mga setting ng awtomatikong pagre-record at humingi ng pahintulot sa lahat ng kasali.
+2. Para makapag-record, i-install din ang [AVault Helper](https://www.humnod.com/products/avault/helper) mula sa HumNod sa parehong telepono. Sundin ang mga hakbang sa pagpapares gamit ang Wi-Fi o USB. Sa Vault lang makikita ang mga recording ng tawag mula sa ibang app. Depende sa device at app ang pagkuha ng audio, kaya subukan muna ito nang may pahintulot.
 
-Maaaring kailangang simulan muli ang Shizuku matapos mag-restart ang phone. Maaaring limitahan ng ibang app sa pagtawag ang pag-record o makagawa ng audio sa isang panig lamang/walang tunog. Tingnan ang [gabay sa configuration](../docs/configuration.md) at [gabay sa paglutas ng problema](../docs/troubleshooting.md).
-
-<a id="wireless-debugging"></a>
-### Wireless debugging
-
-Gamitin ang proseso ng pagpapares ng Shizuku sa suportadong Android device. Kumonekta sa pinagkakatiwalaang Wi-Fi, paganahin ang Developer options at Wireless debugging, at sundin ang mga tagubilin ng Shizuku sa pagpapares. Simulan ang serbisyo at pahintulutan ang AVault kapag hiniling. Huwag ilathala ang pairing code o detalye ng debugging connection.
-
-<a id="usb--adb"></a>
-### USB / ADB
-
-Paganahin ang USB debugging at aprubahan ang computer sa phone. Tiyaking inililista ng ADB ang nilalayong device bilang `device`, hindi `unauthorized` o `offline`:
-
-```sh
-adb devices -l
-```
-
-Pagkatapos i-install ang Shizuku, ito ang USB startup command na nasa dokumentasyon nito:
-
-```sh
-adb shell sh /sdcard/Android/data/moe.shizuku.privileged.api/start.sh
-```
-
-Gamitin ang kasalukuyang tagubilin sa Shizuku app kung iba ang startup path. Ang pahintulot ay nananatiling pasya sa mismong device. Kapag maraming nakakabit na device, gamitin ang `adb -s DEVICE_SERIAL ...` sa pag-install at pag-diagnose.
+[Wi-Fi / USB](../docs/SETUP.md#connect-avault-helper) · [AVault Helper · VoIP](../docs/SETUP.md#calls-in-other-apps)
 
 <a id="updating-an-existing-vault"></a>
 ### Pag-update ng umiiral na vault
@@ -136,7 +100,6 @@ Nakagrupo ayon sa gawain ang mga setting para mas madaling mahanap ang tuntunin 
 <a id="recording"></a>
 ### Pag-record
 
-- Piliin ang suportadong paraan ng pagtukoy sa tawag. Magkaiba ang kinakailangang pahintulot ng InCallService at pagtukoy sa estado ng phone.
 - I-off ang awtomatikong pag-record para sa papasok at palabas na tawag upang maghintay ng pag-tap sa **Start (Simulan)** sa abiso ng AVault. Nagsisimula ang recording sa pag-tap at nase-save sa pagwawakas ng tawag. Walang recording ang mga nilaktawang tawag.
 - Hiwalay na itakda ang awtomatikong pag-record ng papasok at palabas na tawag.
 - Isama o ibukod ang di-kilalang tumatawag, tawag sa ibang bansa at piniling contact kung naibibigay ng napiling mode ang kinakailangang impormasyon.
@@ -158,7 +121,7 @@ Baguhin ang isang setting ng audio sa bawat pagkakataon at suriin ang isang maik
 - Paganahin ang lock ng app at itakda ang hiwalay na apat na digit na PIN.
 - Piliin ang suportadong biometric/device authentication at oras bago awtomatikong mag-lock.
 - Paganahin ang pag-encrypt ng recording at opsyon sa pagkapribado ng screen/recent apps.
-- Suriin ang mga opsyon ng koneksiyon sa Shizuku at ibigay lamang ang pahintulot na kailangan ng configuration.
+- Suriin ang mga opsyon ng koneksiyon sa AVault Helper at ibigay lamang ang pahintulot na kailangan ng configuration.
 
 Magkapalit na paraan ng pag-access ang PIN ng app at biometrics; hindi hinihingi ng AVault ang dalawa nang sabay bilang multi-factor authentication. Nililimitahan ng PIN ang interface at hindi ginagamit para bumuo ng recording key.
 
@@ -174,42 +137,10 @@ Maaaring tumakbo ang paglilinis sa pagsisimula ng app at sa pamamagitan ng aksiy
 
 Pumili ng maliwanag, madilim, ayon sa sistema o suportadong dynamic na kulay sa mga kontrol ng hitsura. May diagnostic functions at impormasyon ng proyekto sa advanced settings. Maaaring may sensitibong detalye ang diagnostic logs: siyasatin at takpan ang mga ito bago magbahagi ng ulat.
 
-<a id="how-the-application-works"></a>
-## Paano gumagana ang application
-
-Ang AVault ay Android application na gumagamit ng Kotlin / Jetpack Compose, mga bahagi ng Material 3 at hiwalay na integrasyon sa privileged shell service.
-
-1. **Pagtukoy sa tawag:** Iniuulat ng InCallService o phone-state receiver ang mga pagbabago sa estado ng tawag.
-2. **Pagpapasya:** Inilalapat ng RecordingDecisionEngine ang itinakdang tuntunin sa pag-record at makukuhang impormasyon ng tumatawag.
-3. **Pagkuha:** Pinag-uugnay ng RecordingForegroundService ang pag-record gamit ang shell service ng Shizuku at napiling daanan ng pagkuha ng audio.
-4. **Pag-encode:** Gumagawa ng audio file ang napiling Android media encoder. Nakasalalay ang pag-record sa asal ng platform at app sa pagtawag.
-5. **Pagtatapos:** Kapag pinagana ang pag-encrypt, sinusubukan ng serbisyo na i-encrypt ang natapos na audio file sa `.vault` container at alisin ang orihinal. Maaaring may hindi naka-encrypt na datos habang kumukuha o kapag pumalya ang pag-encrypt; hindi ito direktang naka-encrypt na streaming mula sa mikropono.
-6. **Pag-index:** Permanenteng itinatago ng CallLogRepository ang index ng recording at ipinapadala ang mga update ng aklatan sa UI.
-7. **Pag-play/pag-export:** Humihiling ang UI ng pansamantalang pag-decrypt para sa pag-play o tahasang pagbabahagi. Iba ang proteksiyon at haba ng pag-iral ng mga pansamantalang kopya kaysa sa naka-encrypt na orihinal.
-
-Pangunahing bahagi ng source code:
-
-```text
-app/src/main/java/com/kitsumed/shizucallrecorder/
-  data/                  Preferences, call index and recording models
-  integrations/shizuku/  Binder connection and permission handling
-  onboarding/            Setup and permission status
-  services/              Call detection, foreground recording and shell capture
-  system/security/       Keystore encryption and app lock
-  system/storage/        Recording locations and shareable URIs
-  ui/screens/            Library, settings, setup and lock screens
-  ui/theme/              Colour and typography system
-android-framework-hidden-stubs/
-                         Compile-time Android framework type stubs
-app/src/screenshots/     Isolated sample app for product photography
-```
-
-Tinutugunan ng hidden framework stubs ang mga reference habang nagko-compile; ang tunay na Android framework ang nagbibigay ng implementasyon habang tumatakbo. May sariling application ID ang screenshots build at hindi nito ina-update ang karaniwang vault.
-
 <a id="encryption-format-and-key-management"></a>
 ## Format ng pag-encrypt at pamamahala ng key
 
-Ipinapatupad ng [VaultEncryptionManager](../app/src/main/java/com/kitsumed/shizucallrecorder/system/security/VaultEncryptionManager.kt) ang kasalukuyang format na `.vault`:
+Ipinapatupad ng [VaultEncryptionManager](../app/src/main/java/io/avault/dialer/system/security/VaultEncryptionManager.kt) ang kasalukuyang format na `.vault`:
 
 - **Byte 0–7:** walong byte na ASCII header na `AVAULT01`.
 - **Byte 8–19:** random na initialization vector na 12 byte.
@@ -221,7 +152,7 @@ Iniuulat ng cryptographic implementation ang pagkabigo sa authentication. Hindi 
 
 Hindi hinihingi ng app ang StrongBox at hindi rin nito pinatutunayan nang hiwalay ang presensiya nito. Nakasalalay sa device ang proteksiyon ng hardware. Walang pangakong proteksiyon laban sa nakompromisong OS, nakompromisong proseso ng app, privileged debugging access o taong may kakayahang gumamit ng naka-unlock na session.
 
-Gumagamit ang PIN hash ng app ng **PBKDF2-HMAC-SHA256**, random na 16-byte salt, **150,000 pag-ulit** at 256-bit derived value. Ina-upgrade ang lumang SHA-256 hash matapos ang matagumpay na pagpapatunay. Ang maling pagtatangka ay nagdudulot ng paghihintay na pinamamahalaan ng app; hindi ito hardware-enforced na exponential lockout. Tingnan ang [AppLockManager](../app/src/main/java/com/kitsumed/shizucallrecorder/system/security/AppLockManager.kt).
+Gumagamit ang PIN hash ng app ng **PBKDF2-HMAC-SHA256**, random na 16-byte salt, **150,000 pag-ulit** at 256-bit derived value. Ina-upgrade ang lumang SHA-256 hash matapos ang matagumpay na pagpapatunay. Ang maling pagtatangka ay nagdudulot ng paghihintay na pinamamahalaan ng app; hindi ito hardware-enforced na exponential lockout. Tingnan ang [AppLockManager](../app/src/main/java/io/avault/dialer/system/security/AppLockManager.kt).
 
 <a id="privacy-accurately-described"></a>
 ## Tumpak na paglalarawan ng pagkapribado
@@ -247,20 +178,17 @@ Itakda ang `ANDROID_HOME` sa SDK mo, o idagdag ang path nito bilang `sdk.dir` sa
 Sa macOS / Linux:
 
 ```sh
-./gradlew assembleDebug
+./gradlew :app:assembleDebug :helper:assembleDebug
 ```
 
 Sa Windows PowerShell:
 
 ```powershell
-.\gradlew.bat assembleDebug
+.\gradlew.bat :app:assembleDebug :helper:assembleDebug
 ```
 
-Isinusulat ang APK sa `app/build/outputs/apk/debug/app-debug.apk`.
-
-```sh
-adb install -r app/build/outputs/apk/debug/app-debug.apk
-```
+- AVault · `app/build/outputs/apk/debug/`
+- AVault Helper · `helper/build/outputs/apk/debug/`
 
 Kailangan ang parehong signing key para i-update ang umiiral na installation. Huwag i-uninstall ang umiiral na vault para lusutan ang hindi tugmang lagda: mabubura nito ang datos ng app at mga Keystore key. Kailangan ng opisyal na release build ang release signing credentials ng proyekto; gumagamit ng development key ang lokal na debug build.
 
@@ -271,11 +199,6 @@ Kailangan ang parehong signing key para i-update ang umiiral na installation. Hu
 ### Hindi natutukoy ang phone
 
 Suriin ang USB cable, switch ng USB debugging at pahintulot sa computer sa device. Dapat ipakita ng `adb devices -l` na nakakonekta ang nilalayong serial. Hiwalay na target ang offline na emulator; tahasang piliin ang pisikal na phone kapag pareho silang nakalista.
-
-<a id="shizuku-is-not-available"></a>
-### Hindi available ang Shizuku
-
-Buksan ang Shizuku at tiyaking tumatakbo ang serbisyo. Simulan itong muli matapos mag-reboot ang device kung kailangan, saka bumalik sa AVault at pahintulutan ang koneksiyon. Nire-refresh ang katayuan ng koneksiyon sa aklatan kapag bumalik at kapag nagbago ang Binder connection.
 
 <a id="a-recording-is-silent-or-one-sided"></a>
 ### Tahimik o isang panig lang ang recording
@@ -303,32 +226,6 @@ Kailangan ng build na nilagdaan gamit ang orihinal na key kung hindi tugma ang l
 Isama ang bersyon ng AVault, bersyon ng Android, modelo ng device, app sa pagtawag, piniling capture/detection configuration at mga hakbang na mauulit. Gumamit ng gawa-gawang datos kung maaari. Huwag maglakip ng totoong recording, hindi tinakpang numero ng telepono, debugging credentials o Keystore material sa pampublikong issue.
 
 May dagdag na detalye sa [paglutas ng problema](../docs/troubleshooting.md) at [suporta](../docs/SUPPORT.md).
-
-<a id="validation-and-compatibility"></a>
-## Pagpapatunay at pagiging tugma
-
-Binuo ang 2.0.1 refresh gamit ang nakapirming Gradle toolchain at ini-install sa ibabaw ng umiiral na vault sa **Samsung Galaxy A26, Android 16 / API 36**. Gumamit ng hiwalay na sample app ang manwal na pagsusuri ng UI, na sumaklaw sa PIN unlock, paghahanap ng pangalan, Saved filtering, nabigasyon ng Privacy/Storage at maliwanag/madilim na hitsura.
-
-Sinuri ang website sa lapad ng desktop at phone, kabilang ang pagsusulat mula kanan pakaliwa at mga di-Latin na titik. Sinusuri ang mga ginawang pahina para sa kumpletong salin, gumaganang lokal na asset, canonical URL ng bawat wika, magkabalikang alternatibong link ng wika at sitemap para sa 20 wika.
-
-Hindi pinatutunayan ng mga ito ang pagiging tugma sa lahat ng Android phone o app sa pagtawag. **Walang isinagawang pagsusuri ng pagkuha ng audio sa aktuwal na tawag sa refresh na ito.** Walang inaangking independiyenteng security audit, legal na sertipikasyon o pag-endorso ng propesyonal na kliyente. Tahasang debug-signed development build ang mada-download na APK.
-
-<a id="website-and-product-images"></a>
-## Website at mga larawan ng produkto
-
-Ang pahina ng produkto ay static site sa `docs/`, na inilalathala sa GitHub Pages. May 20 wika na may magkakahiwalay na URL na nababasa ng mga crawler, isinaling nilalaman at metadata, at magkabalikang link ng wika. Mula kanan pakaliwa ang layout ng Arabic, Persian at Urdu. Nire-refresh ng pampublikong GitHub API ang bilang ng bituin, at may static snapshot na may petsa kapag hindi ito available.
-
-May README sa English, Spanish, French, Italian, German, Arabic, Simplified Chinese, Thai, Filipino, Vietnamese, Russian, Japanese, Hindi, Portuguese, Indonesian, Korean, Turkish, Bengali, Urdu at Persian. Gamitin ang mga link ng wika sa itaas ng pahina. Nasa `translations/README.<language>.md` ang mga salin at naka-link sa katugmang pahina ng produkto.
-
-I-edit ang `tools/site-template.html` at `docs/locales/*.json`, saka gumawa muli ng mga pahina gamit ang `python tools/build_website.py`. Python standard library lamang ang ginagamit; lokal ang mga asset at system font.
-
-```sh
-python -m http.server 4173 --directory docs
-```
-
-Buksan ang `http://localhost:4173`. Kasama sa metadata para sa paghahanap ang canonical URL, Open Graph / Twitter card, SoftwareApplication structured data, sitemap at robots file. Panatilihing magkatugma ang canonical origin at URL ng social image kapag nagbago ang pampublikong domain.
-
-Para sa mauulit na pagkuha ng larawan, gumagawa ang `assembleScreenshots` ng hiwalay na sample app na may application ID na `.screenshots`. Hindi nito ina-update ang naka-install na vault at gumagamit ito ng ginawang katahimikan at kathang-isip na contact. Ilunsad ang `com.kitsumed.shizucallrecorder.screenshots.ScreenshotActivity` na may string extra na `screen` na `library`, `lock` o `settings`. Ang PIN para sa sample lamang ay `2468`. Para sa larawan ng produkto at manwal na pagsusuri ng UI ang edisyong ito, hindi para sa araw-araw na pag-record.
 
 <a id="contribute"></a>
 ## Mag-ambag

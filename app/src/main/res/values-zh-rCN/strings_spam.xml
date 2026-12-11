@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="spam_protection_title">骚扰电话防护</string>
+    <string name="spam_protection_description">提醒你来电号码可能被伪造，并拦截名单中的号码。检查在手机上进行。</string>
+    <string name="spam_role_unavailable">此设备不支持来电筛查。</string>
+    <string name="spam_role_required">将 AVault 设为来电识别与骚扰防护应用，即可开启防护。</string>
+    <string name="spam_blocked_numbers">已拦截的号码</string>
+    <string name="spam_no_blocked_numbers">可在此处或从最近通话添加号码。名单仅在防护开启时生效。</string>
+    <string name="spam_invalid_number">请输入完整的电话号码。</string>
+    <string name="spam_block_number">拦截号码</string>
+    <string name="spam_unblock">取消拦截</string>
+    <string name="spam_block_confirm">防护开启时，拦截来自 %1$s 的来电？</string>
+    <string name="spam_blocked_call">已拦截</string>
+    <string name="spam_suspicious_caller">来电号码可能被伪造</string>
+</resources>

@@ -15,9 +15,9 @@ body:
           required: true
         - label: I am using the latest version of the project
           required: true
-        - label: I am reporting an issue with AVault itself, NOT an issue about Shizuku or another app
+        - label: My report describes the behaviour of AVault or AVault Helper.
           required: true
-        - label: I have attached or pasted the required log files below (or explained why they are unavailable)
+        - label: I have removed names, numbers, audio, pairing codes and USB setup commands from this report.
           required: true
 
   - type: input
@@ -25,18 +25,18 @@ body:
     attributes:
       label: AVault Version
       description: The version of your app. Please ensure you tried the latest version.
-      placeholder: e.g. v1.0.2
+      placeholder: e.g. 2.2.0 (49) · HumNod APK
     validations:
       required: true
 
   - type: input
-    id: shizukuVersion
+    id: helperVersion
     attributes:
-      label: Shizuku Version
-      description: The version of your app and the url of the public repository. Please ensure you tried the latest version.
-      placeholder: e.g. v13.6.0.r1318 | https://github.com/thedjchi/Shizuku/
+      label: AVault Helper Version & Activation Method (if installed)
+      description: Include the Helper version, whether you paired over Wi-Fi or USB, and the status shown in Helper. Leave blank if you use AVault alone.
+      placeholder: e.g. 1.0.13 (14) · Wi-Fi · Helper running
     validations:
-      required: true
+      required: false
 
   - type: input
     id: androidVersion
@@ -52,10 +52,10 @@ body:
     attributes:
       label: The model of your device
       description: The name and model of your device, with its version if possible.
-      placeholder: e.g. Samsung Galaxy S24 | One UI 8 | 
+      placeholder: e.g. Samsung Galaxy S24 | One UI 8 |
     validations:
       required: true
-      
+
   - type: textarea
     id: summary
     attributes:
@@ -74,18 +74,14 @@ body:
         1. Go to '...'
         2. Click on '...'
         3. See error
-        Additionally, you can attach Screenshots or Videos here!
+        Include the expected result and the actual result.
     validations:
       required: true
 
-  - type: upload
+  - type: textarea
     id: logs
     attributes:
-      label: Logs
-      description: |        
-        ### 📥 How to get your logs:
-        1. **App Logs Exporter:** Open *AVault*, go to the **Debug** section, and ensure **Log recording** is enabled. Replicate the bug, then export the file.
-        2. **Stuck On Permission Screen:** Long press on any of the permission cards, enable **Log recording**, restart the application, replicate the bug and export the file.
-        3. **System Logcat:** If the app crashes instantly, please capture a system logcat using a computer with [`adb logcat`](https://developer.android.com/tools/releases/platform-tools#downloads) or via a Shizuku-powered logcat tool. **You must capture logs by their tag `SCR:`**, do not target the package as it will cause some logs to be missing.
+      label: Optional diagnostics
+      description: Include only relevant, redacted error messages. Never attach a recording, an unedited log, a pairing code or a setup command.
     validations:
-      required: true
+      required: false

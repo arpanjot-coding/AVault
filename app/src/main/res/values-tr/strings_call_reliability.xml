@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="audio_check_silent">Bu kayıtta ses yok gibi görünüyor.</string>
+    <string name="audio_check_sample">Kontrol edilen bölümde ses bulunamadı. Dinleyerek kontrol edin.</string>
+    <string name="audio_check_unverified">Ses doğrulanamadı. Dinleyerek kontrol edin.</string>
+    <string name="audio_check_empty">Bu arama için ses kaydedilmedi.</string>
+    <string name="call_select_account">Bu arama için bir SIM seçin</string>
+    <string name="call_account_number">SIM %1$d</string>
+    <string name="call_record_single">Kayıt için yalnızca bir etkin arama olmalıdır.</string>
+</resources>

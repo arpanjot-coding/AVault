@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dialer_call_destination">โทรหา %1$s ที่หมายเลข %2$s</string>
+    <string name="dialer_no_contact_match">ไม่พบรายชื่อติดต่อที่ตรงกับ “%1$s”</string>
+    <string name="dialer_clear_search">ล้างการค้นหา</string>
+    <string name="dialer_recent_history_count">ประวัติการโทร · %1$d รายการล่าสุดจาก %2$d รายการ</string>
+    <string name="incall_earpiece_short">หูโทรศัพท์</string>
+    <string name="incall_headset_short">ชุดหูฟัง</string>
+    <string name="incall_switch_to_route">เปลี่ยนเป็น %1$s</string>
+    <string name="incall_select_audio">เลือกอุปกรณ์เสียงออก</string>
+    <string name="incall_only_output">มีอุปกรณ์เสียงออกนี้เพียงรายการเดียว</string>
+</resources>

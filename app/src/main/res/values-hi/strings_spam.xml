@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="spam_protection_title">स्पैम से सुरक्षा</string>
+    <string name="spam_protection_description">संभावित नकली कॉलर नंबर की चेतावनी देता है और आपकी सूची के नंबर ब्लॉक करता है। जाँच आपके फ़ोन पर होती है।</string>
+    <string name="spam_role_unavailable">इस डिवाइस पर कॉल की जाँच उपलब्ध नहीं है।</string>
+    <string name="spam_role_required">सुरक्षा चालू करने के लिए AVault को कॉलर आईडी और स्पैम ऐप के रूप में चुनें।</string>
+    <string name="spam_blocked_numbers">ब्लॉक किए गए नंबर</string>
+    <string name="spam_no_blocked_numbers">यहाँ या हाल की कॉल से नंबर जोड़ें। सुरक्षा चालू होने पर यह सूची लागू होगी।</string>
+    <string name="spam_invalid_number">पूरा फ़ोन नंबर डालें।</string>
+    <string name="spam_block_number">नंबर ब्लॉक करें</string>
+    <string name="spam_unblock">अनब्लॉक करें</string>
+    <string name="spam_block_confirm">क्या सुरक्षा चालू रहने पर %1$s से आने वाली कॉल ब्लॉक करें?</string>
+    <string name="spam_blocked_call">ब्लॉक किया गया</string>
+    <string name="spam_suspicious_caller">नंबर नकली हो सकता है</string>
+</resources>

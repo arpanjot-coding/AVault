@@ -1,0 +1,11 @@
+<resources>
+    <string name="setup_access_intro">เลือกฟีเจอร์ที่ต้องการเปิดใช้ คุณโทรได้โดยไม่ต้องบันทึกเสียง และอนุญาตให้เข้าถึงไมโครโฟนภายหลังได้ในการตั้งค่า</string>
+    <string name="setup_continue_without_recording">ดำเนินการต่อโดยไม่บันทึกเสียง</string>
+    <string name="setup_mic_needed">อนุญาตให้เข้าถึงไมโครโฟนเพื่อบันทึกเสียงการโทร</string>
+    <string name="setup_open_settings">เปิดการตั้งค่า</string>
+    <string name="setup_done">เสร็จสิ้น</string>
+    <string name="setup_accept_continue">ยอมรับและดำเนินการต่อ</string>
+    <string name="setup_storage_notice">ไฟล์บันทึกเสียงจะอยู่ในห้องนิรภัยบนอุปกรณ์นี้ ส่วนสำเนาที่คุณส่งออกหรือแชร์จะอยู่นอกห้องนิรภัย</string>
+    <string name="setup_storage_title">บนอุปกรณ์นี้</string>
+    <string name="setup_welcome_body">จัดการสายโทร ผู้ติดต่อ และไฟล์บันทึกเสียงได้ในที่เดียว</string>
+</resources>

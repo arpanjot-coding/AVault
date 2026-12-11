@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_helper_app_call_detection_off">La detección de llamadas de apps está desactivada en AVault Helper.</string>
+    <string name="recording_background_start_title">Empezar a grabar esta llamada</string>
+    <string name="recording_background_start_body">Android ha bloqueado el inicio automático. Toca para grabar esta llamada.</string>
+    <string name="recording_start_denied">Android ha bloqueado el acceso al micrófono durante esta llamada.</string>
+    <string name="recent_more_options">Más opciones</string>
+    <string name="dialer_recents_load_failed">No se ha podido cargar el historial de llamadas</string>
+    <string name="dialer_recents_no_search_matches">No hay llamadas que coincidan</string>
+    <string name="contact_details_load_failed">No se han podido cargar los datos del contacto</string>
+    <string name="incall_audio_output">Audio</string>
+    <string name="incall_earpiece">Auricular del teléfono</string>
+    <string name="incall_wired_headset">Auriculares con cable</string>
+    <string name="incall_recording_active">Grabando</string>
+    <string name="incall_recording_paused">Grabación en pausa</string>
+    <string name="incall_hide_keypad">Ocultar teclado</string>
+    <string name="incall_start">Iniciar</string>
+    <string name="incall_unknown_direction">Llamada de una app</string>
+    <string name="incall_app_record_prompt">Grabar esta llamada de %1$s</string>
+    <string name="incall_app_record_prompt_body">Toca cuando se establezca la llamada.</string>
+    <string name="recents_filter_calls">Filtrar llamadas</string>
+    <string name="recents_filter_all">Todas las llamadas</string>
+    <string name="recents_filter_app_calls">Llamadas de apps</string>
+    <string name="recents_no_calls_for_filter">Ninguna llamada coincide con este filtro</string>
+    <string name="recents_call_details_expanded">Desplegado</string>
+    <string name="recents_call_details_collapsed">Contraído</string>
+    <string name="recents_call_details_show">Mostrar detalles de la llamada</string>
+    <string name="recents_call_details_hide">Ocultar detalles de la llamada</string>
+    <string name="recents_call_options">Opciones de llamada</string>
+    <string name="recents_remove_call_title">¿Quitar la llamada de Recientes?</string>
+    <string name="recents_remove_call_body">Si hay alguna grabación asociada, se conservará en la Bóveda.</string>
+</resources>

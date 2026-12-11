@@ -1,0 +1,4 @@
+<resources>
+    <string name="contact_edit_stale">Dieser Kontakt wurde geändert. Kopiere deine Änderungen und öffne den Kontakt erneut.</string>
+    <string name="contact_edit_account">Bearbeite diesen Kontakt in der Kontakte-App deines Geräts, um das richtige Konto auszuwählen.</string>
+</resources>

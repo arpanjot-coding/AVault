@@ -8,7 +8,7 @@ java {
 }
 
 android {
-    namespace = "com.kitsumed.shizucallrecorder.hidden_api_stubs"
+    namespace = "io.avault.hiddenstubs"
     // Make this match our app module one
     compileSdk = 37
 }

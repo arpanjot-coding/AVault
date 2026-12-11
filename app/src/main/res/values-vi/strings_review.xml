@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="review_title">Bạn có thích AVault không?</string>
+    <string name="review_message">Chọn “Đánh giá” để mở Cửa hàng Play và đánh giá AVault. Nếu bạn chọn “Đánh giá sau”, chúng tôi sẽ hỏi lại vào tuần tới.</string>
+    <string name="review_open">Đánh giá</string>
+    <string name="review_later">Đánh giá sau</string>
+    <string name="review_settings">Đánh giá AVault trên Google Play</string>
+</resources>

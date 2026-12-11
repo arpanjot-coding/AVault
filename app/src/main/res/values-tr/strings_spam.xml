@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="spam_protection_title">Spam koruması</string>
+    <string name="spam_protection_description">Numaranın sahte olabileceği durumlarda uyarır ve listenizdeki numaraları engeller. Kontroller telefonunuzda yapılır.</string>
+    <string name="spam_role_unavailable">Bu cihazda arama filtreleme kullanılamıyor.</string>
+    <string name="spam_role_required">Korumayı açmak için arayan kimliği ve spam uygulaması olarak AVault’u seçin.</string>
+    <string name="spam_blocked_numbers">Engellenen numaralar</string>
+    <string name="spam_no_blocked_numbers">Numaraları buradan veya son aramalardan ekleyin. Liste, koruma açıkken uygulanır.</string>
+    <string name="spam_invalid_number">Telefon numarasının tamamını girin.</string>
+    <string name="spam_block_number">Numarayı engelle</string>
+    <string name="spam_unblock">Engeli kaldır</string>
+    <string name="spam_block_confirm">Koruma açıkken %1$s numarasından gelen aramalar engellensin mi?</string>
+    <string name="spam_blocked_call">Engellendi</string>
+    <string name="spam_suspicious_caller">Arayan numara sahte olabilir</string>
+</resources>

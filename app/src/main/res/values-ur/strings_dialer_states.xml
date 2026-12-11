@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_helper_app_call_detection_off">AVault Helper میں ایپس کی کالز کا پتا لگانے کی سہولت بند ہے۔</string>
+    <string name="recording_background_start_title">اس کال کی ریکارڈنگ شروع کریں</string>
+    <string name="recording_background_start_body">Android نے ریکارڈنگ خود بخود شروع نہیں ہونے دی۔ یہ کال ریکارڈ کرنے کے لیے تھپتھپائیں۔</string>
+    <string name="recording_start_denied">Android نے اس کال کے لیے مائیکروفون تک رسائی روک دی ہے۔</string>
+    <string name="recent_more_options">مزید اختیارات</string>
+    <string name="dialer_recents_load_failed">کال کی سرگزشت لوڈ نہیں ہو سکی</string>
+    <string name="dialer_recents_no_search_matches">کوئی مماثل کال نہیں ملی</string>
+    <string name="contact_details_load_failed">رابطے کی تفصیلات لوڈ نہیں ہو سکیں</string>
+    <string name="incall_audio_output">آڈیو</string>
+    <string name="incall_earpiece">فون کا ایئر پیس</string>
+    <string name="incall_wired_headset">تار والا ہیڈ سیٹ</string>
+    <string name="incall_recording_active">ریکارڈنگ جاری ہے</string>
+    <string name="incall_recording_paused">ریکارڈنگ عارضی طور پر روک دی گئی ہے</string>
+    <string name="incall_hide_keypad">کی پیڈ چھپائیں</string>
+    <string name="incall_start">شروع کریں</string>
+    <string name="incall_unknown_direction">ایپ کال</string>
+    <string name="incall_app_record_prompt">%1$s پر یہ کال ریکارڈ کریں</string>
+    <string name="incall_app_record_prompt_body">کال کنیکٹ ہونے پر تھپتھپائیں۔</string>
+    <string name="recents_filter_calls">کالز فلٹر کریں</string>
+    <string name="recents_filter_all">سبھی کالز</string>
+    <string name="recents_filter_app_calls">ایپ کالز</string>
+    <string name="recents_no_calls_for_filter">اس فلٹر سے کوئی کال مماثل نہیں ہے</string>
+    <string name="recents_call_details_expanded">تفصیلات کھلی ہیں</string>
+    <string name="recents_call_details_collapsed">تفصیلات بند ہیں</string>
+    <string name="recents_call_details_show">کال کی تفصیلات دکھائیں</string>
+    <string name="recents_call_details_hide">کال کی تفصیلات چھپائیں</string>
+    <string name="recents_call_options">کال کے اختیارات</string>
+    <string name="recents_remove_call_title">یہ کال حالیہ کالز سے ہٹائیں؟</string>
+    <string name="recents_remove_call_body">اگر اس کال کی کوئی ریکارڈنگ ہے تو وہ والٹ میں رہے گی۔</string>
+</resources>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="audio_check_silent">ไฟล์บันทึกนี้ดูเหมือนจะไม่มีเสียง</string>
+    <string name="audio_check_sample">ไม่พบเสียงในส่วนที่ตรวจสอบ ลองเปิดฟังดู</string>
+    <string name="audio_check_unverified">ตรวจสอบเสียงไม่ได้ ลองเปิดฟังดู</string>
+    <string name="audio_check_empty">ไม่ได้บันทึกเสียงสำหรับสายนี้</string>
+    <string name="call_select_account">เลือกซิมสำหรับสายนี้</string>
+    <string name="call_account_number">ซิม %1$d</string>
+    <string name="call_record_single">บันทึกได้เมื่อมีสายที่กำลังคุยเพียงสายเดียว</string>
+</resources>

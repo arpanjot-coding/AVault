@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_helper_app_call_detection_off">AVault Helper-এ অ্যাপের কল শনাক্ত করার সুবিধা বন্ধ আছে।</string>
+    <string name="recording_background_start_title">এই কল রেকর্ড করা শুরু করুন</string>
+    <string name="recording_background_start_body">Android নিজে থেকে রেকর্ডিং শুরু করতে দেয়নি। এই কল রেকর্ড করতে ট্যাপ করুন।</string>
+    <string name="recording_start_denied">Android এই কলে মাইক্রোফোন ব্যবহারের অনুমতি দেয়নি।</string>
+    <string name="recent_more_options">আরও বিকল্প</string>
+    <string name="dialer_recents_load_failed">কলের ইতিহাস লোড করা যায়নি</string>
+    <string name="dialer_recents_no_search_matches">কোনও কল মেলেনি</string>
+    <string name="contact_details_load_failed">পরিচিতির বিবরণ লোড করা যায়নি</string>
+    <string name="incall_audio_output">অডিও</string>
+    <string name="incall_earpiece">ফোনের ইয়ারপিস</string>
+    <string name="incall_wired_headset">তারযুক্ত হেডসেট</string>
+    <string name="incall_recording_active">রেকর্ড হচ্ছে</string>
+    <string name="incall_recording_paused">রেকর্ডিং সাময়িকভাবে বন্ধ আছে</string>
+    <string name="incall_hide_keypad">কীপ্যাড লুকান</string>
+    <string name="incall_start">শুরু করুন</string>
+    <string name="incall_unknown_direction">অ্যাপের কল</string>
+    <string name="incall_app_record_prompt">%1$s-এর এই কল রেকর্ড করুন</string>
+    <string name="incall_app_record_prompt_body">কলটি সংযুক্ত হলে ট্যাপ করুন।</string>
+    <string name="recents_filter_calls">কল ফিল্টার করুন</string>
+    <string name="recents_filter_all">সব কল</string>
+    <string name="recents_filter_app_calls">অ্যাপের কল</string>
+    <string name="recents_no_calls_for_filter">এই ফিল্টারে কোনও কল পাওয়া যায়নি</string>
+    <string name="recents_call_details_expanded">বিস্তারিত দেখানো হচ্ছে</string>
+    <string name="recents_call_details_collapsed">সংক্ষিপ্তভাবে দেখানো হচ্ছে</string>
+    <string name="recents_call_details_show">কলের বিবরণ দেখান</string>
+    <string name="recents_call_details_hide">কলের বিবরণ লুকান</string>
+    <string name="recents_call_options">কলের বিকল্প</string>
+    <string name="recents_remove_call_title">সাম্প্রতিক কলের তালিকা থেকে এই কলটি সরাবেন?</string>
+    <string name="recents_remove_call_body">এই কলের কোনও রেকর্ডিং থাকলে তা ভল্টে থেকে যাবে।</string>
+</resources>

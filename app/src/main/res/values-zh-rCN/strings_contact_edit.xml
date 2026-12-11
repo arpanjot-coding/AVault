@@ -1,0 +1,4 @@
+<resources>
+    <string name="contact_edit_stale">联系人信息已更改。请先复制你的修改内容，然后关闭并重新打开该联系人。</string>
+    <string name="contact_edit_account">请在手机的通讯录应用中选择正确的账号并编辑该联系人。</string>
+</resources>

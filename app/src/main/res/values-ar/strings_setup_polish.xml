@@ -1,0 +1,11 @@
+<resources>
+    <string name="setup_access_intro">اختر الميزات التي تريد تفعيلها. يمكنك إجراء المكالمات دون تسجيلها والسماح بالوصول إلى الميكروفون لاحقًا من الإعدادات.</string>
+    <string name="setup_continue_without_recording">المتابعة بدون تسجيل</string>
+    <string name="setup_mic_needed">اسمح بالوصول إلى الميكروفون لتسجيل المكالمات.</string>
+    <string name="setup_open_settings">فتح الإعدادات</string>
+    <string name="setup_done">تم</string>
+    <string name="setup_accept_continue">الموافقة والمتابعة</string>
+    <string name="setup_storage_notice">تُحفظ التسجيلات في الخزنة على هذا الجهاز. النسخ التي تصدّرها أو تشاركها تكون خارج الخزنة.</string>
+    <string name="setup_storage_title">على هذا الجهاز</string>
+    <string name="setup_welcome_body">أدِر مكالماتك وجهات اتصالك وتسجيلاتك في مكان واحد.</string>
+</resources>

@@ -1,11 +1,5 @@
 <div lang="hi" dir="ltr">
 
-<p align="center">
-  <a href="https://arpanjot-coding.github.io/AVault/hi/">
-    <img src="../docs/assets/social-card.jpg" alt="AVault — कॉल सँभालें। उसे अपना रखें। Android के लिए निजी ऑडियो तिजोरी।" width="100%">
-  </a>
-</p>
-
 <a id="avault"></a>
 <h1 align="center">AVault</h1>
 <!-- README_LANGUAGES_START -->
@@ -34,9 +28,9 @@
 <!-- README_LANGUAGES_END -->
 <p align="center">आपकी बातचीत के लिए एक निजी जगह।</p>
 <p align="center">
-  <a href="https://arpanjot-coding.github.io/AVault/hi/">वेबसाइट</a> ·
-  <a href="https://github.com/arpanjot-coding/AVault/releases/latest">डाउनलोड</a> ·
-  <a href="../docs/configuration.md">सेटअप और कॉन्फ़िगरेशन</a> ·
+  <a href="https://www.humnod.com/products/avault">वेबसाइट</a> ·
+  <a href="https://www.humnod.com/products/avault#downloads">डाउनलोड</a> ·
+  <a href="../docs/SETUP.md">सेटअप और कॉन्फ़िगरेशन</a> ·
   <a href="../SECURITY.md">सुरक्षा</a>
 </p>
 
@@ -44,33 +38,27 @@ AVault एक मुफ़्त, ओपन सोर्स Android कॉल �
 
 > **निर्धारित उपयोग:** उन डिवाइसों और बातचीत पर वैध शोध, शिक्षा और सहमति पर आधारित मूल्यांकन, जिन्हें रिकॉर्ड करने का आपको अधिकार है। AVault आपकी ओर से सहमति नहीं लेता और न ही कानूनी अनुमति तय करता है। सॉफ़्टवेयर लागू लाइसेंस सूचनाओं और ऐसे क़ानूनों के अधीन, जिन्हें बाहर नहीं रखा जा सकता, जैसा है वैसा दिया जाता है। इस्तेमाल से पहले [उपयोग, वारंटी और दायित्व संबंधी अस्वीकरण](../DISCLAIMER.md) पढ़ें।
 
-ऐप बिना root के सिस्टम तक पहुँचने के लिए **Shizuku** इस्तेमाल करता है। इसे **Android 11 (API 30) और बाद के संस्करणों** पर इंस्टॉल किया जा सकता है; रिकॉर्डिंग का समर्थन आपके फ़ोन, Android संस्करण, ऑडियो स्रोत और कॉलिंग ऐप पर निर्भर करता है। अपने सेटअप पर भरोसा करने से पहले परीक्षण रिकॉर्डिंग करें।
+**Android 11+** · [AVault 2.2.0 (49)](https://www.humnod.com/products/avault#downloads) · [AVault Helper 1.0.13 (14)](https://www.humnod.com/products/avault/helper)
 
 <a id="a-look-inside"></a>
 ## अंदर की एक झलक
 
 <p align="center">
-  <img src="../docs/assets/library.webp" alt="नमूना रिकॉर्डिंग, खोज, फ़िल्टर और बुकमार्क वाली AVault लाइब्रेरी" width="29%">
-  &nbsp;
-  <img src="../docs/assets/lock.webp" alt="AVault की PIN लॉक स्क्रीन" width="29%">
-  &nbsp;
-  <img src="../docs/assets/settings.webp" alt="श्रेणियों में व्यवस्थित AVault सेटिंग" width="29%">
+  <img src="../docs/assets/current/recents.png" alt="AVault · Recents" width="30%">
+  <img src="../docs/assets/current/call.png" alt="AVault · Call" width="30%">
+  <img src="../docs/assets/current/vault.png" alt="AVault · Vault" width="30%">
 </p>
-<p align="center"><sub>वास्तविक Android ऐप स्क्रीन। संपर्क और रिकॉर्डिंग समझाने के लिए नमूना डेटा हैं।</sub></p>
 
 <a id="contents"></a>
 ## विषय-सूची
 
 - [सुविधाएँ](#features)
-- [इंस्टॉलेशन और Shizuku सेटअप](#get-started)
+- [इंस्टॉलेशन और AVault Helper सेटअप](#get-started)
 - [कॉन्फ़िगरेशन संदर्भ](#configuration-reference)
-- [ऐप कैसे काम करता है](#how-the-application-works)
 - [एन्क्रिप्शन प्रारूप और कुंजी प्रबंधन](#encryption-format-and-key-management)
 - [गोपनीयता और सुरक्षा की सीमाएँ](#privacy-accurately-described)
 - [सोर्स से बिल्ड करें](#build-from-source)
 - [समस्या निवारण](#troubleshooting)
-- [सत्यापन और संगतता](#validation-and-compatibility)
-- [वेबसाइट और अनुवाद](#website-and-product-images)
 - [ज़िम्मेदार उपयोग, वारंटी और दायित्व](#responsible-use-warranty-and-liability)
 - [लाइसेंस संबंधी टिप्पणियाँ](#licensing-notes)
 
@@ -94,34 +82,10 @@ AVault एक मुफ़्त, ओपन सोर्स Android कॉल �
 <a id="get-started"></a>
 ## शुरुआत करें
 
-1. [GitHub Releases](https://github.com/arpanjot-coding/AVault/releases/latest) से APK डाउनलोड करके अपने फ़ोन पर इंस्टॉल करें।
-2. [Shizuku](https://shizuku.rikka.app/) इंस्टॉल करें और वायरलेस डिबगिंग या ADB से सेवा शुरू करने के लिए उसकी [सेटअप गाइड](https://shizuku.rikka.app/guide/setup/) का पालन करें।
-3. AVault खोलें, पहली बार चलाने की सूचना पढ़ें और अनुमतियों की जाँच-सूची पूरी करें। Shizuku में AVault को अनुमति दें।
-4. रिकॉर्डिंग नियम, एन्क्रिप्शन, ऐप लॉक और संरक्षण सेटिंग चुनें। परीक्षण रिकॉर्डिंग करें और बातचीत के दोनों पक्ष जाँचें।
+1. HumNod से [AVault](https://www.humnod.com/products/avault#downloads) इंस्टॉल करें और इसे डिफ़ॉल्ट फ़ोन ऐप बनाएं। कॉल करने से पहले अपने आप रिकॉर्ड करने की सेटिंग देखें और कॉल में शामिल सभी लोगों की सहमति लें।
+2. रिकॉर्डिंग के लिए उसी फ़ोन पर HumNod से [AVault Helper](https://www.humnod.com/products/avault/helper) भी इंस्टॉल करें। वाई-फ़ाई या USB से पेयर करने के लिए स्क्रीन पर दिए गए निर्देशों का पालन करें। दूसरे ऐप की कॉल रिकॉर्डिंग सिर्फ़ वॉल्ट में दिखती हैं। ऑडियो रिकॉर्ड हो पाएगा या नहीं, यह डिवाइस और ऐप पर निर्भर करता है। इसलिए पहले सबकी सहमति से एक छोटी कॉल रिकॉर्ड करके देखें।
 
-फ़ोन दोबारा चालू होने के बाद Shizuku फिर शुरू करना पड़ सकता है। दूसरे पक्षों के कॉलिंग ऐप रिकॉर्डिंग सीमित कर सकते हैं या एकतरफ़ा/मौन ऑडियो बना सकते हैं। [कॉन्फ़िगरेशन गाइड](../docs/configuration.md) और [समस्या निवारण गाइड](../docs/troubleshooting.md) देखें।
-
-<a id="wireless-debugging"></a>
-### वायरलेस डिबगिंग
-
-समर्थित Android डिवाइस पर Shizuku की पेयरिंग प्रक्रिया इस्तेमाल करें। भरोसेमंद Wi-Fi नेटवर्क से जुड़ें, Developer options और Wireless debugging सक्षम करें, फिर Shizuku में पेयरिंग के निर्देशों का पालन करें। सेवा शुरू करें और पूछे जाने पर AVault को अनुमति दें। पेयरिंग कोड या डिबगिंग कनेक्शन का विवरण सार्वजनिक न करें।
-
-<a id="usb--adb"></a>
-### USB / ADB
-
-USB debugging सक्षम करें और फ़ोन पर कंप्यूटर को मंज़ूरी दें। जाँचें कि ADB में इच्छित डिवाइस `device` दिखे, `unauthorized` या `offline` नहीं:
-
-```sh
-adb devices -l
-```
-
-Shizuku इंस्टॉल करने के बाद, उसके दस्तावेज़ में दिया USB स्टार्टअप कमांड है:
-
-```sh
-adb shell sh /sdcard/Android/data/moe.shizuku.privileged.api/start.sh
-```
-
-स्टार्टअप पाथ अलग होने पर Shizuku ऐप के वर्तमान निर्देश इस्तेमाल करें। अनुमति देना डिवाइस पर लिया जाने वाला निर्णय रहता है। कई डिवाइस जुड़े हों तो इंस्टॉलेशन और जाँच के लिए `adb -s DEVICE_SERIAL ...` इस्तेमाल करें।
+[Wi-Fi / USB](../docs/SETUP.md#connect-avault-helper) · [AVault Helper · VoIP](../docs/SETUP.md#calls-in-other-apps)
 
 <a id="updating-an-existing-vault"></a>
 ### मौजूदा तिजोरी अपडेट करना
@@ -136,7 +100,6 @@ adb shell sh /sdcard/Android/data/moe.shizuku.privileged.api/start.sh
 <a id="recording"></a>
 ### रिकॉर्डिंग
 
-- समर्थित कॉल पहचान विधि चुनें। InCallService और फ़ोन की स्थिति से पहचान की अनुमति संबंधी ज़रूरतें अलग हैं।
 - आने और जाने वाली कॉल की अपने-आप रिकॉर्डिंग बंद करें, ताकि AVault सूचना में **शुरू करें** पर टैप का इंतज़ार हो। टैप करने पर रिकॉर्डिंग शुरू होती है और कॉल समाप्त होने पर सहेजी जाती है। छोड़ी गई कॉल की रिकॉर्डिंग नहीं बनती।
 - आने और जाने वाली कॉल की अपने-आप रिकॉर्डिंग अलग-अलग कॉन्फ़िगर करें।
 - चुना गया मोड आवश्यक जानकारी देता हो तो अज्ञात कॉलर, देशों के बीच की कॉल और चुने हुए संपर्क शामिल करें या बाहर रखें।
@@ -158,7 +121,7 @@ adb shell sh /sdcard/Android/data/moe.shizuku.privileged.api/start.sh
 - ऐप लॉक सक्षम करें और अलग चार अंकों का PIN कॉन्फ़िगर करें।
 - समर्थित बायोमेट्रिक/डिवाइस प्रमाणीकरण और अपने-आप लॉक होने का समय चुनें।
 - रिकॉर्डिंग एन्क्रिप्शन और स्क्रीन/हाल के ऐप की गोपनीयता का विकल्प सक्षम करें।
-- Shizuku कनेक्शन विकल्प देखें और केवल अपने कॉन्फ़िगरेशन के लिए आवश्यक अनुमतियाँ दें।
+- AVault Helper कनेक्शन विकल्प देखें और केवल अपने कॉन्फ़िगरेशन के लिए आवश्यक अनुमतियाँ दें।
 
 ऐप PIN और बायोमेट्रिक पहुँच के वैकल्पिक तरीके हैं; AVault इन्हें बहु-कारक प्रमाणीकरण के रूप में एक साथ आवश्यक नहीं करता। PIN इंटरफ़ेस तक पहुँच नियंत्रित करता है, उससे रिकॉर्डिंग कुंजी नहीं बनती।
 
@@ -174,42 +137,10 @@ adb shell sh /sdcard/Android/data/moe.shizuku.privileged.api/start.sh
 
 रूप के नियंत्रण से हल्के, गहरे, सिस्टम या समर्थित डायनैमिक रंग चुनें। उन्नत सेटिंग में निदान के फ़ंक्शन और प्रोजेक्ट की जानकारी है। निदान लॉग में संवेदनशील विवरण हो सकता है: रिपोर्ट साझा करने से पहले उसे जाँचें और संवेदनशील जानकारी छिपाएँ।
 
-<a id="how-the-application-works"></a>
-## ऐप कैसे काम करता है
-
-AVault Kotlin / Jetpack Compose में बना Android ऐप है, जिसमें Material 3 घटक और विशेषाधिकार वाली अलग shell सेवा का एकीकरण है।
-
-1. **कॉल पहचान:** InCallService या फ़ोन-स्थिति रिसीवर कॉल की स्थिति में बदलाव बताता है।
-2. **निर्णय:** RecordingDecisionEngine कॉन्फ़िगर किए रिकॉर्डिंग नियम और उपलब्ध कॉलर जानकारी लागू करता है।
-3. **कैप्चर:** RecordingForegroundService, Shizuku shell सेवा और चुने ऑडियो कैप्चर रूट के ज़रिए रिकॉर्डिंग का समन्वय करता है।
-4. **एन्कोडिंग:** चुना Android मीडिया एन्कोडर ऑडियो फ़ाइल बनाता है। रिकॉर्डिंग प्लेटफ़ॉर्म और कॉलिंग ऐप के व्यवहार पर निर्भर करती है।
-5. **अंतिम रूप:** एन्क्रिप्शन सक्षम होने पर सेवा तैयार ऑडियो फ़ाइल को `.vault` कंटेनर में एन्क्रिप्ट करने और मूल फ़ाइल हटाने का प्रयास करती है। कैप्चर के दौरान या एन्क्रिप्शन विफल होने पर बिना एन्क्रिप्शन का डेटा रह सकता है; यह माइक्रोफ़ोन से सीधे एन्क्रिप्टेड स्ट्रीमिंग नहीं है।
-6. **इंडेक्स बनाना:** CallLogRepository रिकॉर्डिंग इंडेक्स स्थायी रूप से रखता है और लाइब्रेरी के अपडेट UI को भेजता है।
-7. **प्लेबैक / एक्सपोर्ट:** UI प्लेबैक या स्पष्ट शेयरिंग के लिए अस्थायी डिक्रिप्शन माँगता है। इन अस्थायी कॉपी की सुरक्षा और जीवनकाल एन्क्रिप्टेड मूल फ़ाइल से अलग हैं।
-
-सोर्स के मुख्य भाग:
-
-```text
-app/src/main/java/com/kitsumed/shizucallrecorder/
-  data/                  Preferences, call index and recording models
-  integrations/shizuku/  Binder connection and permission handling
-  onboarding/            Setup and permission status
-  services/              Call detection, foreground recording and shell capture
-  system/security/       Keystore encryption and app lock
-  system/storage/        Recording locations and shareable URIs
-  ui/screens/            Library, settings, setup and lock screens
-  ui/theme/              Colour and typography system
-android-framework-hidden-stubs/
-                         Compile-time Android framework type stubs
-app/src/screenshots/     Isolated sample app for product photography
-```
-
-छिपे हुए फ़्रेमवर्क स्टब कंपाइल के समय के संदर्भ पूरे करते हैं; वास्तविक Android फ़्रेमवर्क रनटाइम कार्यान्वयन देता है। स्क्रीनशॉट बिल्ड की अलग एप्लिकेशन ID है और वह सामान्य तिजोरी अपडेट नहीं करता।
-
 <a id="encryption-format-and-key-management"></a>
 ## एन्क्रिप्शन प्रारूप और कुंजी प्रबंधन
 
-वर्तमान `.vault` प्रारूप [VaultEncryptionManager](../app/src/main/java/com/kitsumed/shizucallrecorder/system/security/VaultEncryptionManager.kt) में लागू है:
+वर्तमान `.vault` प्रारूप [VaultEncryptionManager](../app/src/main/java/io/avault/dialer/system/security/VaultEncryptionManager.kt) में लागू है:
 
 - **बाइट 0–7:** आठ बाइट का ASCII हेडर `AVAULT01`।
 - **बाइट 8–19:** 12 बाइट का यादृच्छिक इनिशियलाइज़ेशन वेक्टर।
@@ -221,7 +152,7 @@ app/src/screenshots/     Isolated sample app for product photography
 
 ऐप StrongBox आवश्यक नहीं करता और न ही स्वतंत्र रूप से उसकी पुष्टि करता है। हार्डवेयर समर्थन डिवाइस पर निर्भर करता है। यह समझौता किए गए OS, ऐप प्रक्रिया, विशेषाधिकार वाली डिबगिंग पहुँच या अनलॉक सत्र इस्तेमाल कर सकने वाले व्यक्ति से सुरक्षा का वादा नहीं करता।
 
-ऐप PIN हैश **PBKDF2-HMAC-SHA256**, यादृच्छिक 16-बाइट सॉल्ट, **150,000 इटरेशन** और 256-बिट व्युत्पन्न मान इस्तेमाल करते हैं। पुराने SHA-256 हैश सफल सत्यापन के बाद अपग्रेड होते हैं। असफल प्रयास ऐप द्वारा प्रबंधित टाइमआउट शुरू करते हैं; यह हार्डवेयर द्वारा लागू घातीय लॉकआउट नहीं है। [AppLockManager](../app/src/main/java/com/kitsumed/shizucallrecorder/system/security/AppLockManager.kt) देखें।
+ऐप PIN हैश **PBKDF2-HMAC-SHA256**, यादृच्छिक 16-बाइट सॉल्ट, **150,000 इटरेशन** और 256-बिट व्युत्पन्न मान इस्तेमाल करते हैं। पुराने SHA-256 हैश सफल सत्यापन के बाद अपग्रेड होते हैं। असफल प्रयास ऐप द्वारा प्रबंधित टाइमआउट शुरू करते हैं; यह हार्डवेयर द्वारा लागू घातीय लॉकआउट नहीं है। [AppLockManager](../app/src/main/java/io/avault/dialer/system/security/AppLockManager.kt) देखें।
 
 <a id="privacy-accurately-described"></a>
 ## गोपनीयता का सटीक विवरण
@@ -247,20 +178,17 @@ cd AVault
 macOS / Linux पर:
 
 ```sh
-./gradlew assembleDebug
+./gradlew :app:assembleDebug :helper:assembleDebug
 ```
 
 Windows PowerShell पर:
 
 ```powershell
-.\gradlew.bat assembleDebug
+.\gradlew.bat :app:assembleDebug :helper:assembleDebug
 ```
 
-APK `app/build/outputs/apk/debug/app-debug.apk` में लिखा जाता है।
-
-```sh
-adb install -r app/build/outputs/apk/debug/app-debug.apk
-```
+- AVault · `app/build/outputs/apk/debug/`
+- AVault Helper · `helper/build/outputs/apk/debug/`
 
 मौजूदा इंस्टॉलेशन अपडेट करने के लिए वही साइनिंग कुंजी चाहिए। साइनिंग मेल न खाने से बचने के लिए मौजूदा तिजोरी अनइंस्टॉल न करें: इससे ऐप डेटा और उसकी Keystore कुंजियाँ हट जाती हैं। आधिकारिक रिलीज़ बिल्ड के लिए प्रोजेक्ट के रिलीज़ साइनिंग क्रेडेंशियल चाहिए; स्थानीय डीबग बिल्ड विकास कुंजी इस्तेमाल करता है।
 
@@ -271,11 +199,6 @@ adb install -r app/build/outputs/apk/debug/app-debug.apk
 ### फ़ोन पहचाना नहीं जाता
 
 USB केबल, USB debugging स्विच और फ़ोन पर कंप्यूटर की मंज़ूरी जाँचें। `adb devices -l` में इच्छित सीरियल कनेक्टेड दिखना चाहिए। ऑफ़लाइन एम्युलेटर अलग लक्ष्य है; दोनों दिखने पर वास्तविक फ़ोन स्पष्ट रूप से चुनें।
-
-<a id="shizuku-is-not-available"></a>
-### Shizuku उपलब्ध नहीं है
-
-Shizuku खोलें और उसकी सेवा चलने की पुष्टि करें। ज़रूरत हो तो डिवाइस रीबूट के बाद दोबारा शुरू करें, फिर AVault में लौटकर कनेक्शन को अनुमति दें। लाइब्रेरी की कनेक्शन स्थिति वापस आने पर और Binder कनेक्शन बदलने पर रीफ़्रेश होती है।
 
 <a id="a-recording-is-silent-or-one-sided"></a>
 ### रिकॉर्डिंग मौन या एकतरफ़ा है
@@ -303,32 +226,6 @@ Android संस्करण, डिवाइस मॉडल, कॉलिं�
 AVault संस्करण, Android संस्करण, डिवाइस मॉडल, कॉलिंग ऐप, चुना कैप्चर/पहचान कॉन्फ़िगरेशन और समस्या दोहराने के चरण दें। जहाँ संभव हो कृत्रिम डेटा इस्तेमाल करें। सार्वजनिक इश्यू में वास्तविक रिकॉर्डिंग, बिना छिपाए फ़ोन नंबर, डिबगिंग क्रेडेंशियल या Keystore सामग्री न जोड़ें।
 
 और जानकारी [समस्या निवारण](../docs/troubleshooting.md) और [सहायता](../docs/SUPPORT.md) में है।
-
-<a id="validation-and-compatibility"></a>
-## सत्यापन और संगतता
-
-2.0.1 का नवीनीकरण तय Gradle टूलचेन से बिल्ड किया गया और **Samsung Galaxy A26, Android 16 / API 36** पर मौजूदा तिजोरी के ऊपर इंस्टॉल किया गया। हाथ से की गई UI जाँच में अलग नमूना ऐप इस्तेमाल हुआ और PIN से अनलॉक, नाम से खोज, सहेजी गई का फ़िल्टर, गोपनीयता/स्टोरेज नेविगेशन और हल्का/गहरा रूप जाँचा गया।
-
-वेबसाइट डेस्कटॉप और फ़ोन की चौड़ाइयों पर जाँची गई, जिनमें दाएँ से बाएँ और गैर-लैटिन लिपियाँ शामिल थीं। जनरेट किए पेजों में पूरे अनुवाद, काम करने वाले स्थानीय एसेट, हर भाषा के कैनॉनिकल URL, पारस्परिक भाषा विकल्प और 20 भाषाओं का साइटमैप जाँचे जाते हैं।
-
-ये जाँच हर Android फ़ोन या कॉलिंग ऐप के साथ संगतता साबित नहीं करतीं। **इस नवीनीकरण के दौरान लाइव कॉल का ऑडियो कैप्चर परीक्षण नहीं किया गया।** किसी स्वतंत्र सुरक्षा ऑडिट, कानूनी प्रमाणन या पेशेवर ग्राहक के समर्थन का दावा नहीं किया जाता। डाउनलोड होने वाला APK स्पष्ट रूप से डीबग कुंजी से साइन किया विकास बिल्ड है।
-
-<a id="website-and-product-images"></a>
-## वेबसाइट और उत्पाद की तस्वीरें
-
-उत्पाद पेज `docs/` में एक स्थिर साइट है, जिसे GitHub Pages से प्रकाशित किया जाता है। इसमें 20 भाषाएँ हैं, जिनके अलग क्रॉल किए जा सकने वाले URL, अनुवादित सामग्री और मेटाडेटा तथा पारस्परिक भाषा लिंक हैं। अरबी, फ़ारसी और उर्दू दाएँ से बाएँ लेआउट इस्तेमाल करती हैं। सार्वजनिक GitHub API स्टार संख्या रीफ़्रेश करती है और उपलब्ध न होने पर तारीख़ वाला स्थिर स्नैपशॉट दिखता है।
-
-README अंग्रेज़ी, स्पैनिश, फ़्रेंच, इतालवी, जर्मन, अरबी, सरलीकृत चीनी, थाई, फ़िलिपिनो, वियतनामी, रूसी, जापानी, हिंदी, पुर्तगाली, इंडोनेशियाई, कोरियाई, तुर्की, बंगाली, उर्दू और फ़ारसी में उपलब्ध है। इस पेज के ऊपर दिए भाषा लिंक इस्तेमाल करें। अनुवाद `translations/README.<language>.md` में हैं और संबंधित उत्पाद पेज से जुड़े हैं।
-
-`tools/site-template.html` और `docs/locales/*.json` संपादित करें, फिर `python tools/build_website.py` से पेज दोबारा जनरेट करें। इसमें केवल Python की मानक लाइब्रेरी इस्तेमाल होती है; एसेट और सिस्टम फ़ॉन्ट स्थानीय हैं।
-
-```sh
-python -m http.server 4173 --directory docs
-```
-
-`http://localhost:4173` खोलें। खोज मेटाडेटा में कैनॉनिकल URL, Open Graph / Twitter कार्ड, SoftwareApplication स्ट्रक्चर्ड डेटा, साइटमैप और robots फ़ाइल हैं। सार्वजनिक डोमेन बदलने पर कैनॉनिकल ओरिजिन और सोशल इमेज URL एक-दूसरे के अनुरूप रखें।
-
-दोहराई जा सकने वाली उत्पाद फ़ोटोग्राफ़ी के लिए `assembleScreenshots`, `.screenshots` एप्लिकेशन ID वाला अलग नमूना ऐप बनाता है। यह इंस्टॉल तिजोरी को अपडेट नहीं करता और जनरेट किया मौन ऑडियो तथा काल्पनिक संपर्क इस्तेमाल करता है। `com.kitsumed.shizucallrecorder.screenshots.ScreenshotActivity` को `screen` स्ट्रिंग एक्स्ट्रा में `library`, `lock` या `settings` देकर शुरू करें। केवल नमूने का PIN `2468` है। यह संस्करण उत्पाद की तस्वीरों और हाथ से UI जाँच के लिए है, रोज़मर्रा की रिकॉर्डिंग के लिए नहीं।
 
 <a id="contribute"></a>
 ## योगदान दें

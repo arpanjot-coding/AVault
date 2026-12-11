@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vault_review_cleanup">Bereinigung prüfen</string>
+    <string name="vault_none_eligible">Es gibt keine Aufnahmen zum Löschen.</string>
+    <string name="vault_cleanup_cutoff">Aufnahmen vor dem %1$s werden dauerhaft gelöscht. Aufnahmen mit Lesezeichen bleiben erhalten.</string>
+    <plurals name="vault_cleanup_confirm">
+        <item quantity="one">%1$d Aufnahme löschen</item>
+        <item quantity="other">%1$d Aufnahmen löschen</item>
+    </plurals>
+    <string name="vault_cleanup_skipped">%1$d von %2$d gelöscht. Einige Aufnahmen wurden geändert oder waren nicht verfügbar.</string>
+    <string name="vault_encrypt_new">Neue Aufnahmen verschlüsseln</string>
+    <string name="vault_encrypt_scope">Schützt künftige Aufnahmen mit AES-256. Über die Option unten kannst du frühere Aufnahmen verschlüsseln.</string>
+    <string name="vault_encrypt_previous">Vorhandene Aufnahmen verschlüsseln</string>
+    <string name="vault_helper_connected">AVault Helper ist verbunden</string>
+    <string name="vault_helper_checking">AVault Helper wird geprüft…</string>
+    <string name="vault_helper_untrusted">Installation von AVault Helper prüfen</string>
+    <string name="vault_empty_description">Nach einem Anruf erscheinen deine Aufnahmen hier.</string>
+    <string name="vault_details">Aufnahmedetails</string>
+    <string name="vault_check_audio">Ton prüfen</string>
+    <string name="vault_no_audio">Kein Ton</string>
+    <string name="vault_playback_speed">Wiedergabegeschwindigkeit, %1$s</string>
+    <string name="vault_screening_on">Die Anruffilterung ist aktiv.</string>
+    <string name="vault_screening_off">Die Anruffilterung ist aus. Aktiviere den Spamschutz, um diese Nummern zu sperren.</string>
+    <string name="vault_pin_retry">Du kannst die PIN erneut eingeben.</string>
+    <string name="vault_pin_wait">Zu viele Versuche. Die PIN-Eingabe ist vorübergehend gesperrt.</string>
+    <string name="vault_filter_recordings">Aufnahmen filtern</string>
+</resources>

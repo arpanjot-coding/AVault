@@ -9,7 +9,6 @@
 <paths xmlns:android="http://schemas.android.com/apk/res/android">
     <!-- Restrict external storage exposure strictly to the app recordings directory -->
     <external-path name="recordings" path="Recordings/AVault" />
-    <external-path name="recordings_legacy" path="Recordings/ShizuCalls" />
     <external-files-path name="ext_recordings" path="Recordings" />
     <files-path name="internal_recordings" path="Recordings" />
 

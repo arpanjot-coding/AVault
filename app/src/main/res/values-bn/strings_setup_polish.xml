@@ -1,0 +1,11 @@
+<resources>
+    <string name="setup_access_intro">কোন সুবিধাগুলি ব্যবহার করবেন তা বেছে নিন। রেকর্ড না করেও কল করা যায়। পরে সেটিংস থেকে মাইক্রোফোন ব্যবহারের অনুমতি দিতে পারবেন।</string>
+    <string name="setup_continue_without_recording">রেকর্ড না করে এগিয়ে যান</string>
+    <string name="setup_mic_needed">কল রেকর্ড করতে মাইক্রোফোন ব্যবহারের অনুমতি দিন।</string>
+    <string name="setup_open_settings">সেটিংস খুলুন</string>
+    <string name="setup_done">হয়েছে</string>
+    <string name="setup_accept_continue">সম্মত হয়ে এগিয়ে যান</string>
+    <string name="setup_storage_notice">রেকর্ডিংগুলি এই ডিভাইসের ভল্টে থাকে। আপনি যে কপিগুলি এক্সপোর্ট বা শেয়ার করেন সেগুলি ভল্টের বাইরে থাকে।</string>
+    <string name="setup_storage_title">এই ডিভাইসে</string>
+    <string name="setup_welcome_body">এক জায়গায় কল, পরিচিতি ও রেকর্ডিং পরিচালনা করুন।</string>
+</resources>

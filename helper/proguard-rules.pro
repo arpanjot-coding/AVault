@@ -1,0 +1,11 @@
+-dontobfuscate
+-keepattributes LineNumberTable,SourceFile,Signature,InnerClasses,EnclosingMethod
+
+-keep class io.avault.helper.shell.ShellService { *; }
+-keep class io.avault.helper.shell.ShellServiceMain { *; }
+-keep class io.avault.helper.shell.utils.FakeContext { *; }
+-keep class io.avault.helper.shell.utils.FakeContext$* { *; }
+-keep class io.avault.helper.shell.utils.ShellWorkarounds { *; }
+-keep class io.avault.helper.shell.utils.wrappers.** { *; }
+-keep class io.avault.bridge.** { *; }
+-keep interface io.avault.bridge.** { *; }

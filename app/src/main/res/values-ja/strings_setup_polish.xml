@@ -1,0 +1,11 @@
+<resources>
+    <string name="setup_access_intro">使いたい機能を選んでください。録音しなくても通話できます。マイクへのアクセスは後から設定で許可できます。</string>
+    <string name="setup_continue_without_recording">録音せずに続ける</string>
+    <string name="setup_mic_needed">通話を録音するには、マイクへのアクセスを許可してください。</string>
+    <string name="setup_open_settings">設定を開く</string>
+    <string name="setup_done">完了</string>
+    <string name="setup_accept_continue">同意して続ける</string>
+    <string name="setup_storage_notice">録音はこの端末の保管庫に保存されます。エクスポートまたは共有したコピーは保管庫の外に保存されます。</string>
+    <string name="setup_storage_title">この端末内の保存場所</string>
+    <string name="setup_welcome_body">通話、連絡先、録音をまとめて管理できます。</string>
+</resources>

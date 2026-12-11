@@ -1,11 +1,5 @@
 <div lang="fr" dir="ltr">
 
-<p align="center">
-  <a href="https://arpanjot-coding.github.io/AVault/fr/">
-    <img src="../docs/assets/social-card.jpg" alt="AVault — Gardez l'appel. Gardez-en le contrôle. Un coffre audio privé pour Android." width="100%">
-  </a>
-</p>
-
 <h1 align="center">AVault</h1>
 <!-- README_LANGUAGES_START -->
 <p align="center">
@@ -33,9 +27,9 @@
 <!-- README_LANGUAGES_END -->
 <p align="center">Un espace privé pour vos conversations.</p>
 <p align="center">
-  <a href="https://arpanjot-coding.github.io/AVault/fr/">Site web</a> ·
-  <a href="https://github.com/arpanjot-coding/AVault/releases/latest">Télécharger</a> ·
-  <a href="../docs/configuration.md">Installation et configuration</a> ·
+  <a href="https://www.humnod.com/products/avault">Site web</a> ·
+  <a href="https://www.humnod.com/products/avault#downloads">Télécharger</a> ·
+  <a href="../docs/SETUP.md">Installation et configuration</a> ·
   <a href="../SECURITY.md">Sécurité</a>
 </p>
 
@@ -43,33 +37,27 @@ AVault est un enregistreur d'appels Android et un coffre audio chiffré, gratuit
 
 > **Utilisation prévue :** recherche légale, enseignement et évaluation fondée sur le consentement, sur des appareils et pour des conversations que vous êtes autorisé à enregistrer. AVault ne recueille pas le consentement et ne détermine pas à votre place si vous disposez d'une autorisation légale. Le logiciel est fourni en l'état, sous réserve des mentions de licence applicables et des dispositions légales auxquelles il ne peut être dérogé. Lisez l'[avertissement relatif à l'utilisation, aux garanties et à la responsabilité](../DISCLAIMER.md) avant utilisation.
 
-L'application utilise **Shizuku** pour accéder au système sans root. Elle s'installe sur **Android 11 (API 30) et versions ultérieures** ; la prise en charge de l'enregistrement dépend du téléphone, de la version d'Android, de la source audio et de l'application d'appel. Faites un enregistrement d'essai avant de vous fier à votre configuration.
+**Android 11+** · [AVault 2.2.0 (49)](https://www.humnod.com/products/avault#downloads) · [AVault Helper 1.0.13 (14)](https://www.humnod.com/products/avault/helper)
 
 <a id="a-look-inside"></a>
 ## Aperçu de l'application
 
 <p align="center">
-  <img src="../docs/assets/library.webp" alt="Bibliothèque AVault avec des enregistrements d'exemple, une recherche, des filtres et des favoris" width="29%">
-  &nbsp;
-  <img src="../docs/assets/lock.webp" alt="Écran de verrouillage AVault par code PIN" width="29%">
-  &nbsp;
-  <img src="../docs/assets/settings.webp" alt="Paramètres AVault regroupés par catégorie" width="29%">
+  <img src="../docs/assets/current/recents.png" alt="AVault · Recents" width="30%">
+  <img src="../docs/assets/current/call.png" alt="AVault · Call" width="30%">
+  <img src="../docs/assets/current/vault.png" alt="AVault · Vault" width="30%">
 </p>
-<p align="center"><sub>Écrans réels de l'application Android. Les contacts et les enregistrements sont des données d'exemple à titre illustratif.</sub></p>
 
 <a id="contents"></a>
 ## Sommaire
 
 - [Fonctionnalités](#features)
-- [Installation et configuration de Shizuku](#get-started)
+- [Installation et configuration d’AVault Helper](#get-started)
 - [Référence de configuration](#configuration-reference)
-- [Fonctionnement de l'application](#how-the-application-works)
 - [Format de chiffrement et gestion des clés](#encryption-format-and-key-management)
 - [Limites de confidentialité et de sécurité](#privacy-accurately-described)
 - [Compiler à partir des sources](#build-from-source)
 - [Dépannage](#troubleshooting)
-- [Validation et compatibilité](#validation-and-compatibility)
-- [Site web et traductions](#website-and-product-images)
 - [Utilisation responsable, garanties et responsabilité](#responsible-use-warranty-and-liability)
 - [Notes sur les licences](#licensing-notes)
 
@@ -93,34 +81,10 @@ L'application utilise **Shizuku** pour accéder au système sans root. Elle s'in
 <a id="get-started"></a>
 ## Premiers pas
 
-1. Téléchargez un APK depuis [GitHub Releases](https://github.com/arpanjot-coding/AVault/releases/latest) et installez-le sur votre téléphone.
-2. Installez [Shizuku](https://shizuku.rikka.app/) et suivez son [guide de configuration](https://shizuku.rikka.app/guide/setup/) pour démarrer le service via le débogage sans fil ou ADB.
-3. Ouvrez AVault, lisez l'avis de premier lancement et suivez la liste des autorisations. Autorisez AVault dans Shizuku.
-4. Choisissez vos règles d'enregistrement, le chiffrement, le verrouillage de l'application et les paramètres de conservation. Faites un enregistrement d'essai et vérifiez les deux côtés de la conversation.
+1. Installez [AVault](https://www.humnod.com/products/avault#downloads) depuis HumNod et choisissez-la comme application de téléphone par défaut. Avant de passer un appel, vérifiez les réglages d’enregistrement automatique et obtenez l’accord de chaque participant.
+2. Pour enregistrer, installez aussi [AVault Helper](https://www.humnod.com/products/avault/helper) depuis HumNod sur le même téléphone. Suivez les étapes d’association par Wi-Fi ou USB. Les enregistrements des appels passés dans d’autres applications apparaissent uniquement dans le coffre. Faites un essai avec l’accord des participants, car la capture audio varie selon l’appareil et l’application.
 
-Il peut être nécessaire de relancer Shizuku après un redémarrage du téléphone. Les applications d'appel tierces peuvent restreindre l'enregistrement ou produire un son silencieux ou unilatéral. Consultez le [guide de configuration](../docs/configuration.md) et le [guide de dépannage](../docs/troubleshooting.md).
-
-<a id="wireless-debugging"></a>
-### Débogage sans fil
-
-Utilisez la procédure d'association de Shizuku sur un appareil Android compatible. Connectez-vous à un réseau Wi-Fi de confiance, activez les options pour les développeurs et le débogage sans fil, puis suivez les instructions d'association dans Shizuku. Démarrez son service et autorisez AVault lorsque cela vous est demandé. Ne publiez pas de code d'association ni de détails de connexion de débogage.
-
-<a id="usb--adb"></a>
-### USB / ADB
-
-Activez le débogage USB et approuvez l'ordinateur sur votre téléphone. Vérifiez qu'ADB affiche l'appareil voulu avec l'état `device`, et non `unauthorized` ou `offline` :
-
-```sh
-adb devices -l
-```
-
-Après l'installation de Shizuku, sa commande documentée de démarrage par USB est :
-
-```sh
-adb shell sh /sdcard/Android/data/moe.shizuku.privileged.api/start.sh
-```
-
-Suivez les instructions actuelles de l'application Shizuku si le chemin de démarrage diffère. L'autorisation reste une décision prise sur l'appareil. Lorsque plusieurs appareils sont connectés, utilisez `adb -s DEVICE_SERIAL ...` pour l'installation et le diagnostic.
+[Wi-Fi / USB](../docs/SETUP.md#connect-avault-helper) · [AVault Helper · VoIP](../docs/SETUP.md#calls-in-other-apps)
 
 <a id="updating-an-existing-vault"></a>
 ### Mettre à jour un coffre existant
@@ -135,7 +99,6 @@ Les paramètres sont regroupés par tâche pour faciliter la recherche des règl
 <a id="recording"></a>
 ### Enregistrement
 
-- Sélectionnez la méthode de détection d'appels prise en charge. InCallService et la détection de l'état du téléphone exigent des autorisations différentes.
 - Désactivez l'enregistrement automatique des appels entrants et sortants pour attendre un appui sur **Démarrer** dans la notification AVault. L'enregistrement commence à cet appui et est sauvegardé à la fin de l'appel. Les appels ignorés ne créent pas d'enregistrements.
 - Configurez séparément l'enregistrement automatique des appels entrants et sortants.
 - Incluez ou excluez les appelants anonymes, les appels internationaux et certains contacts lorsque le mode choisi fournit les informations nécessaires.
@@ -157,7 +120,7 @@ Modifiez un seul paramètre audio à la fois et vérifiez un court enregistremen
 - Activez le verrouillage de l'application et configurez un code PIN dédié à quatre chiffres.
 - Choisissez l'authentification biométrique/de l'appareil prise en charge et le délai de verrouillage automatique.
 - Activez le chiffrement des enregistrements et l'option de confidentialité de l'écran et des applications récentes.
-- Vérifiez les options de connexion Shizuku et n'accordez que les autorisations nécessaires à votre configuration.
+- Vérifiez les options de connexion à AVault Helper et n'accordez que les autorisations nécessaires à votre configuration.
 
 Le code PIN de l'application et la biométrie sont des méthodes d'accès alternatives ; AVault ne les exige pas ensemble comme authentification multifacteur. Le code PIN contrôle l'accès à l'interface plutôt que de dériver la clé d'enregistrement.
 
@@ -173,42 +136,10 @@ Le nettoyage peut s'exécuter au démarrage de l'application et via l'action des
 
 Choisissez les couleurs claires, sombres, du système ou dynamiques prises en charge dans les contrôles d'apparence. Les paramètres avancés contiennent des fonctions de diagnostic et les informations du projet. Les journaux de diagnostic peuvent contenir des détails sensibles : examinez-les et masquez ces informations avant de partager un rapport.
 
-<a id="how-the-application-works"></a>
-## Fonctionnement de l'application
-
-AVault est une application Android Kotlin / Jetpack Compose, avec des composants Material 3 et une intégration distincte à un service shell privilégié.
-
-1. **Détection d'appels :** InCallService ou un récepteur de l'état du téléphone signale les changements d'état des appels.
-2. **Décision :** RecordingDecisionEngine applique les règles d'enregistrement configurées et les informations disponibles sur l'appelant.
-3. **Capture :** RecordingForegroundService coordonne l'enregistrement via le service shell Shizuku et le chemin de capture audio choisi.
-4. **Encodage :** L'encodeur multimédia Android choisi produit un fichier audio. L'enregistrement dépend du comportement de la plateforme et de l'application d'appel.
-5. **Finalisation :** Lorsque le chiffrement est activé, le service tente de chiffrer le fichier audio terminé dans un conteneur `.vault` et de supprimer l'original. Des données en clair peuvent exister pendant la capture ou en cas d'échec du chiffrement ; il ne s'agit pas d'un flux directement chiffré depuis le microphone.
-6. **Indexation :** CallLogRepository conserve l'index des enregistrements et publie les mises à jour de la bibliothèque dans l'interface.
-7. **Lecture / exportation :** L'interface demande un déchiffrement temporaire pour la lecture ou le partage explicite. Ces copies temporaires ont une protection et une durée de vie différentes de l'original chiffré.
-
-Principales zones du code source :
-
-```text
-app/src/main/java/com/kitsumed/shizucallrecorder/
-  data/                  Preferences, call index and recording models
-  integrations/shizuku/  Binder connection and permission handling
-  onboarding/            Setup and permission status
-  services/              Call detection, foreground recording and shell capture
-  system/security/       Keystore encryption and app lock
-  system/storage/        Recording locations and shareable URIs
-  ui/screens/            Library, settings, setup and lock screens
-  ui/theme/              Colour and typography system
-android-framework-hidden-stubs/
-                         Compile-time Android framework type stubs
-app/src/screenshots/     Isolated sample app for product photography
-```
-
-Les stubs du framework caché satisfont les références à la compilation ; le véritable framework Android fournit les implémentations à l'exécution. La version de captures d'écran possède un identifiant d'application distinct et ne met pas à jour le coffre normal.
-
 <a id="encryption-format-and-key-management"></a>
 ## Format de chiffrement et gestion des clés
 
-Le format `.vault` actuel est implémenté par [VaultEncryptionManager](../app/src/main/java/com/kitsumed/shizucallrecorder/system/security/VaultEncryptionManager.kt) :
+Le format `.vault` actuel est implémenté par [VaultEncryptionManager](../app/src/main/java/io/avault/dialer/system/security/VaultEncryptionManager.kt) :
 
 - **Octets 0–7 :** en-tête ASCII de huit octets `AVAULT01`.
 - **Octets 8–19 :** vecteur d'initialisation aléatoire de 12 octets.
@@ -220,7 +151,7 @@ Les échecs d'authentification sont signalés par l'implémentation cryptographi
 
 L'application n'exige pas StrongBox et n'atteste pas indépendamment sa présence. La protection matérielle dépend de l'appareil. Elle ne promet pas de protection contre un système d'exploitation compromis, un processus d'application compromis, un accès de débogage privilégié ou une personne pouvant utiliser une session déverrouillée.
 
-Les empreintes des codes PIN utilisent **PBKDF2-HMAC-SHA256**, un sel aléatoire de 16 octets, **150,000 itérations** et une valeur dérivée de 256 bits. Les anciennes empreintes SHA-256 sont mises à niveau après une vérification réussie. Les tentatives échouées déclenchent une temporisation gérée par l'application ; ce n'est pas un blocage exponentiel imposé par le matériel. Voir [AppLockManager](../app/src/main/java/com/kitsumed/shizucallrecorder/system/security/AppLockManager.kt).
+Les empreintes des codes PIN utilisent **PBKDF2-HMAC-SHA256**, un sel aléatoire de 16 octets, **150,000 itérations** et une valeur dérivée de 256 bits. Les anciennes empreintes SHA-256 sont mises à niveau après une vérification réussie. Les tentatives échouées déclenchent une temporisation gérée par l'application ; ce n'est pas un blocage exponentiel imposé par le matériel. Voir [AppLockManager](../app/src/main/java/io/avault/dialer/system/security/AppLockManager.kt).
 
 <a id="privacy-accurately-described"></a>
 ## La confidentialité, décrite avec précision
@@ -246,20 +177,17 @@ Définissez `ANDROID_HOME` vers votre SDK, ou ajoutez son chemin sous `sdk.dir` 
 Sur macOS / Linux :
 
 ```sh
-./gradlew assembleDebug
+./gradlew :app:assembleDebug :helper:assembleDebug
 ```
 
 Sur Windows PowerShell :
 
 ```powershell
-.\gradlew.bat assembleDebug
+.\gradlew.bat :app:assembleDebug :helper:assembleDebug
 ```
 
-L'APK est écrit dans `app/build/outputs/apk/debug/app-debug.apk`.
-
-```sh
-adb install -r app/build/outputs/apk/debug/app-debug.apk
-```
+- AVault · `app/build/outputs/apk/debug/`
+- AVault Helper · `helper/build/outputs/apk/debug/`
 
 La mise à jour d'une installation existante exige la même clé de signature. Ne désinstallez pas un coffre existant pour contourner une différence de signature : cela supprime les données de l'application et ses clés Keystore. Les versions officielles nécessitent les identifiants de signature de publication du projet ; une compilation locale de débogage utilise une clé de développement.
 
@@ -270,11 +198,6 @@ La mise à jour d'une installation existante exige la même clé de signature. N
 ### Le téléphone n'est pas détecté
 
 Vérifiez le câble USB, l'activation du débogage USB et l'autorisation de l'ordinateur sur l'appareil. `adb devices -l` doit afficher le numéro de série voulu comme connecté. Un émulateur hors ligne est une cible distincte ; sélectionnez explicitement le téléphone physique lorsque les deux apparaissent.
-
-<a id="shizuku-is-not-available"></a>
-### Shizuku n'est pas disponible
-
-Ouvrez Shizuku et confirmez que son service fonctionne. Relancez-le après un redémarrage de l'appareil si nécessaire, puis revenez dans AVault et autorisez la connexion. L'état de connexion de la bibliothèque est actualisé au retour et lors des changements de connexion Binder.
 
 <a id="a-recording-is-silent-or-one-sided"></a>
 ### Un enregistrement est silencieux ou unilatéral
@@ -302,32 +225,6 @@ Une différence de signature nécessite une version signée avec la clé d'origi
 Indiquez la version d'AVault, la version d'Android, le modèle de l'appareil, l'application d'appel, la configuration de capture/détection choisie et les étapes reproductibles. Utilisez des données synthétiques si possible. Ne joignez pas d'enregistrements réels, de numéros de téléphone non masqués, d'identifiants de débogage ou de données Keystore à un signalement public.
 
 Vous trouverez davantage de détails dans le [dépannage](../docs/troubleshooting.md) et l'[assistance](../docs/SUPPORT.md).
-
-<a id="validation-and-compatibility"></a>
-## Validation et compatibilité
-
-La mise à jour 2.0.1 a été compilée avec la chaîne d'outils Gradle fixée et installée par-dessus un coffre existant sur un **Samsung Galaxy A26, Android 16 / API 36**. Les vérifications manuelles de l'interface utilisaient une application d'exemple isolée et couvraient le déverrouillage PIN, la recherche par nom, le filtre Sauvegardés, la navigation Confidentialité/Stockage et l'apparence claire/sombre.
-
-Le site web a été vérifié aux largeurs d'écran d'ordinateur et de téléphone, y compris les écritures de droite à gauche et non latines. Les pages générées sont vérifiées pour l'exhaustivité des traductions, le fonctionnement des ressources locales, les URL canoniques par langue, les variantes linguistiques réciproques et un plan de site de 20 langues.
-
-Ces vérifications n'établissent pas une compatibilité avec tous les téléphones Android ou toutes les applications d'appel. **Aucun test de capture audio d'un appel réel n'a été effectué pendant cette mise à jour.** Aucun audit de sécurité indépendant, aucune certification juridique ni aucune recommandation de clients professionnels ne sont revendiqués. L'APK téléchargeable est explicitement une version de développement signée pour le débogage.
-
-<a id="website-and-product-images"></a>
-## Site web et images du produit
-
-La page du produit est un site statique dans `docs/`, publié via GitHub Pages. Elle propose 20 langues avec des URL distinctes explorables, des contenus et métadonnées traduits et des liens réciproques entre langues. L'arabe, le persan et l'ourdou utilisent une mise en page de droite à gauche. L'API publique GitHub actualise le nombre d'étoiles, avec un instantané statique daté lorsqu'elle n'est pas disponible.
-
-Le README est disponible en anglais, espagnol, français, italien, allemand, arabe, chinois simplifié, thaï, filipino, vietnamien, russe, japonais, hindi, portugais, indonésien, coréen, turc, bengali, ourdou et persan. Utilisez les liens de langue en haut de cette page. Les traductions se trouvent dans `translations/README.<language>.md` et pointent vers la page du produit correspondante.
-
-Modifiez `tools/site-template.html` et `docs/locales/*.json`, puis régénérez les pages avec `python tools/build_website.py`. Seule la bibliothèque standard Python est utilisée ; les ressources et polices système sont locales.
-
-```sh
-python -m http.server 4173 --directory docs
-```
-
-Ouvrez `http://localhost:4173`. Les métadonnées de recherche comprennent une URL canonique, une carte Open Graph / Twitter, des données structurées SoftwareApplication, un plan de site et un fichier robots. Maintenez la cohérence de l'origine canonique et des URL d'images sociales si le domaine public change.
-
-Pour des prises de vue reproductibles, `assembleScreenshots` compile une application d'exemple isolée avec l'identifiant d'application `.screenshots`. Elle ne met pas à jour le coffre installé et utilise du silence généré ainsi que des contacts fictifs. Lancez `com.kitsumed.shizucallrecorder.screenshots.ScreenshotActivity` avec un extra de type chaîne `screen` valant `library`, `lock` ou `settings`. Le code PIN réservé à l'exemple est `2468`. Cette édition sert aux images du produit et aux vérifications manuelles de l'interface, pas à l'enregistrement quotidien.
 
 <a id="contribute"></a>
 ## Contribuer

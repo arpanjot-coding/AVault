@@ -1,11 +1,5 @@
 <div lang="vi" dir="ltr">
 
-<p align="center">
-  <a href="https://arpanjot-coding.github.io/AVault/vi/">
-    <img src="../docs/assets/social-card.jpg" alt="AVault — Giữ lại cuộc gọi. Giữ cho riêng bạn. Kho âm thanh riêng tư cho Android." width="100%">
-  </a>
-</p>
-
 <a id="avault"></a>
 <h1 align="center">AVault</h1>
 <!-- README_LANGUAGES_START -->
@@ -34,9 +28,9 @@
 <!-- README_LANGUAGES_END -->
 <p align="center">Không gian riêng tư cho những cuộc trò chuyện của bạn.</p>
 <p align="center">
-  <a href="https://arpanjot-coding.github.io/AVault/vi/">Trang web</a> ·
-  <a href="https://github.com/arpanjot-coding/AVault/releases/latest">Tải xuống</a> ·
-  <a href="../docs/configuration.md">Thiết lập và cấu hình</a> ·
+  <a href="https://www.humnod.com/products/avault">Trang web</a> ·
+  <a href="https://www.humnod.com/products/avault#downloads">Tải xuống</a> ·
+  <a href="../docs/SETUP.md">Thiết lập và cấu hình</a> ·
   <a href="../SECURITY.md">Bảo mật</a>
 </p>
 
@@ -44,33 +38,27 @@ AVault là ứng dụng ghi âm cuộc gọi và kho âm thanh mã hóa miễn p
 
 > **Mục đích sử dụng:** nghiên cứu, giáo dục và đánh giá dựa trên sự đồng ý một cách hợp pháp, trên các thiết bị và cuộc trò chuyện mà bạn được phép ghi âm. AVault không xin sự đồng ý hay xác định quyền ghi âm hợp pháp thay bạn. Phần mềm được cung cấp theo hiện trạng, tuân theo các thông báo giấy phép hiện hành và quy định pháp luật không thể loại trừ. Đọc [tuyên bố miễn trừ về sử dụng, bảo hành và trách nhiệm](../DISCLAIMER.md) trước khi dùng.
 
-Ứng dụng dùng **Shizuku** để truy cập hệ thống mà không cần root. Có thể cài trên **Android 11 (API 30) trở lên**; khả năng ghi âm phụ thuộc vào điện thoại, phiên bản Android, nguồn âm thanh và ứng dụng gọi điện. Hãy ghi âm thử trước khi tin cậy vào cấu hình của bạn.
+**Android 11+** · [AVault 2.2.0 (49)](https://www.humnod.com/products/avault#downloads) · [AVault Helper 1.0.13 (14)](https://www.humnod.com/products/avault/helper)
 
 <a id="a-look-inside"></a>
 ## Bên trong ứng dụng
 
 <p align="center">
-  <img src="../docs/assets/library.webp" alt="Thư viện AVault với bản ghi mẫu, tìm kiếm, bộ lọc và dấu trang" width="29%">
-  &nbsp;
-  <img src="../docs/assets/lock.webp" alt="Màn hình khóa PIN của AVault" width="29%">
-  &nbsp;
-  <img src="../docs/assets/settings.webp" alt="Cài đặt AVault được nhóm theo danh mục" width="29%">
+  <img src="../docs/assets/current/recents.png" alt="AVault · Recents" width="30%">
+  <img src="../docs/assets/current/call.png" alt="AVault · Call" width="30%">
+  <img src="../docs/assets/current/vault.png" alt="AVault · Vault" width="30%">
 </p>
-<p align="center"><sub>Màn hình thực tế của ứng dụng Android. Danh bạ và bản ghi là dữ liệu mẫu minh họa.</sub></p>
 
 <a id="contents"></a>
 ## Mục lục
 
 - [Tính năng](#features)
-- [Cài đặt và thiết lập Shizuku](#get-started)
+- [Cài đặt và thiết lập AVault Helper](#get-started)
 - [Tham khảo cấu hình](#configuration-reference)
-- [Cách ứng dụng hoạt động](#how-the-application-works)
 - [Định dạng mã hóa và quản lý khóa](#encryption-format-and-key-management)
 - [Giới hạn về quyền riêng tư và bảo mật](#privacy-accurately-described)
 - [Biên dịch từ mã nguồn](#build-from-source)
 - [Khắc phục sự cố](#troubleshooting)
-- [Kiểm chứng và tương thích](#validation-and-compatibility)
-- [Trang web và bản dịch](#website-and-product-images)
 - [Sử dụng có trách nhiệm, bảo hành và trách nhiệm pháp lý](#responsible-use-warranty-and-liability)
 - [Lưu ý về giấy phép](#licensing-notes)
 
@@ -94,34 +82,10 @@ AVault là ứng dụng ghi âm cuộc gọi và kho âm thanh mã hóa miễn p
 <a id="get-started"></a>
 ## Bắt đầu
 
-1. Tải APK từ [GitHub Releases](https://github.com/arpanjot-coding/AVault/releases/latest) và cài lên điện thoại.
-2. Cài [Shizuku](https://shizuku.rikka.app/) và làm theo [hướng dẫn thiết lập](https://shizuku.rikka.app/guide/setup/) để khởi động dịch vụ qua gỡ lỗi không dây hoặc ADB.
-3. Mở AVault, đọc thông báo lần đầu chạy và làm theo danh sách kiểm tra quyền. Cho phép AVault trong Shizuku.
-4. Chọn quy tắc ghi âm, mã hóa, khóa ứng dụng và cài đặt lưu giữ. Ghi âm thử và kiểm tra âm thanh của cả hai bên.
+1. Cài [AVault](https://www.humnod.com/products/avault#downloads) từ HumNod và đặt làm ứng dụng điện thoại mặc định. Trước khi gọi, hãy kiểm tra chế độ ghi âm tự động và xin phép tất cả những người tham gia.
+2. Để ghi âm, hãy cài thêm [AVault Helper](https://www.humnod.com/products/avault/helper) từ HumNod trên cùng điện thoại rồi làm theo hướng dẫn ghép nối qua Wi-Fi hoặc USB. Bản ghi cuộc gọi từ các ứng dụng khác chỉ xuất hiện trong kho lưu trữ. Khả năng thu âm tuỳ thuộc vào thiết bị và ứng dụng, nên hãy xin phép rồi ghi thử.
 
-Có thể cần khởi động lại Shizuku sau khi điện thoại khởi động lại. Ứng dụng gọi điện bên thứ ba có thể hạn chế ghi âm hoặc tạo âm thanh chỉ một phía/không có tiếng. Xem [hướng dẫn cấu hình](../docs/configuration.md) và [hướng dẫn khắc phục sự cố](../docs/troubleshooting.md).
-
-<a id="wireless-debugging"></a>
-### Gỡ lỗi không dây
-
-Dùng quy trình ghép nối của Shizuku trên thiết bị Android được hỗ trợ. Kết nối Wi-Fi đáng tin cậy, bật Tùy chọn nhà phát triển và Gỡ lỗi không dây, rồi làm theo hướng dẫn ghép nối trong Shizuku. Khởi động dịch vụ và cho phép AVault khi được hỏi. Không công khai mã ghép nối hay chi tiết kết nối gỡ lỗi.
-
-<a id="usb--adb"></a>
-### USB / ADB
-
-Bật gỡ lỗi USB và chấp thuận máy tính trên điện thoại. Xác nhận ADB liệt kê thiết bị cần dùng là `device`, không phải `unauthorized` hay `offline`:
-
-```sh
-adb devices -l
-```
-
-Sau khi cài Shizuku, lệnh khởi động USB trong tài liệu là:
-
-```sh
-adb shell sh /sdcard/Android/data/moe.shizuku.privileged.api/start.sh
-```
-
-Dùng hướng dẫn hiện tại trong ứng dụng Shizuku nếu đường dẫn khởi động khác. Việc cấp phép vẫn do người dùng quyết định trên thiết bị. Khi kết nối nhiều thiết bị, dùng `adb -s DEVICE_SERIAL ...` để cài đặt và chẩn đoán.
+[Wi-Fi / USB](../docs/SETUP.md#connect-avault-helper) · [AVault Helper · VoIP](../docs/SETUP.md#calls-in-other-apps)
 
 <a id="updating-an-existing-vault"></a>
 ### Cập nhật kho hiện có
@@ -136,7 +100,6 @@ Cài đặt được nhóm theo tác vụ để dễ tìm quy tắc ghi âm và 
 <a id="recording"></a>
 ### Ghi âm
 
-- Chọn phương thức phát hiện cuộc gọi được hỗ trợ. InCallService và phát hiện trạng thái điện thoại có yêu cầu quyền khác nhau.
 - Tắt ghi âm tự động cho cuộc gọi đến và đi để đợi thao tác chạm **Start (Bắt đầu)** trên thông báo AVault. Ghi âm bắt đầu khi chạm và được lưu khi cúp máy. Cuộc gọi bỏ qua không tạo bản ghi.
 - Cấu hình ghi âm tự động cuộc gọi đến và đi riêng biệt.
 - Bao gồm hoặc loại trừ người gọi ẩn danh, cuộc gọi xuyên quốc gia và liên hệ được chọn khi chế độ đang dùng cung cấp đủ thông tin.
@@ -158,7 +121,7 @@ Chỉ đổi một cài đặt âm thanh mỗi lần và kiểm tra bản ghi ng
 - Bật khóa ứng dụng và đặt PIN riêng gồm bốn chữ số.
 - Chọn xác thực sinh trắc học/thiết bị được hỗ trợ và thời gian chờ tự động khóa.
 - Bật mã hóa bản ghi và tùy chọn riêng tư cho màn hình/ứng dụng gần đây.
-- Xem lại tùy chọn kết nối Shizuku và chỉ cấp quyền cần cho cấu hình.
+- Xem lại tùy chọn kết nối AVault Helper và chỉ cấp quyền cần cho cấu hình.
 
 PIN ứng dụng và sinh trắc học là các cách truy cập thay thế nhau; AVault không yêu cầu dùng cả hai như xác thực đa yếu tố. PIN chặn truy cập giao diện, không dùng để dẫn xuất khóa bản ghi.
 
@@ -174,42 +137,10 @@ Dọn dẹp có thể chạy khi ứng dụng khởi động và qua thao tác t
 
 Chọn sáng, tối, theo hệ thống hoặc màu động được hỗ trợ trong phần giao diện. Cài đặt nâng cao gồm chức năng chẩn đoán và thông tin dự án. Nhật ký chẩn đoán có thể chứa chi tiết nhạy cảm: kiểm tra và che thông tin trước khi chia sẻ báo cáo.
 
-<a id="how-the-application-works"></a>
-## Cách ứng dụng hoạt động
-
-AVault là ứng dụng Android viết bằng Kotlin / Jetpack Compose, dùng thành phần Material 3 và tích hợp riêng một dịch vụ shell đặc quyền.
-
-1. **Phát hiện cuộc gọi:** InCallService hoặc bộ nhận trạng thái điện thoại báo thay đổi trạng thái cuộc gọi.
-2. **Quyết định:** RecordingDecisionEngine áp dụng quy tắc ghi âm đã cấu hình và thông tin người gọi có sẵn.
-3. **Thu âm:** RecordingForegroundService phối hợp ghi âm qua dịch vụ shell Shizuku và đường thu âm được chọn.
-4. **Mã hóa âm thanh:** Bộ mã hóa đa phương tiện Android đã chọn tạo tệp âm thanh. Ghi âm tùy thuộc vào hành vi nền tảng và ứng dụng gọi điện.
-5. **Hoàn tất:** Khi bật mã hóa, dịch vụ cố gắng mã hóa tệp âm thanh đã hoàn thành vào vùng chứa `.vault` và xóa bản gốc. Dữ liệu rõ có thể tồn tại lúc thu âm hoặc khi mã hóa thất bại; đây không phải truyền luồng mã hóa trực tiếp từ micrô.
-6. **Lập chỉ mục:** CallLogRepository lưu bền chỉ mục bản ghi và gửi cập nhật thư viện tới UI.
-7. **Phát/xuất:** UI yêu cầu giải mã tạm thời để phát hoặc chia sẻ có chủ đích. Những bản sao tạm thời có cách bảo vệ và thời gian tồn tại khác bản gốc mã hóa.
-
-Các khu vực mã nguồn chính:
-
-```text
-app/src/main/java/com/kitsumed/shizucallrecorder/
-  data/                  Preferences, call index and recording models
-  integrations/shizuku/  Binder connection and permission handling
-  onboarding/            Setup and permission status
-  services/              Call detection, foreground recording and shell capture
-  system/security/       Keystore encryption and app lock
-  system/storage/        Recording locations and shareable URIs
-  ui/screens/            Library, settings, setup and lock screens
-  ui/theme/              Colour and typography system
-android-framework-hidden-stubs/
-                         Compile-time Android framework type stubs
-app/src/screenshots/     Isolated sample app for product photography
-```
-
-Các stub của framework ẩn đáp ứng tham chiếu khi biên dịch; framework Android thực cung cấp triển khai khi chạy. Bản dựng chụp màn hình có ID ứng dụng riêng và không cập nhật kho thông thường.
-
 <a id="encryption-format-and-key-management"></a>
 ## Định dạng mã hóa và quản lý khóa
 
-Định dạng `.vault` hiện tại được triển khai bởi [VaultEncryptionManager](../app/src/main/java/com/kitsumed/shizucallrecorder/system/security/VaultEncryptionManager.kt):
+Định dạng `.vault` hiện tại được triển khai bởi [VaultEncryptionManager](../app/src/main/java/io/avault/dialer/system/security/VaultEncryptionManager.kt):
 
 - **Byte 0–7:** phần đầu ASCII tám byte `AVAULT01`.
 - **Byte 8–19:** vectơ khởi tạo ngẫu nhiên 12 byte.
@@ -221,7 +152,7 @@ Triển khai mật mã báo lỗi xác thực. Chỉ đuôi tệp hay phần đ�
 
 Ứng dụng không bắt buộc hoặc tự xác thực StrongBox một cách độc lập. Bảo vệ bằng phần cứng tùy thiết bị. Không cam kết chống lại OS bị xâm nhập, tiến trình ứng dụng bị xâm nhập, quyền truy cập gỡ lỗi đặc quyền hoặc người có thể sử dụng phiên đã mở khóa.
 
-Hàm băm PIN ứng dụng dùng **PBKDF2-HMAC-SHA256**, salt ngẫu nhiên 16 byte, **150,000 vòng lặp** và giá trị dẫn xuất 256 bit. Hàm băm SHA-256 cũ được nâng cấp sau khi xác minh thành công. Thử sai kích hoạt thời gian chờ do ứng dụng quản lý; đây không phải khóa theo cấp số nhân do phần cứng cưỡng chế. Xem [AppLockManager](../app/src/main/java/com/kitsumed/shizucallrecorder/system/security/AppLockManager.kt).
+Hàm băm PIN ứng dụng dùng **PBKDF2-HMAC-SHA256**, salt ngẫu nhiên 16 byte, **150,000 vòng lặp** và giá trị dẫn xuất 256 bit. Hàm băm SHA-256 cũ được nâng cấp sau khi xác minh thành công. Thử sai kích hoạt thời gian chờ do ứng dụng quản lý; đây không phải khóa theo cấp số nhân do phần cứng cưỡng chế. Xem [AppLockManager](../app/src/main/java/io/avault/dialer/system/security/AppLockManager.kt).
 
 <a id="privacy-accurately-described"></a>
 ## Mô tả chính xác về quyền riêng tư
@@ -247,20 +178,17 @@ cd AVault
 Trên macOS / Linux:
 
 ```sh
-./gradlew assembleDebug
+./gradlew :app:assembleDebug :helper:assembleDebug
 ```
 
 Trên Windows PowerShell:
 
 ```powershell
-.\gradlew.bat assembleDebug
+.\gradlew.bat :app:assembleDebug :helper:assembleDebug
 ```
 
-APK được ghi vào `app/build/outputs/apk/debug/app-debug.apk`.
-
-```sh
-adb install -r app/build/outputs/apk/debug/app-debug.apk
-```
+- AVault · `app/build/outputs/apk/debug/`
+- AVault Helper · `helper/build/outputs/apk/debug/`
 
 Cập nhật bản cài hiện có cần cùng khóa ký. Không gỡ kho hiện có để lách lỗi chữ ký không khớp: thao tác đó xóa dữ liệu ứng dụng và các khóa Keystore. Bản dựng phát hành chính thức cần thông tin xác thực ký phát hành của dự án; bản dựng debug cục bộ dùng khóa phát triển.
 
@@ -271,11 +199,6 @@ Cập nhật bản cài hiện có cần cùng khóa ký. Không gỡ kho hiện
 ### Không phát hiện điện thoại
 
 Kiểm tra cáp USB, công tắc gỡ lỗi USB và cấp phép máy tính trên thiết bị. `adb devices -l` phải hiển thị số sê-ri cần dùng ở trạng thái kết nối. Trình giả lập ngoại tuyến là mục tiêu khác; chọn rõ điện thoại thật khi cả hai đều được liệt kê.
-
-<a id="shizuku-is-not-available"></a>
-### Shizuku không khả dụng
-
-Mở Shizuku và xác nhận dịch vụ đang chạy. Khởi động lại sau khi thiết bị khởi động lại nếu cần, rồi trở về AVault và cho phép kết nối. Trạng thái kết nối trong thư viện được làm mới khi quay lại và khi kết nối Binder thay đổi.
 
 <a id="a-recording-is-silent-or-one-sided"></a>
 ### Bản ghi im lặng hoặc chỉ có một phía
@@ -303,32 +226,6 @@ Chữ ký không khớp cần bản dựng được ký bằng khóa gốc. Mã 
 Cung cấp phiên bản AVault, phiên bản Android, mẫu thiết bị, ứng dụng gọi điện, cấu hình thu/phát hiện đã chọn và bước tái hiện. Dùng dữ liệu tổng hợp khi có thể. Không đính kèm bản ghi thật, số điện thoại chưa che, thông tin xác thực gỡ lỗi hoặc tài liệu Keystore vào vấn đề công khai.
 
 Xem thêm ở [khắc phục sự cố](../docs/troubleshooting.md) và [hỗ trợ](../docs/SUPPORT.md).
-
-<a id="validation-and-compatibility"></a>
-## Kiểm chứng và tương thích
-
-Bản làm mới 2.0.1 được biên dịch bằng bộ công cụ Gradle đã ghim và cài đè kho hiện có trên **Samsung Galaxy A26, Android 16 / API 36**. Kiểm tra UI thủ công dùng ứng dụng mẫu độc lập, bao gồm mở khóa PIN, tìm tên, lọc Saved, điều hướng Quyền riêng tư/Lưu trữ và giao diện sáng/tối.
-
-Trang web được kiểm tra ở chiều rộng máy tính và điện thoại, gồm chữ viết từ phải sang trái và không dùng bảng chữ Latin. Các trang được tạo được kiểm tra về bản dịch đầy đủ, tài nguyên cục bộ hoạt động, URL chuẩn cho từng ngôn ngữ, liên kết ngôn ngữ thay thế hai chiều và sơ đồ trang 20 ngôn ngữ.
-
-Các kiểm tra này không chứng minh tương thích với mọi điện thoại Android hay ứng dụng gọi điện. **Không thực hiện kiểm thử thu âm cuộc gọi trực tiếp trong lần làm mới này.** Không tuyên bố có kiểm toán bảo mật độc lập, chứng nhận pháp lý hay sự tán thành của khách hàng chuyên nghiệp. APK tải xuống được ghi rõ là bản dựng phát triển ký bằng khóa debug.
-
-<a id="website-and-product-images"></a>
-## Trang web và hình ảnh sản phẩm
-
-Trang sản phẩm là trang tĩnh trong `docs/`, xuất bản qua GitHub Pages. Có 20 ngôn ngữ với URL riêng có thể thu thập dữ liệu, nội dung và siêu dữ liệu đã dịch, cùng liên kết ngôn ngữ hai chiều. Tiếng Ả Rập, Ba Tư và Urdu dùng bố cục từ phải sang trái. GitHub API công khai cập nhật số sao, hoặc dùng ảnh chụp dữ liệu tĩnh có ngày khi API không khả dụng.
-
-README có tiếng Anh, Tây Ban Nha, Pháp, Ý, Đức, Ả Rập, Trung giản thể, Thái, Filipino, Việt, Nga, Nhật, Hindi, Bồ Đào Nha, Indonesia, Hàn, Thổ Nhĩ Kỳ, Bengal, Urdu và Ba Tư. Dùng liên kết ngôn ngữ ở đầu trang. Bản dịch nằm trong `translations/README.<language>.md` và liên kết tới trang sản phẩm tương ứng.
-
-Sửa `tools/site-template.html` và `docs/locales/*.json`, rồi tạo lại trang bằng `python tools/build_website.py`. Chỉ dùng thư viện chuẩn Python; tài nguyên và phông hệ thống đều cục bộ.
-
-```sh
-python -m http.server 4173 --directory docs
-```
-
-Mở `http://localhost:4173`. Siêu dữ liệu tìm kiếm gồm URL chuẩn, thẻ Open Graph / Twitter, dữ liệu có cấu trúc SoftwareApplication, sơ đồ trang và tệp robots. Giữ nguồn gốc URL chuẩn và URL ảnh mạng xã hội đồng bộ nếu tên miền công khai thay đổi.
-
-Để chụp ảnh có thể tái tạo, `assembleScreenshots` biên dịch ứng dụng mẫu độc lập với ID `.screenshots`. Nó không cập nhật kho đã cài và dùng âm thanh im lặng được tạo cùng liên hệ giả tưởng. Khởi chạy `com.kitsumed.shizucallrecorder.screenshots.ScreenshotActivity` với extra chuỗi `screen` là `library`, `lock` hoặc `settings`. PIN chỉ dành cho mẫu là `2468`. Bản này dùng cho ảnh sản phẩm và kiểm tra UI thủ công, không dùng ghi âm hằng ngày.
 
 <a id="contribute"></a>
 ## Đóng góp

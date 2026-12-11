@@ -1,0 +1,2 @@
+-keep class io.avault.bridge.** { *; }
+-keep interface io.avault.bridge.** { *; }

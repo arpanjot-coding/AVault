@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="spam_protection_title">Proteksyon sa spam</string>
+    <string name="spam_protection_description">Nagbababala kapag posibleng peke ang numero at bina-block ang mga nasa listahan mo. Sa telepono mo ginagawa ang pag-check.</string>
+    <string name="spam_role_unavailable">Hindi available ang pagsuri ng mga tawag sa device na ito.</string>
+    <string name="spam_role_required">Piliin ang AVault bilang app para sa caller ID at spam para i-on ang proteksyon.</string>
+    <string name="spam_blocked_numbers">Mga naka-block na numero</string>
+    <string name="spam_no_blocked_numbers">Magdagdag ng numero rito o mula sa Mga Kamakailan. Gagana ang listahan habang naka-on ang proteksyon.</string>
+    <string name="spam_invalid_number">Ilagay ang buong numero ng telepono.</string>
+    <string name="spam_block_number">I-block ang numero</string>
+    <string name="spam_unblock">I-unblock</string>
+    <string name="spam_block_confirm">I-block ang mga tawag mula sa %1$s habang naka-on ang proteksyon?</string>
+    <string name="spam_blocked_call">Naka-block</string>
+    <string name="spam_suspicious_caller">Posibleng pekeng numero</string>
+</resources>

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_helper_app_call_detection_off">AVault Helper’da uygulama aramalarını algılama özelliği kapalı.</string>
+    <string name="recording_background_start_title">Bu aramayı kaydetmeye başla</string>
+    <string name="recording_background_start_body">Android, kaydın otomatik olarak başlamasını engelledi. Bu aramayı kaydetmek için dokunun.</string>
+    <string name="recording_start_denied">Android, bu arama için mikrofon erişimini engelledi.</string>
+    <string name="recent_more_options">Diğer seçenekler</string>
+    <string name="dialer_recents_load_failed">Arama geçmişi yüklenemedi</string>
+    <string name="dialer_recents_no_search_matches">Eşleşen arama yok</string>
+    <string name="contact_details_load_failed">Kişi bilgileri yüklenemedi</string>
+    <string name="incall_audio_output">Ses</string>
+    <string name="incall_earpiece">Ahize</string>
+    <string name="incall_wired_headset">Kablolu kulaklık</string>
+    <string name="incall_recording_active">Kaydediliyor</string>
+    <string name="incall_recording_paused">Kayıt duraklatıldı</string>
+    <string name="incall_hide_keypad">Tuş takımını gizle</string>
+    <string name="incall_start">Başlat</string>
+    <string name="incall_unknown_direction">Uygulama araması</string>
+    <string name="incall_app_record_prompt">Bu %1$s aramasını kaydet</string>
+    <string name="incall_app_record_prompt_body">Arama bağlandığında dokunun.</string>
+    <string name="recents_filter_calls">Aramaları filtrele</string>
+    <string name="recents_filter_all">Tüm aramalar</string>
+    <string name="recents_filter_app_calls">Uygulama aramaları</string>
+    <string name="recents_no_calls_for_filter">Bu filtreyle eşleşen arama yok</string>
+    <string name="recents_call_details_expanded">Genişletildi</string>
+    <string name="recents_call_details_collapsed">Daraltıldı</string>
+    <string name="recents_call_details_show">Arama ayrıntılarını göster</string>
+    <string name="recents_call_details_hide">Arama ayrıntılarını gizle</string>
+    <string name="recents_call_options">Arama seçenekleri</string>
+    <string name="recents_remove_call_title">Bu arama Son Aramalar’dan kaldırılsın mı?</string>
+    <string name="recents_remove_call_body">Bu aramaya ait ses kayıtları Kasa’da kalır.</string>
+</resources>

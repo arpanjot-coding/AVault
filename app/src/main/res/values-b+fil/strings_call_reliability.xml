@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="audio_check_silent">Mukhang walang tunog ang recording na ito.</string>
+    <string name="audio_check_sample">Walang tunog sa bahaging nasuri. I-play para tingnan.</string>
+    <string name="audio_check_unverified">Hindi masuri ang audio. I-play para tingnan.</string>
+    <string name="audio_check_empty">Walang na-save na audio para sa tawag na ito.</string>
+    <string name="call_select_account">Pumili ng SIM para sa tawag na ito</string>
+    <string name="call_account_number">SIM %1$d</string>
+    <string name="call_record_single">Kailangan ng iisang aktibong tawag para makapag-record.</string>
+</resources>

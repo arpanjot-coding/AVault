@@ -1,11 +1,5 @@
 <div lang="ar" dir="rtl">
 
-<p align="center">
-  <a href="https://arpanjot-coding.github.io/AVault/ar/">
-    <img src="../docs/assets/social-card.jpg" alt="AVault — احتفظ بالمكالمة. واجعلها ملكك. خزنة صوتية خاصة لنظام Android." width="100%">
-  </a>
-</p>
-
 <a id="avault"></a>
 <h1 align="center">AVault</h1>
 <!-- README_LANGUAGES_START -->
@@ -34,9 +28,9 @@
 <!-- README_LANGUAGES_END -->
 <p align="center">مكان خاص لمحادثاتك.</p>
 <p align="center">
-  <a href="https://arpanjot-coding.github.io/AVault/ar/">الموقع</a> ·
-  <a href="https://github.com/arpanjot-coding/AVault/releases/latest">تنزيل</a> ·
-  <a href="../docs/configuration.md">الإعداد والتهيئة</a> ·
+  <a href="https://www.humnod.com/products/avault">الموقع</a> ·
+  <a href="https://www.humnod.com/products/avault#downloads">تنزيل</a> ·
+  <a href="../docs/SETUP.md">الإعداد والتهيئة</a> ·
   <a href="../SECURITY.md">الأمان</a>
 </p>
 
@@ -44,33 +38,27 @@ AVault هو تطبيق مجاني ومفتوح المصدر لتسجيل الم�
 
 > **الاستخدام المقصود:** البحث والتعليم والتقييم القائم على الموافقة بصورة قانونية، على الأجهزة والمحادثات التي يُسمح لك بتسجيلها. لا يحصل AVault على الموافقة ولا يحدد الإذن القانوني نيابةً عنك. يُقدَّم البرنامج كما هو، مع مراعاة إشعارات الترخيص المعمول بها والقوانين التي لا يجوز استبعاد تطبيقها. اقرأ [إخلاء المسؤولية عن الاستخدام والضمان والمسؤولية القانونية](../DISCLAIMER.md) قبل الاستخدام.
 
-يستخدم التطبيق **Shizuku** للوصول إلى النظام دون صلاحيات root. يمكن تثبيته على **Android 11 (API 30) والإصدارات الأحدث**؛ ويعتمد دعم التسجيل على هاتفك وإصدار Android ومصدر الصوت وتطبيق الاتصال. أجرِ تسجيلًا تجريبيًا قبل الاعتماد على إعداداتك.
+**Android 11+** · [AVault 2.2.0 (49)](https://www.humnod.com/products/avault#downloads) · [AVault Helper 1.0.13 (14)](https://www.humnod.com/products/avault/helper)
 
 <a id="a-look-inside"></a>
 ## نظرة من الداخل
 
 <p align="center">
-  <img src="../docs/assets/library.webp" alt="مكتبة AVault مع تسجيلات نموذجية وبحث ومرشحات وإشارات مرجعية" width="29%">
-  &nbsp;
-  <img src="../docs/assets/lock.webp" alt="شاشة قفل AVault برمز PIN" width="29%">
-  &nbsp;
-  <img src="../docs/assets/settings.webp" alt="إعدادات AVault مجمعة حسب الفئة" width="29%">
+  <img src="../docs/assets/current/recents.png" alt="AVault · Recents" width="30%">
+  <img src="../docs/assets/current/call.png" alt="AVault · Call" width="30%">
+  <img src="../docs/assets/current/vault.png" alt="AVault · Vault" width="30%">
 </p>
-<p align="center"><sub>شاشات فعلية من تطبيق Android. جهات الاتصال والتسجيلات بيانات نموذجية توضيحية.</sub></p>
 
 <a id="contents"></a>
 ## المحتويات
 
 - [الميزات](#features)
-- [التثبيت وإعداد Shizuku](#get-started)
+- [التثبيت وإعداد AVault Helper](#get-started)
 - [مرجع التهيئة](#configuration-reference)
-- [كيف يعمل التطبيق](#how-the-application-works)
 - [صيغة التشفير وإدارة المفاتيح](#encryption-format-and-key-management)
 - [حدود الخصوصية والأمان](#privacy-accurately-described)
 - [البناء من المصدر](#build-from-source)
 - [استكشاف المشكلات وإصلاحها](#troubleshooting)
-- [التحقق والتوافق](#validation-and-compatibility)
-- [الموقع والترجمات](#website-and-product-images)
 - [الاستخدام المسؤول والضمان والمسؤولية القانونية](#responsible-use-warranty-and-liability)
 - [ملاحظات الترخيص](#licensing-notes)
 
@@ -94,42 +82,10 @@ AVault هو تطبيق مجاني ومفتوح المصدر لتسجيل الم�
 <a id="get-started"></a>
 ## ابدأ الاستخدام
 
-1. نزّل ملف APK من [GitHub Releases](https://github.com/arpanjot-coding/AVault/releases/latest) وثبّته على هاتفك.
-2. ثبّت [Shizuku](https://shizuku.rikka.app/) واتبع [دليل إعداده](https://shizuku.rikka.app/guide/setup/) لبدء الخدمة عبر التصحيح اللاسلكي أو ADB.
-3. افتح AVault، واقرأ إشعار التشغيل الأول واتبع قائمة التحقق من الأذونات. امنح AVault الإذن في Shizuku.
-4. اختر قواعد التسجيل والتشفير وقفل التطبيق وإعدادات الاحتفاظ. أجرِ تسجيلًا تجريبيًا وتحقق من سماع طرفي المحادثة.
+1. نزّل [AVault](https://www.humnod.com/products/avault#downloads) من HumNod واجعله تطبيق الهاتف التلقائي. راجع إعدادات التسجيل التلقائي واحصل على موافقة جميع المشاركين قبل إجراء أي مكالمة.
+2. للتسجيل، نزّل أيضًا [AVault Helper](https://www.humnod.com/products/avault/helper) من HumNod على الهاتف نفسه واتّبع خطوات الإقران عبر شبكة Wi-Fi أو كابل USB. لا تظهر تسجيلات المكالمات من التطبيقات الأخرى إلا في الخزنة. جرّب التسجيل بموافقة الجميع، إذ تختلف إمكانية التقاط الصوت حسب الجهاز والتطبيق.
 
-قد تحتاج إلى تشغيل Shizuku مجددًا بعد إعادة تشغيل الهاتف. قد تقيّد تطبيقات الاتصال التابعة لجهات خارجية التسجيل أو تنتج صوتًا صامتًا أو من طرف واحد. راجع [دليل التهيئة](../docs/configuration.md) و[دليل استكشاف المشكلات وإصلاحها](../docs/troubleshooting.md).
-
-<a id="wireless-debugging"></a>
-### التصحيح اللاسلكي
-
-استخدم خطوات الإقران في Shizuku على جهاز Android مدعوم. اتصل بشبكة Wi-Fi موثوقة، وفعّل خيارات المطوّر والتصحيح اللاسلكي، ثم اتبع تعليمات الإقران في Shizuku. ابدأ خدمته وامنح AVault الإذن عندما يُطلب ذلك. لا تنشر رمز الإقران أو تفاصيل اتصال التصحيح.
-
-<a id="usb--adb"></a>
-### USB / ADB
-
-فعّل تصحيح USB ووافق على الكمبيوتر من هاتفك. تأكد من أن ADB يعرض الجهاز المقصود بالحالة `device`، وليس `unauthorized` أو `offline`:
-
-<div dir="ltr">
-
-```sh
-adb devices -l
-```
-
-</div>
-
-بعد تثبيت Shizuku، يكون أمر بدء التشغيل عبر USB الوارد في وثائقه كما يلي:
-
-<div dir="ltr">
-
-```sh
-adb shell sh /sdcard/Android/data/moe.shizuku.privileged.api/start.sh
-```
-
-</div>
-
-استخدم التعليمات الحالية في تطبيق Shizuku إذا اختلف مسار بدء التشغيل. يبقى منح الإذن قرارًا يُتخذ على الجهاز. عند توصيل عدة أجهزة، استخدم `adb -s DEVICE_SERIAL ...` للتثبيت والتشخيص.
+[Wi-Fi / USB](../docs/SETUP.md#connect-avault-helper) · [AVault Helper · VoIP](../docs/SETUP.md#calls-in-other-apps)
 
 <a id="updating-an-existing-vault"></a>
 ### تحديث خزنة موجودة
@@ -144,7 +100,6 @@ adb shell sh /sdcard/Android/data/moe.shizuku.privileged.api/start.sh
 <a id="recording"></a>
 ### التسجيل
 
-- اختر طريقة اكتشاف المكالمات المدعومة. تختلف متطلبات الأذونات بين InCallService واكتشاف حالة الهاتف.
 - عطّل التسجيل التلقائي للمكالمات الواردة والصادرة للانتظار حتى النقر على **بدء** في إشعار AVault. يبدأ التسجيل عند النقر ويُحفظ عند إنهاء المكالمة. لا تنشئ المكالمات المتجاوزة تسجيلات.
 - اضبط التسجيل التلقائي للمكالمات الواردة والصادرة كلًا على حدة.
 - ضمّن أو استبعد المتصلين مجهولي الهوية والمكالمات بين البلدان وجهات اتصال محددة عندما يوفّر الوضع المختار المعلومات المطلوبة.
@@ -166,7 +121,7 @@ adb shell sh /sdcard/Android/data/moe.shizuku.privileged.api/start.sh
 - فعّل قفل التطبيق واضبط رمز PIN مخصصًا من أربعة أرقام.
 - اختر المصادقة البيومترية/مصادقة الجهاز المدعومة ومهلة القفل التلقائي.
 - فعّل تشفير التسجيلات وخيار خصوصية الشاشة/التطبيقات الأخيرة.
-- راجع خيارات اتصال Shizuku ولا تمنح إلا الأذونات اللازمة لتهيئتك.
+- راجع خيارات اتصال AVault Helper ولا تمنح إلا الأذونات اللازمة لتهيئتك.
 
 رمز PIN والمصادقة البيومترية طريقتان بديلتان للوصول؛ لا يشترط AVault استخدامهما معًا كمصادقة متعددة العوامل. يتحكم رمز PIN في دخول الواجهة، ولا يُشتق منه مفتاح التسجيل.
 
@@ -182,46 +137,10 @@ adb shell sh /sdcard/Android/data/moe.shizuku.privileged.api/start.sh
 
 اختر المظهر الفاتح أو الداكن أو مظهر النظام أو الألوان الديناميكية المدعومة عبر عناصر التحكم في المظهر. تتضمن الإعدادات المتقدمة وظائف تشخيصية ومعلومات المشروع. قد تحتوي سجلات التشخيص على تفاصيل حساسة: افحصها واحجب البيانات الحساسة قبل مشاركة تقرير.
 
-<a id="how-the-application-works"></a>
-## كيف يعمل التطبيق
-
-AVault هو تطبيق Android مكتوب باستخدام Kotlin / Jetpack Compose، مع مكونات Material 3 وتكامل منفصل لخدمة shell ذات امتيازات.
-
-1. **اكتشاف المكالمة:** تُبلغ InCallService أو وحدة استقبال حالة الهاتف عن تغييرات حالة المكالمة.
-2. **القرار:** يطبق RecordingDecisionEngine قواعد التسجيل المضبوطة ومعلومات المتصل المتاحة.
-3. **الالتقاط:** تنسق RecordingForegroundService التسجيل عبر خدمة shell في Shizuku ومسار التقاط الصوت المحدد.
-4. **الترميز:** ينتج مرمّز وسائط Android المحدد ملفًا صوتيًا. يعتمد التسجيل على سلوك المنصة وتطبيق الاتصال.
-5. **الإنهاء:** عند تفعيل التشفير، تحاول الخدمة تشفير الملف الصوتي المكتمل داخل حاوية `.vault` وإزالة الأصل. قد يوجد صوت غير مشفر أثناء الالتقاط أو إذا فشل التشفير؛ فهذا ليس تدفقًا مشفرًا مباشرًا من الميكروفون.
-6. **الفهرسة:** يحفظ CallLogRepository فهرس التسجيلات وينشر تحديثات المكتبة إلى واجهة المستخدم.
-7. **التشغيل / التصدير:** تطلب الواجهة فك تشفير مؤقتًا للتشغيل أو المشاركة الصريحة. تختلف حماية تلك النسخ المؤقتة ومدة بقائها عن الأصل المشفر.
-
-أهم أجزاء المصدر:
-
-<div dir="ltr">
-
-```text
-app/src/main/java/com/kitsumed/shizucallrecorder/
-  data/                  Preferences, call index and recording models
-  integrations/shizuku/  Binder connection and permission handling
-  onboarding/            Setup and permission status
-  services/              Call detection, foreground recording and shell capture
-  system/security/       Keystore encryption and app lock
-  system/storage/        Recording locations and shareable URIs
-  ui/screens/            Library, settings, setup and lock screens
-  ui/theme/              Colour and typography system
-android-framework-hidden-stubs/
-                         Compile-time Android framework type stubs
-app/src/screenshots/     Isolated sample app for product photography
-```
-
-</div>
-
-تلبي بدائل إطار العمل المخفية مراجع وقت الترجمة؛ ويوفّر إطار Android الحقيقي تطبيقات وقت التشغيل. يحمل بناء لقطات الشاشة معرّف تطبيق مميزًا ولا يحدّث الخزنة العادية.
-
 <a id="encryption-format-and-key-management"></a>
 ## صيغة التشفير وإدارة المفاتيح
 
-تُنفَّذ صيغة `.vault` الحالية في [VaultEncryptionManager](../app/src/main/java/com/kitsumed/shizucallrecorder/system/security/VaultEncryptionManager.kt):
+تُنفَّذ صيغة `.vault` الحالية في [VaultEncryptionManager](../app/src/main/java/io/avault/dialer/system/security/VaultEncryptionManager.kt):
 
 - **البايتات 0–7:** ترويسة ASCII بطول ثمانية بايتات `AVAULT01`.
 - **البايتات 8–19:** متجه تهيئة عشوائي بطول 12 بايتًا.
@@ -233,7 +152,7 @@ app/src/screenshots/     Isolated sample app for product photography
 
 لا يشترط التطبيق StrongBox ولا يتحقق منه بصورة مستقلة. يعتمد الدعم العتادي على الجهاز. ولا يعد بالحماية من نظام تشغيل مخترق أو عملية تطبيق مخترقة أو وصول تصحيح ذي امتيازات أو شخص يستطيع استخدام جلسة مفتوحة القفل.
 
-تستخدم تجزئات رمز PIN في التطبيق **PBKDF2-HMAC-SHA256**، وملحًا عشوائيًا بطول 16 بايتًا، و**150,000 تكرار**، وقيمة مشتقة بطول 256 بت. تُرقَّى تجزئات SHA-256 القديمة بعد التحقق الناجح. تُفعِّل المحاولات الفاشلة مهلة يديرها التطبيق؛ وليست قفلًا تصاعديًا أُسّيًا يفرضه العتاد. راجع [AppLockManager](../app/src/main/java/com/kitsumed/shizucallrecorder/system/security/AppLockManager.kt).
+تستخدم تجزئات رمز PIN في التطبيق **PBKDF2-HMAC-SHA256**، وملحًا عشوائيًا بطول 16 بايتًا، و**150,000 تكرار**، وقيمة مشتقة بطول 256 بت. تُرقَّى تجزئات SHA-256 القديمة بعد التحقق الناجح. تُفعِّل المحاولات الفاشلة مهلة يديرها التطبيق؛ وليست قفلًا تصاعديًا أُسّيًا يفرضه العتاد. راجع [AppLockManager](../app/src/main/java/io/avault/dialer/system/security/AppLockManager.kt).
 
 <a id="privacy-accurately-described"></a>
 ## وصف دقيق للخصوصية
@@ -265,7 +184,7 @@ cd AVault
 <div dir="ltr">
 
 ```sh
-./gradlew assembleDebug
+./gradlew :app:assembleDebug :helper:assembleDebug
 ```
 
 </div>
@@ -275,18 +194,15 @@ cd AVault
 <div dir="ltr">
 
 ```powershell
-.\gradlew.bat assembleDebug
+.\gradlew.bat :app:assembleDebug :helper:assembleDebug
 ```
 
 </div>
 
-يُكتب APK إلى `app/build/outputs/apk/debug/app-debug.apk`.
-
 <div dir="ltr">
 
-```sh
-adb install -r app/build/outputs/apk/debug/app-debug.apk
-```
+- AVault · `app/build/outputs/apk/debug/`
+- AVault Helper · `helper/build/outputs/apk/debug/`
 
 </div>
 
@@ -299,11 +215,6 @@ adb install -r app/build/outputs/apk/debug/app-debug.apk
 ### لا يتم اكتشاف الهاتف
 
 تحقق من كابل USB ومفتاح تصحيح USB وموافقة الهاتف على الكمبيوتر. يجب أن يُظهر `adb devices -l` الرقم التسلسلي المقصود متصلًا. المحاكي غير المتصل هدف منفصل؛ اختر الهاتف الفعلي صراحةً عندما يظهر كلاهما في القائمة.
-
-<a id="shizuku-is-not-available"></a>
-### Shizuku غير متاح
-
-افتح Shizuku وتأكد من تشغيل خدمته. أعد تشغيلها بعد إعادة تشغيل الجهاز عند الحاجة، ثم عُد إلى AVault واسمح بالاتصال. تُحدَّث حالة الاتصال في المكتبة عند العودة وعندما يتغير اتصال Binder.
 
 <a id="a-recording-is-silent-or-one-sided"></a>
 ### التسجيل صامت أو يسمع فيه طرف واحد
@@ -331,36 +242,6 @@ adb install -r app/build/outputs/apk/debug/app-debug.apk
 أدرج إصدار AVault وإصدار Android وطراز الجهاز وتطبيق الاتصال وتهيئة الالتقاط/الاكتشاف المحددة وخطوات قابلة لإعادة الإنتاج. استخدم بيانات مصطنعة حيث أمكن. لا ترفق تسجيلات حقيقية أو أرقام هواتف غير محجوبة أو بيانات اعتماد تصحيح أو مواد Keystore في بلاغ عام.
 
 تتوفر تفاصيل إضافية في [استكشاف المشكلات وإصلاحها](../docs/troubleshooting.md) و[الدعم](../docs/SUPPORT.md).
-
-<a id="validation-and-compatibility"></a>
-## التحقق والتوافق
-
-بُني تحديث 2.0.1 باستخدام سلسلة أدوات Gradle المثبّتة، وثُبِّت فوق خزنة موجودة على **Samsung Galaxy A26، بنظام Android 16 / API 36**. استخدمت فحوص الواجهة اليدوية تطبيقًا نموذجيًا معزولًا، وشملت الفتح برمز PIN والبحث بالاسم وترشيح المحفوظ والتنقل بين الخصوصية/التخزين والمظهر الفاتح/الداكن.
-
-فُحص الموقع بعروض سطح المكتب والهاتف، بما في ذلك اتجاه اليمين إلى اليسار والكتابات غير اللاتينية. تُفحص الصفحات المولّدة للتأكد من اكتمال الترجمات وعمل الأصول المحلية وعناوين URL الأساسية لكل لغة وروابط اللغات البديلة المتبادلة وخريطة موقع تضم 20 لغة.
-
-لا تثبت هذه الفحوص التوافق مع كل هاتف Android أو تطبيق اتصال. **لم يُجرَ اختبار التقاط صوت مكالمة حية خلال هذا التحديث.** ولا يُدّعى إجراء تدقيق أمني مستقل أو الحصول على اعتماد قانوني أو تأييد من عميل مهني. ملف APK المتاح للتنزيل هو صراحةً بناء تطوير موقّع بمفتاح تصحيح.
-
-<a id="website-and-product-images"></a>
-## الموقع وصور المنتج
-
-صفحة المنتج موقع ثابت في `docs/` يُنشر عبر GitHub Pages. يضم 20 لغة بعناوين URL منفصلة قابلة للزحف، ومحتوى وبيانات وصفية مترجمة، وروابط لغات متبادلة. تستخدم العربية والفارسية والأردية تخطيطات من اليمين إلى اليسار. تحدّث واجهة GitHub API العامة عدد النجوم، مع لقطة ثابتة مؤرخة عند تعذر الوصول إليها.
-
-يتوفر README بالإنجليزية والإسبانية والفرنسية والإيطالية والألمانية والعربية والصينية المبسطة والتايلاندية والفلبينية والفيتنامية والروسية واليابانية والهندية والبرتغالية والإندونيسية والكورية والتركية والبنغالية والأردية والفارسية. استخدم روابط اللغات في أعلى هذه الصفحة. توجد الترجمات في `translations/README.<language>.md` وترتبط بصفحة المنتج الموافقة.
-
-حرّر `tools/site-template.html` و`docs/locales/*.json`، ثم أعد توليد الصفحات باستخدام `python tools/build_website.py`. يستخدم مكتبة Python القياسية فقط؛ والأصول وخطوط النظام محلية.
-
-<div dir="ltr">
-
-```sh
-python -m http.server 4173 --directory docs
-```
-
-</div>
-
-افتح `http://localhost:4173`. تتضمن بيانات البحث الوصفية عنوان URL أساسيًا وبطاقة Open Graph / Twitter وبيانات منظمة SoftwareApplication وخريطة موقع وملف robots. حافظ على توافق الأصل الأساسي وعناوين الصور الاجتماعية إذا تغير النطاق العام.
-
-لصور قابلة لإعادة الإنتاج، يبني `assembleScreenshots` تطبيقًا نموذجيًا معزولًا بمعرّف التطبيق `.screenshots`. لا يحدّث الخزنة المثبتة ويستخدم صمتًا مولّدًا وجهات اتصال خيالية. شغّل `com.kitsumed.shizucallrecorder.screenshots.ScreenshotActivity` مع قيمة إضافية نصية باسم `screen` تساوي `library` أو `lock` أو `settings`. رمز PIN الخاص بالعينة فقط هو `2468`. هذا الإصدار مخصص لصور المنتج وفحوص الواجهة اليدوية، وليس للتسجيل اليومي.
 
 <a id="contribute"></a>
 ## المساهمة

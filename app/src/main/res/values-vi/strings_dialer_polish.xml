@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dialer_call_destination">Gọi cho %1$s theo số %2$s</string>
+    <string name="dialer_no_contact_match">Không có liên hệ nào khớp với “%1$s”</string>
+    <string name="dialer_clear_search">Xoá nội dung tìm kiếm</string>
+    <string name="dialer_recent_history_count">Nhật ký cuộc gọi · %1$d cuộc gần nhất trên tổng số %2$d</string>
+    <string name="incall_earpiece_short">Loa trong</string>
+    <string name="incall_headset_short">Tai nghe</string>
+    <string name="incall_switch_to_route">Chuyển sang %1$s</string>
+    <string name="incall_select_audio">Chọn đầu ra âm thanh</string>
+    <string name="incall_only_output">Đầu ra âm thanh duy nhất hiện có</string>
+</resources>

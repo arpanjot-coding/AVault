@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dialer_call_destination">Tawagan si %1$s sa %2$s</string>
+    <string name="dialer_no_contact_match">Walang contact na tumutugma sa “%1$s”</string>
+    <string name="dialer_clear_search">Burahin ang paghahanap</string>
+    <string name="dialer_recent_history_count">Mga tawag · Pinakahuling %1$d sa %2$d</string>
+    <string name="incall_earpiece_short">Telepono</string>
+    <string name="incall_headset_short">Headset</string>
+    <string name="incall_switch_to_route">Lumipat sa %1$s</string>
+    <string name="incall_select_audio">Pumili ng audio output</string>
+    <string name="incall_only_output">Ito lang ang puwedeng audio output</string>
+</resources>

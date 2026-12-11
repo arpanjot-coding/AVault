@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dialer_call_destination">致电%1$s，号码为%2$s</string>
+    <string name="dialer_no_contact_match">没有与“%1$s”匹配的联系人</string>
+    <string name="dialer_clear_search">清除搜索</string>
+    <string name="dialer_recent_history_count">通话记录 · 共%2$d条，显示最近%1$d条</string>
+    <string name="incall_earpiece_short">听筒</string>
+    <string name="incall_headset_short">耳机</string>
+    <string name="incall_switch_to_route">切换至%1$s</string>
+    <string name="incall_select_audio">选择音频输出</string>
+    <string name="incall_only_output">唯一可用的音频输出</string>
+</resources>

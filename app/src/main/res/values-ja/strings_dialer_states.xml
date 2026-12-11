@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_helper_app_call_detection_off">AVault Helper でアプリ通話の検出がオフになっています。</string>
+    <string name="recording_background_start_title">この通話の録音を開始</string>
+    <string name="recording_background_start_body">Android によって録音の自動開始がブロックされました。タップするとこの通話を録音できます。</string>
+    <string name="recording_start_denied">この通話では Android によってマイクへのアクセスがブロックされました。</string>
+    <string name="recent_more_options">その他のオプション</string>
+    <string name="dialer_recents_load_failed">通話履歴を読み込めませんでした</string>
+    <string name="dialer_recents_no_search_matches">一致する通話はありません</string>
+    <string name="contact_details_load_failed">連絡先の詳細を読み込めませんでした</string>
+    <string name="incall_audio_output">音声出力</string>
+    <string name="incall_earpiece">受話口</string>
+    <string name="incall_wired_headset">有線ヘッドセット</string>
+    <string name="incall_recording_active">録音中</string>
+    <string name="incall_recording_paused">録音を一時停止中</string>
+    <string name="incall_hide_keypad">キーパッドを隠す</string>
+    <string name="incall_start">開始</string>
+    <string name="incall_unknown_direction">アプリ通話</string>
+    <string name="incall_app_record_prompt">この %1$s 通話を録音</string>
+    <string name="incall_app_record_prompt_body">通話がつながったらタップしてください。</string>
+    <string name="recents_filter_calls">通話を絞り込む</string>
+    <string name="recents_filter_all">すべての通話</string>
+    <string name="recents_filter_app_calls">アプリ通話</string>
+    <string name="recents_no_calls_for_filter">条件に一致する通話はありません</string>
+    <string name="recents_call_details_expanded">展開中</string>
+    <string name="recents_call_details_collapsed">折りたたみ中</string>
+    <string name="recents_call_details_show">通話の詳細を表示</string>
+    <string name="recents_call_details_hide">通話の詳細を隠す</string>
+    <string name="recents_call_options">通話オプション</string>
+    <string name="recents_remove_call_title">この通話を履歴から削除しますか？</string>
+    <string name="recents_remove_call_body">この通話の録音は保管庫に残ります。</string>
+</resources>

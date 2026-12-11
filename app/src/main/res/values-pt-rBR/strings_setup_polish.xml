@@ -1,0 +1,11 @@
+<resources>
+    <string name="setup_access_intro">Escolha o que ativar. Você pode fazer chamadas sem gravar e permitir o acesso ao microfone mais tarde nas Configurações.</string>
+    <string name="setup_continue_without_recording">Continuar sem gravar</string>
+    <string name="setup_mic_needed">Permita o acesso ao microfone para gravar chamadas.</string>
+    <string name="setup_open_settings">Abrir Configurações</string>
+    <string name="setup_done">Concluir</string>
+    <string name="setup_accept_continue">Concordar e continuar</string>
+    <string name="setup_storage_notice">As gravações ficam no cofre deste dispositivo. As cópias que você exporta ou compartilha ficam fora do cofre.</string>
+    <string name="setup_storage_title">Neste dispositivo</string>
+    <string name="setup_welcome_body">Gerencie chamadas, contatos e gravações em um só lugar.</string>
+</resources>

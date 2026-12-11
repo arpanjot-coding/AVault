@@ -1,11 +1,5 @@
 <div lang="th" dir="ltr">
 
-<p align="center">
-  <a href="https://arpanjot-coding.github.io/AVault/th/">
-    <img src="../docs/assets/social-card.jpg" alt="AVault — เก็บสายสนทนาไว้ ให้เป็นของคุณ คลังเสียงส่วนตัวสำหรับ Android" width="100%">
-  </a>
-</p>
-
 <a id="avault"></a>
 <h1 align="center">AVault</h1>
 <!-- README_LANGUAGES_START -->
@@ -34,9 +28,9 @@
 <!-- README_LANGUAGES_END -->
 <p align="center">พื้นที่ส่วนตัวสำหรับบทสนทนาของคุณ</p>
 <p align="center">
-  <a href="https://arpanjot-coding.github.io/AVault/th/">เว็บไซต์</a> ·
-  <a href="https://github.com/arpanjot-coding/AVault/releases/latest">ดาวน์โหลด</a> ·
-  <a href="../docs/configuration.md">การติดตั้งและการตั้งค่า</a> ·
+  <a href="https://www.humnod.com/products/avault">เว็บไซต์</a> ·
+  <a href="https://www.humnod.com/products/avault#downloads">ดาวน์โหลด</a> ·
+  <a href="../docs/SETUP.md">การติดตั้งและการตั้งค่า</a> ·
   <a href="../SECURITY.md">ความปลอดภัย</a>
 </p>
 
@@ -44,33 +38,27 @@ AVault เป็นแอปบันทึกเสียงการโทร�
 
 > **วัตถุประสงค์การใช้งาน:** การวิจัย การศึกษา และการประเมินโดยได้รับความยินยอมที่ชอบด้วยกฎหมาย บนอุปกรณ์และบทสนทนาที่คุณมีอำนาจบันทึก AVault ไม่ได้ขอความยินยอมหรือตัดสินสิทธิทางกฎหมายให้คุณ ซอฟต์แวร์ให้บริการตามสภาพ ภายใต้ประกาศสัญญาอนุญาตที่ใช้บังคับและกฎหมายที่ไม่อาจยกเว้นได้ อ่าน[ข้อจำกัดความรับผิดเรื่องการใช้งาน การรับประกัน และความรับผิด](../DISCLAIMER.md)ก่อนใช้
 
-แอปใช้ **Shizuku** เพื่อเข้าถึงระบบโดยไม่ต้องรูท ติดตั้งได้บน **Android 11 (API 30) ขึ้นไป** การรองรับการบันทึกขึ้นอยู่กับโทรศัพท์ รุ่น Android แหล่งเสียง และแอปโทร ควรทดสอบการบันทึกก่อนนำการตั้งค่านี้ไปใช้งานจริง
+**Android 11+** · [AVault 2.2.0 (49)](https://www.humnod.com/products/avault#downloads) · [AVault Helper 1.0.13 (14)](https://www.humnod.com/products/avault/helper)
 
 <a id="a-look-inside"></a>
 ## ดูภายในแอป
 
 <p align="center">
-  <img src="../docs/assets/library.webp" alt="คลัง AVault พร้อมไฟล์บันทึกตัวอย่าง การค้นหา ตัวกรอง และบุ๊กมาร์ก" width="29%">
-  &nbsp;
-  <img src="../docs/assets/lock.webp" alt="หน้าจอล็อกด้วย PIN ของ AVault" width="29%">
-  &nbsp;
-  <img src="../docs/assets/settings.webp" alt="การตั้งค่า AVault ที่จัดกลุ่มตามหมวดหมู่" width="29%">
+  <img src="../docs/assets/current/recents.png" alt="AVault · Recents" width="30%">
+  <img src="../docs/assets/current/call.png" alt="AVault · Call" width="30%">
+  <img src="../docs/assets/current/vault.png" alt="AVault · Vault" width="30%">
 </p>
-<p align="center"><sub>หน้าจอจริงของแอป Android รายชื่อติดต่อและไฟล์บันทึกเป็นข้อมูลตัวอย่างเพื่อการสาธิต</sub></p>
 
 <a id="contents"></a>
 ## สารบัญ
 
 - [คุณสมบัติ](#features)
-- [การติดตั้งและตั้งค่า Shizuku](#get-started)
+- [การติดตั้งและตั้งค่า AVault Helper](#get-started)
 - [คู่มืออ้างอิงการตั้งค่า](#configuration-reference)
-- [การทำงานของแอป](#how-the-application-works)
 - [รูปแบบการเข้ารหัสและการจัดการกุญแจ](#encryption-format-and-key-management)
 - [ขอบเขตความเป็นส่วนตัวและความปลอดภัย](#privacy-accurately-described)
 - [บิลด์จากซอร์สโค้ด](#build-from-source)
 - [การแก้ปัญหา](#troubleshooting)
-- [การตรวจสอบและความเข้ากันได้](#validation-and-compatibility)
-- [เว็บไซต์และคำแปล](#website-and-product-images)
 - [การใช้อย่างรับผิดชอบ การรับประกัน และความรับผิด](#responsible-use-warranty-and-liability)
 - [หมายเหตุเรื่องสัญญาอนุญาต](#licensing-notes)
 
@@ -94,34 +82,10 @@ AVault เป็นแอปบันทึกเสียงการโทร�
 <a id="get-started"></a>
 ## เริ่มต้นใช้งาน
 
-1. ดาวน์โหลด APK จาก [GitHub Releases](https://github.com/arpanjot-coding/AVault/releases/latest) และติดตั้งบนโทรศัพท์
-2. ติดตั้ง [Shizuku](https://shizuku.rikka.app/) และทำตาม[คู่มือการตั้งค่า](https://shizuku.rikka.app/guide/setup/)เพื่อเริ่มบริการผ่านการแก้ไขข้อบกพร่องแบบไร้สายหรือ ADB
-3. เปิด AVault อ่านประกาศเมื่อใช้งานครั้งแรก แล้วทำตามรายการตรวจสอบสิทธิ์ อนุญาต AVault ใน Shizuku
-4. เลือกกฎการบันทึก การเข้ารหัส การล็อกแอป และการเก็บรักษา ทดสอบบันทึกแล้วตรวจสอบเสียงของคู่สนทนาทั้งสองฝ่าย
+1. ติดตั้ง [AVault](https://www.humnod.com/products/avault#downloads) จาก HumNod แล้วตั้งเป็นแอปโทรศัพท์เริ่มต้น ก่อนโทรให้ตรวจสอบการตั้งค่าบันทึกเสียงอัตโนมัติและขอความยินยอมจากทุกคนในสาย
+2. หากต้องการบันทึกเสียง ให้ติดตั้ง [AVault Helper](https://www.humnod.com/products/avault/helper) จาก HumNod ในโทรศัพท์เครื่องเดียวกัน แล้วทำตามขั้นตอนการจับคู่ผ่าน Wi-Fi หรือ USB ไฟล์บันทึกการโทรจากแอปอื่นจะแสดงในคลังเท่านั้น การบันทึกเสียงขึ้นอยู่กับอุปกรณ์และแอป จึงควรขอความยินยอมแล้วลองบันทึกก่อนใช้งานจริง
 
-อาจต้องเริ่ม Shizuku ใหม่หลังรีสตาร์ตโทรศัพท์ แอปโทรของบุคคลที่สามอาจจำกัดการบันทึกหรือได้เสียงฝ่ายเดียว/ไม่มีเสียง ดู[คู่มือการตั้งค่า](../docs/configuration.md)และ[คู่มือแก้ปัญหา](../docs/troubleshooting.md)
-
-<a id="wireless-debugging"></a>
-### การแก้ไขข้อบกพร่องแบบไร้สาย
-
-ใช้ขั้นตอนจับคู่ของ Shizuku บนอุปกรณ์ Android ที่รองรับ เชื่อมต่อ Wi-Fi ที่เชื่อถือได้ เปิดตัวเลือกสำหรับนักพัฒนาและการแก้ไขข้อบกพร่องแบบไร้สาย แล้วทำตามคำแนะนำการจับคู่ใน Shizuku เริ่มบริการและอนุญาต AVault เมื่อระบบขอ อย่าเผยแพร่รหัสจับคู่หรือรายละเอียดการเชื่อมต่อดีบัก
-
-<a id="usb--adb"></a>
-### USB / ADB
-
-เปิดการแก้ไขข้อบกพร่อง USB และอนุญาตคอมพิวเตอร์บนโทรศัพท์ ตรวจสอบว่า ADB แสดงอุปกรณ์เป้าหมายเป็น `device` ไม่ใช่ `unauthorized` หรือ `offline`:
-
-```sh
-adb devices -l
-```
-
-หลังติดตั้ง Shizuku คำสั่งเริ่มผ่าน USB ตามเอกสารคือ:
-
-```sh
-adb shell sh /sdcard/Android/data/moe.shizuku.privileged.api/start.sh
-```
-
-หากพาธเริ่มต้นต่างออกไป ให้ใช้คำแนะนำปัจจุบันในแอป Shizuku การอนุญาตยังคงต้องตัดสินใจบนอุปกรณ์ เมื่อเชื่อมต่อหลายอุปกรณ์ ให้ใช้ `adb -s DEVICE_SERIAL ...` สำหรับการติดตั้งและวินิจฉัย
+[Wi-Fi / USB](../docs/SETUP.md#connect-avault-helper) · [AVault Helper · VoIP](../docs/SETUP.md#calls-in-other-apps)
 
 <a id="updating-an-existing-vault"></a>
 ### อัปเดตคลังที่มีอยู่
@@ -136,7 +100,6 @@ adb shell sh /sdcard/Android/data/moe.shizuku.privileged.api/start.sh
 <a id="recording"></a>
 ### การบันทึก
 
-- เลือกวิธีตรวจจับสายที่รองรับ InCallService และการตรวจจับสถานะโทรศัพท์ต้องการสิทธิ์ต่างกัน
 - ปิดการบันทึกอัตโนมัติสำหรับสายเข้าและสายออกเพื่อให้รอการแตะ **Start (เริ่ม)** ในการแจ้งเตือน AVault การบันทึกเริ่มเมื่อแตะและบันทึกไฟล์เมื่อวางสาย สายที่ข้ามจะไม่มีไฟล์บันทึก
 - ตั้งค่าบันทึกอัตโนมัติของสายเข้าและสายออกแยกกัน
 - รวมหรือยกเว้นผู้โทรไม่ระบุชื่อ สายข้ามประเทศ และผู้ติดต่อที่เลือกได้ เมื่อโหมดที่ใช้ให้ข้อมูลที่จำเป็น
@@ -158,7 +121,7 @@ adb shell sh /sdcard/Android/data/moe.shizuku.privileged.api/start.sh
 - เปิดล็อกแอปและตั้ง PIN เฉพาะสี่หลัก
 - เลือกการยืนยันตัวตนด้วยไบโอเมตริก/อุปกรณ์ที่รองรับและเวลารอก่อนล็อกอัตโนมัติ
 - เปิดการเข้ารหัสไฟล์บันทึกและตัวเลือกความเป็นส่วนตัวของหน้าจอ/แอปล่าสุด
-- ตรวจสอบตัวเลือกเชื่อมต่อ Shizuku และให้เฉพาะสิทธิ์ที่การตั้งค่าต้องใช้
+- ตรวจสอบตัวเลือกเชื่อมต่อ AVault Helper และให้เฉพาะสิทธิ์ที่การตั้งค่าต้องใช้
 
 PIN ของแอปและไบโอเมตริกเป็นทางเลือกในการเข้าถึง AVault ไม่ได้บังคับใช้ร่วมกันเป็นการยืนยันตัวตนหลายปัจจัย PIN ควบคุมการเข้าถึงส่วนติดต่อ ไม่ได้ใช้สร้างกุญแจบันทึกเสียง
 
@@ -174,42 +137,10 @@ PIN ของแอปและไบโอเมตริกเป็นทา�
 
 เลือกธีมสว่าง มืด ตามระบบ หรือสีไดนามิกที่รองรับผ่านส่วนควบคุมรูปลักษณ์ การตั้งค่าขั้นสูงมีเครื่องมือวินิจฉัยและข้อมูลโครงการ บันทึกวินิจฉัยอาจมีรายละเอียดละเอียดอ่อน ควรตรวจสอบและปกปิดก่อนแชร์รายงาน
 
-<a id="how-the-application-works"></a>
-## การทำงานของแอป
-
-AVault เป็นแอป Android ที่ใช้ Kotlin / Jetpack Compose พร้อมองค์ประกอบ Material 3 และการเชื่อมบริการเชลล์สิทธิ์สูงแยกต่างหาก
-
-1. **ตรวจจับสาย:** InCallService หรือตัวรับสถานะโทรศัพท์รายงานการเปลี่ยนสถานะสาย
-2. **ตัดสินใจ:** RecordingDecisionEngine ใช้กฎการบันทึกที่ตั้งไว้และข้อมูลผู้โทรที่มี
-3. **รับเสียง:** RecordingForegroundService ประสานการบันทึกผ่านบริการเชลล์ Shizuku และเส้นทางรับเสียงที่เลือก
-4. **เข้ารหัสสื่อ:** ตัวเข้ารหัสสื่อ Android ที่เลือกสร้างไฟล์เสียง การบันทึกขึ้นอยู่กับพฤติกรรมแพลตฟอร์มและแอปโทร
-5. **ปิดงาน:** เมื่อเปิดการเข้ารหัส บริการพยายามเข้ารหัสไฟล์เสียงที่เสร็จแล้วเป็นคอนเทนเนอร์ `.vault` และลบต้นฉบับ อาจมีข้อมูลไม่เข้ารหัสระหว่างรับเสียงหรือเมื่อเข้ารหัสล้มเหลว จึงไม่ใช่การสตรีมแบบเข้ารหัสโดยตรงจากไมโครโฟน
-6. **ทำดัชนี:** CallLogRepository เก็บดัชนีไฟล์บันทึกอย่างถาวรและส่งการอัปเดตคลังไปยัง UI
-7. **เล่น/ส่งออก:** UI ขอถอดรหัสชั่วคราวเพื่อเล่นหรือแชร์โดยชัดแจ้ง สำเนาชั่วคราวมีการป้องกันและอายุใช้งานต่างจากต้นฉบับเข้ารหัส
-
-ส่วนสำคัญของซอร์สโค้ด:
-
-```text
-app/src/main/java/com/kitsumed/shizucallrecorder/
-  data/                  Preferences, call index and recording models
-  integrations/shizuku/  Binder connection and permission handling
-  onboarding/            Setup and permission status
-  services/              Call detection, foreground recording and shell capture
-  system/security/       Keystore encryption and app lock
-  system/storage/        Recording locations and shareable URIs
-  ui/screens/            Library, settings, setup and lock screens
-  ui/theme/              Colour and typography system
-android-framework-hidden-stubs/
-                         Compile-time Android framework type stubs
-app/src/screenshots/     Isolated sample app for product photography
-```
-
-สตับเฟรมเวิร์กที่ซ่อนไว้รองรับการอ้างอิงขณะคอมไพล์ ส่วนการทำงานจริงขณะรันมาจากเฟรมเวิร์ก Android บิลด์ภาพหน้าจอใช้ application ID แยกต่างหากและไม่อัปเดตคลังปกติ
-
 <a id="encryption-format-and-key-management"></a>
 ## รูปแบบการเข้ารหัสและการจัดการกุญแจ
 
-รูปแบบ `.vault` ปัจจุบันอยู่ใน [VaultEncryptionManager](../app/src/main/java/com/kitsumed/shizucallrecorder/system/security/VaultEncryptionManager.kt):
+รูปแบบ `.vault` ปัจจุบันอยู่ใน [VaultEncryptionManager](../app/src/main/java/io/avault/dialer/system/security/VaultEncryptionManager.kt):
 
 - **ไบต์ 0–7:** ส่วนหัว ASCII แปดไบต์ `AVAULT01`
 - **ไบต์ 8–19:** เวกเตอร์เริ่มต้นสุ่ม 12 ไบต์
@@ -221,7 +152,7 @@ app/src/screenshots/     Isolated sample app for product photography
 
 แอปไม่บังคับ StrongBox และไม่ได้รับรอง StrongBox ด้วยตนเอง การรองรับด้วยฮาร์ดแวร์ขึ้นอยู่กับอุปกรณ์ ไม่รับประกันการป้องกัน OS หรือโพรเซสแอปที่ถูกเจาะ การดีบักที่มีสิทธิ์สูง หรือผู้ที่ใช้งานเซสชันที่ปลดล็อกได้
 
-แฮช PIN ของแอปใช้ **PBKDF2-HMAC-SHA256** กับ salt สุ่ม 16 ไบต์ **150,000 รอบ** และค่าที่ได้ 256 บิต แฮช SHA-256 แบบเก่าจะอัปเกรดหลังตรวจสอบสำเร็จ ความพยายามที่ล้มเหลวทำให้เกิดเวลารอที่แอปจัดการ ไม่ใช่การล็อกแบบทวีคูณที่ฮาร์ดแวร์บังคับ ดู [AppLockManager](../app/src/main/java/com/kitsumed/shizucallrecorder/system/security/AppLockManager.kt)
+แฮช PIN ของแอปใช้ **PBKDF2-HMAC-SHA256** กับ salt สุ่ม 16 ไบต์ **150,000 รอบ** และค่าที่ได้ 256 บิต แฮช SHA-256 แบบเก่าจะอัปเกรดหลังตรวจสอบสำเร็จ ความพยายามที่ล้มเหลวทำให้เกิดเวลารอที่แอปจัดการ ไม่ใช่การล็อกแบบทวีคูณที่ฮาร์ดแวร์บังคับ ดู [AppLockManager](../app/src/main/java/io/avault/dialer/system/security/AppLockManager.kt)
 
 <a id="privacy-accurately-described"></a>
 ## อธิบายความเป็นส่วนตัวอย่างตรงไปตรงมา
@@ -247,20 +178,17 @@ cd AVault
 บน macOS / Linux:
 
 ```sh
-./gradlew assembleDebug
+./gradlew :app:assembleDebug :helper:assembleDebug
 ```
 
 บน Windows PowerShell:
 
 ```powershell
-.\gradlew.bat assembleDebug
+.\gradlew.bat :app:assembleDebug :helper:assembleDebug
 ```
 
-APK ถูกเขียนที่ `app/build/outputs/apk/debug/app-debug.apk`
-
-```sh
-adb install -r app/build/outputs/apk/debug/app-debug.apk
-```
+- AVault · `app/build/outputs/apk/debug/`
+- AVault Helper · `helper/build/outputs/apk/debug/`
 
 การอัปเดตการติดตั้งเดิมต้องใช้กุญแจลงนามเดียวกัน อย่าถอนคลังเดิมเพื่อเลี่ยงลายเซ็นไม่ตรง เพราะจะลบข้อมูลแอปและกุญแจ Keystore บิลด์รุ่นเผยแพร่ทางการต้องใช้ข้อมูลรับรองการลงนามเผยแพร่ของโครงการ บิลด์ดีบักในเครื่องใช้กุญแจพัฒนา
 
@@ -271,11 +199,6 @@ adb install -r app/build/outputs/apk/debug/app-debug.apk
 ### ตรวจไม่พบโทรศัพท์
 
 ตรวจสาย USB สวิตช์ดีบัก USB และการอนุญาตคอมพิวเตอร์บนอุปกรณ์ `adb devices -l` ต้องแสดงหมายเลขซีเรียลเป้าหมายว่าเชื่อมต่ออยู่ อีมูเลเตอร์ออฟไลน์เป็นอีกเป้าหมายหนึ่ง เมื่อมีทั้งคู่ในรายการให้เลือกโทรศัพท์จริงอย่างชัดเจน
-
-<a id="shizuku-is-not-available"></a>
-### Shizuku ไม่พร้อมใช้งาน
-
-เปิด Shizuku และยืนยันว่าบริการทำงานอยู่ หลังรีบูตอุปกรณ์ให้เริ่มใหม่หากจำเป็น แล้วกลับ AVault เพื่ออนุญาตการเชื่อมต่อ สถานะเชื่อมต่อของคลังจะรีเฟรชเมื่อกลับมาและเมื่อการเชื่อมต่อ Binder เปลี่ยน
 
 <a id="a-recording-is-silent-or-one-sided"></a>
 ### ไฟล์บันทึกไม่มีเสียงหรือมีเสียงฝ่ายเดียว
@@ -303,32 +226,6 @@ adb install -r app/build/outputs/apk/debug/app-debug.apk
 ระบุรุ่น AVault รุ่น Android รุ่นอุปกรณ์ แอปโทร การตั้งค่ารับเสียง/ตรวจจับ และขั้นตอนทำซ้ำ ใช้ข้อมูลสังเคราะห์เมื่อทำได้ อย่าแนบเสียงจริง หมายเลขโทรศัพท์ที่ไม่ปกปิด ข้อมูลรับรองดีบัก หรือข้อมูล Keystore ลงในประเด็นสาธารณะ
 
 รายละเอียดเพิ่มอยู่ใน[การแก้ปัญหา](../docs/troubleshooting.md)และ[การสนับสนุน](../docs/SUPPORT.md)
-
-<a id="validation-and-compatibility"></a>
-## การตรวจสอบและความเข้ากันได้
-
-รุ่นปรับปรุง 2.0.1 บิลด์ด้วยชุดเครื่องมือ Gradle ที่ตรึงไว้ และติดตั้งทับคลังเดิมบน **Samsung Galaxy A26, Android 16 / API 36** การตรวจ UI ด้วยตนเองใช้แอปตัวอย่างแยก และครอบคลุมปลดล็อก PIN ค้นหาชื่อ ตัวกรอง Saved การนำทางความเป็นส่วนตัว/พื้นที่จัดเก็บ และรูปลักษณ์สว่าง/มืด
-
-เว็บไซต์ผ่านการตรวจที่ความกว้างเดสก์ท็อปและโทรศัพท์ รวมอักษรจากขวาไปซ้ายและอักษรที่ไม่ใช่ละติน หน้าที่สร้างจะตรวจคำแปลครบถ้วน ไฟล์ในเครื่องทำงาน URL หลักแต่ละภาษา ลิงก์ภาษาทางเลือกที่เชื่อมกลับกัน และแผนผังเว็บไซต์ 20 ภาษา
-
-การตรวจเหล่านี้ไม่ได้ยืนยันว่าเข้ากับโทรศัพท์ Android หรือแอปโทรทุกแบบ **ไม่ได้ทดสอบรับเสียงจากสายโทรจริงในการปรับปรุงครั้งนี้** ไม่มีการอ้างถึงการตรวจความปลอดภัยอิสระ การรับรองทางกฎหมาย หรือการรับรองจากลูกค้ามืออาชีพ APK ที่ดาวน์โหลดได้ระบุชัดว่าเป็นบิลด์พัฒนาที่ลงนามแบบดีบัก
-
-<a id="website-and-product-images"></a>
-## เว็บไซต์และภาพผลิตภัณฑ์
-
-หน้าผลิตภัณฑ์เป็นเว็บไซต์สแตติกใน `docs/` เผยแพร่ผ่าน GitHub Pages มี 20 ภาษาพร้อม URL แยกที่ระบบค้นหาเข้าถึงได้ เนื้อหาและเมทาดาทาที่แปลแล้ว และลิงก์ภาษาที่เชื่อมกลับกัน อาหรับ เปอร์เซีย และอูรดูใช้เค้าโครงขวาไปซ้าย GitHub API สาธารณะรีเฟรชจำนวนดาว หากไม่พร้อมใช้จะแสดงภาพรวมสแตติกพร้อมวันที่
-
-README มีภาษาอังกฤษ สเปน ฝรั่งเศส อิตาลี เยอรมัน อาหรับ จีนตัวย่อ ไทย ฟิลิปปินส์ เวียดนาม รัสเซีย ญี่ปุ่น ฮินดี โปรตุเกส อินโดนีเซีย เกาหลี ตุรกี เบงกาลี อูรดู และเปอร์เซีย ใช้ลิงก์ภาษาบนสุดของหน้า คำแปลอยู่ใน `translations/README.<language>.md` และลิงก์ไปยังหน้าผลิตภัณฑ์ภาษาที่ตรงกัน
-
-แก้ `tools/site-template.html` และ `docs/locales/*.json` แล้วสร้างหน้าใหม่ด้วย `python tools/build_website.py` ใช้เพียงไลบรารีมาตรฐาน Python ไฟล์ประกอบและฟอนต์ระบบอยู่ในเครื่อง
-
-```sh
-python -m http.server 4173 --directory docs
-```
-
-เปิด `http://localhost:4173` เมทาดาทาสำหรับการค้นหามี URL หลัก การ์ด Open Graph / Twitter ข้อมูลมีโครงสร้าง SoftwareApplication แผนผังเว็บไซต์ และไฟล์ robots หากเปลี่ยนโดเมนสาธารณะ ให้ปรับต้นทาง URL หลักและ URL รูปโซเชียลให้สอดคล้องกัน
-
-เพื่อให้ถ่ายภาพซ้ำได้ `assembleScreenshots` จะบิลด์แอปตัวอย่างแยกด้วย application ID `.screenshots` ไม่อัปเดตคลังที่ติดตั้ง และใช้เสียงเงียบที่สร้างขึ้นกับผู้ติดต่อสมมติ เปิด `com.kitsumed.shizucallrecorder.screenshots.ScreenshotActivity` โดยให้ string extra `screen` เป็น `library`, `lock` หรือ `settings` PIN สำหรับตัวอย่างเท่านั้นคือ `2468` รุ่นนี้ใช้ทำภาพผลิตภัณฑ์และตรวจ UI ด้วยตนเอง ไม่ใช้บันทึกประจำวัน
 
 <a id="contribute"></a>
 ## ร่วมพัฒนา

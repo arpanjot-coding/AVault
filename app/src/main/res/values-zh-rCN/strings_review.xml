@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="review_title">喜欢 AVault 吗？</string>
+    <string name="review_message">选择“去评价”即可打开 Google Play 商店，为 AVault 评分。选择“稍后评价”，我们会在下周再次询问。</string>
+    <string name="review_open">去评价</string>
+    <string name="review_later">稍后评价</string>
+    <string name="review_settings">在 Google Play 上为 AVault 评分</string>
+</resources>

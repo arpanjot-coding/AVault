@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_helper_app_call_detection_off">AVault Helper 中的应用通话检测已关闭。</string>
+    <string name="recording_background_start_title">开始录制本次通话</string>
+    <string name="recording_background_start_body">Android 已阻止自动开始录音。点按即可录制本次通话。</string>
+    <string name="recording_start_denied">Android 已阻止在本次通话中使用麦克风。</string>
+    <string name="recent_more_options">更多选项</string>
+    <string name="dialer_recents_load_failed">无法加载通话记录</string>
+    <string name="dialer_recents_no_search_matches">没有匹配的通话</string>
+    <string name="contact_details_load_failed">无法加载联系人信息</string>
+    <string name="incall_audio_output">音频</string>
+    <string name="incall_earpiece">手机听筒</string>
+    <string name="incall_wired_headset">有线耳机</string>
+    <string name="incall_recording_active">正在录音</string>
+    <string name="incall_recording_paused">录音已暂停</string>
+    <string name="incall_hide_keypad">隐藏拨号盘</string>
+    <string name="incall_start">开始</string>
+    <string name="incall_unknown_direction">应用通话</string>
+    <string name="incall_app_record_prompt">录制本次 %1$s 通话</string>
+    <string name="incall_app_record_prompt_body">通话接通后，请点按此处。</string>
+    <string name="recents_filter_calls">筛选通话</string>
+    <string name="recents_filter_all">全部通话</string>
+    <string name="recents_filter_app_calls">应用通话</string>
+    <string name="recents_no_calls_for_filter">没有符合筛选条件的通话</string>
+    <string name="recents_call_details_expanded">已展开</string>
+    <string name="recents_call_details_collapsed">已收起</string>
+    <string name="recents_call_details_show">显示通话详情</string>
+    <string name="recents_call_details_hide">隐藏通话详情</string>
+    <string name="recents_call_options">通话选项</string>
+    <string name="recents_remove_call_title">要从最近通话中移除此通话吗？</string>
+    <string name="recents_remove_call_body">关联的通话录音仍会保留在保险箱中。</string>
+</resources>

@@ -1,0 +1,11 @@
+<resources>
+    <string name="setup_access_intro">Choisissez les fonctions à activer. Vous pouvez passer des appels sans les enregistrer et autoriser l’accès au micro plus tard dans les paramètres.</string>
+    <string name="setup_continue_without_recording">Continuer sans enregistrer</string>
+    <string name="setup_mic_needed">Autorisez l’accès au micro pour enregistrer les appels.</string>
+    <string name="setup_open_settings">Ouvrir les paramètres</string>
+    <string name="setup_done">Terminé</string>
+    <string name="setup_accept_continue">Accepter et continuer</string>
+    <string name="setup_storage_notice">Les enregistrements restent dans le coffre-fort de cet appareil. Les copies exportées ou partagées se trouvent en dehors du coffre-fort.</string>
+    <string name="setup_storage_title">Sur cet appareil</string>
+    <string name="setup_welcome_body">Gérez vos appels, vos contacts et vos enregistrements au même endroit.</string>
+</resources>

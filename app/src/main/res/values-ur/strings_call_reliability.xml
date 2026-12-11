@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="audio_check_silent">اس ریکارڈنگ میں بظاہر کوئی آواز نہیں ہے۔</string>
+    <string name="audio_check_sample">جانچے گئے حصے میں کوئی آواز نہیں ملی۔ سن کر تصدیق کریں۔</string>
+    <string name="audio_check_unverified">آڈیو کی تصدیق نہیں ہو سکی۔ چلا کر سنیں۔</string>
+    <string name="audio_check_empty">اس کال کی کوئی آواز محفوظ نہیں ہوئی۔</string>
+    <string name="call_select_account">اس کال کے لیے سم منتخب کریں</string>
+    <string name="call_account_number">سم %1$d</string>
+    <string name="call_record_single">ریکارڈنگ کے لیے ایک ہی کال جاری ہونی چاہیے۔</string>
+</resources>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="review_title">کیا آپ کو AVault پسند ہے؟</string>
+    <string name="review_message">«جائزہ دیں» منتخب کرنے سے Play Store کھل جائے گا، جہاں آپ AVault کو درجہ بندی دے سکتے ہیں۔ اگر آپ «بعد میں جائزہ دیں» منتخب کریں گے تو ہم اگلے ہفتے دوبارہ پوچھیں گے۔</string>
+    <string name="review_open">جائزہ دیں</string>
+    <string name="review_later">بعد میں جائزہ دیں</string>
+    <string name="review_settings">Google Play پر AVault کا جائزہ دیں</string>
+</resources>

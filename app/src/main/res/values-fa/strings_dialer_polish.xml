@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dialer_call_destination">تماس با %1$s از طریق %2$s</string>
+    <string name="dialer_no_contact_match">مخاطبی مطابق با «%1$s» پیدا نشد</string>
+    <string name="dialer_clear_search">پاک کردن جستجو</string>
+    <string name="dialer_recent_history_count">سابقه تماس · %1$d تماس آخر از %2$d تماس</string>
+    <string name="incall_earpiece_short">گوشی تلفن</string>
+    <string name="incall_headset_short">هدست</string>
+    <string name="incall_switch_to_route">تغییر به %1$s</string>
+    <string name="incall_select_audio">انتخاب خروجی صدا</string>
+    <string name="incall_only_output">تنها خروجی صدای موجود</string>
+</resources>

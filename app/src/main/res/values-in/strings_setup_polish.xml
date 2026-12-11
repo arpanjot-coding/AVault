@@ -1,0 +1,11 @@
+<resources>
+    <string name="setup_access_intro">Pilih fitur yang ingin diaktifkan. Anda tetap bisa menelepon tanpa merekam dan mengizinkan akses mikrofon nanti di Setelan.</string>
+    <string name="setup_continue_without_recording">Lanjutkan tanpa merekam</string>
+    <string name="setup_mic_needed">Izinkan akses mikrofon untuk merekam panggilan.</string>
+    <string name="setup_open_settings">Buka Setelan</string>
+    <string name="setup_done">Selesai</string>
+    <string name="setup_accept_continue">Setuju dan lanjutkan</string>
+    <string name="setup_storage_notice">Rekaman disimpan di brankas pada perangkat ini. Salinan yang Anda ekspor atau bagikan berada di luar brankas.</string>
+    <string name="setup_storage_title">Di perangkat ini</string>
+    <string name="setup_welcome_body">Kelola panggilan, kontak, dan rekaman di satu tempat.</string>
+</resources>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="audio_check_silent">This recording appears silent.</string>
+    <string name="audio_check_sample">No sound in the portion checked. Play to review.</string>
+    <string name="audio_check_unverified">Audio could not be verified. Play to check.</string>
+    <string name="audio_check_empty">No audio was saved for this call.</string>
+    <string name="call_select_account">Choose a SIM for this call</string>
+    <string name="call_account_number">SIM %1$d</string>
+    <string name="call_record_single">Recording requires one active call.</string>
+    <string name="recording_background_start_title">Start recording this call</string>
+    <string name="recording_background_start_body">Android blocked the automatic start. Tap to record this call.</string>
+    <string name="recording_start_denied">Android blocked microphone access for this call.</string>
+</resources>

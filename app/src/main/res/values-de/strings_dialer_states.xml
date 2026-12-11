@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_helper_app_call_detection_off">Die Erkennung von App-Anrufen ist in AVault Helper deaktiviert.</string>
+    <string name="recording_background_start_title">Aufnahme dieses Anrufs starten</string>
+    <string name="recording_background_start_body">Android hat den automatischen Start verhindert. Tippe hier, um diesen Anruf aufzunehmen.</string>
+    <string name="recording_start_denied">Android hat den Mikrofonzugriff für diesen Anruf blockiert.</string>
+    <string name="recent_more_options">Weitere Optionen</string>
+    <string name="dialer_recents_load_failed">Anrufverlauf konnte nicht geladen werden</string>
+    <string name="dialer_recents_no_search_matches">Keine passenden Anrufe</string>
+    <string name="contact_details_load_failed">Kontaktdetails konnten nicht geladen werden</string>
+    <string name="incall_audio_output">Audio</string>
+    <string name="incall_earpiece">Telefonhörer</string>
+    <string name="incall_wired_headset">Kabelgebundenes Headset</string>
+    <string name="incall_recording_active">Aufnahme läuft</string>
+    <string name="incall_recording_paused">Aufnahme pausiert</string>
+    <string name="incall_hide_keypad">Tasten ausblenden</string>
+    <string name="incall_start">Starten</string>
+    <string name="incall_unknown_direction">App-Anruf</string>
+    <string name="incall_app_record_prompt">Diesen Anruf über %1$s aufnehmen</string>
+    <string name="incall_app_record_prompt_body">Tippe hier, sobald die Verbindung steht.</string>
+    <string name="recents_filter_calls">Anrufe filtern</string>
+    <string name="recents_filter_all">Alle Anrufe</string>
+    <string name="recents_filter_app_calls">App-Anrufe</string>
+    <string name="recents_no_calls_for_filter">Keine Anrufe für diesen Filter</string>
+    <string name="recents_call_details_expanded">Ausgeklappt</string>
+    <string name="recents_call_details_collapsed">Eingeklappt</string>
+    <string name="recents_call_details_show">Anrufdetails anzeigen</string>
+    <string name="recents_call_details_hide">Anrufdetails ausblenden</string>
+    <string name="recents_call_options">Anrufoptionen</string>
+    <string name="recents_remove_call_title">Anruf aus dem Verlauf entfernen?</string>
+    <string name="recents_remove_call_body">Zugehörige Aufnahmen bleiben im Tresor.</string>
+</resources>

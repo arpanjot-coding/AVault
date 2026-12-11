@@ -1,0 +1,4 @@
+<resources>
+    <string name="contact_edit_stale">این مخاطب تغییر کرده است. از ویرایش‌هایتان کپی بگیرید، سپس مخاطب را ببندید و دوباره باز کنید.</string>
+    <string name="contact_edit_account">برای انتخاب حساب درست، این مخاطب را در برنامه مخاطبین تلفن ویرایش کنید.</string>
+</resources>

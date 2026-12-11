@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="review_title">Вам нравится AVault?</string>
+    <string name="review_message">Нажмите «Оценить», чтобы открыть Google Play и поставить оценку AVault. Если выберете «Оценить позже», мы спросим снова на следующей неделе.</string>
+    <string name="review_open">Оценить</string>
+    <string name="review_later">Оценить позже</string>
+    <string name="review_settings">Оценить AVault в Google Play</string>
+</resources>

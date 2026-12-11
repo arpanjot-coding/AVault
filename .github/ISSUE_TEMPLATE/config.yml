@@ -1,8 +1,8 @@
 blank_issues_enabled: false
 contact_links:
-  - name: Community Support for AVault
+  - name: AVault and Helper setup
+    url: https://github.com/arpanjot-coding/AVault/blob/main/docs/SETUP.md
+    about: Get both apps, connect Helper and check your first recording.
+  - name: Community support
     url: https://github.com/arpanjot-coding/AVault/discussions
-    about: Please ask and answer other users questions here. THIS IS NOT FOR BUG REPORTS.
-  - name: Community Support for Shizuku (thedjchi fork)
-    url: https://github.com/thedjchi/Shizuku/discussions/categories/q-a
-    about: Please ask and answer other users questions here. THIS IS NOT FOR BUG REPORTS.
+    about: Ask about setup or compatibility without posting personal data.

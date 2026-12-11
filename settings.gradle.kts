@@ -27,9 +27,18 @@ dependencyResolutionManagement {
     repositories {
         google()
         mavenCentral()
+        maven {
+            url = uri("https://jitpack.io")
+            content {
+                includeGroup("com.github.Flyfish233")
+            }
+        }
     }
 }
 
 rootProject.name = "AVault"
+include(":bridge-aidl")
+include(":core-common")
 include(":app")
+include(":helper")
 include(":android-framework-hidden-stubs")

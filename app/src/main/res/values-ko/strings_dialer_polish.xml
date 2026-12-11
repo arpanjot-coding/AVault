@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dialer_call_destination">%1$s님에게 %2$s 번호로 전화</string>
+    <string name="dialer_no_contact_match">‘%1$s’와 일치하는 연락처가 없습니다</string>
+    <string name="dialer_clear_search">검색어 지우기</string>
+    <string name="dialer_recent_history_count">통화 기록 · 전체 %2$d건 중 최근 %1$d건</string>
+    <string name="incall_earpiece_short">수화기</string>
+    <string name="incall_headset_short">헤드셋</string>
+    <string name="incall_switch_to_route">%1$s(으)로 전환</string>
+    <string name="incall_select_audio">오디오 출력 선택</string>
+    <string name="incall_only_output">사용 가능한 유일한 오디오 출력</string>
+</resources>

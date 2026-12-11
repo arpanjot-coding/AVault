@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="spam_protection_title">الحماية من المكالمات المزعجة</string>
+    <string name="spam_protection_description">ينبّهك إلى احتمال انتحال رقم المتصل ويحظر الأرقام في قائمتك. يتم الفحص على هاتفك.</string>
+    <string name="spam_role_unavailable">فحص المكالمات غير متاح على هذا الجهاز.</string>
+    <string name="spam_role_required">اختر AVault كتطبيق معرّف المتصل والمكالمات المزعجة لتفعيل الحماية.</string>
+    <string name="spam_blocked_numbers">الأرقام المحظورة</string>
+    <string name="spam_no_blocked_numbers">أضف الأرقام هنا أو من سجل المكالمات. تُطبّق القائمة عند تشغيل الحماية.</string>
+    <string name="spam_invalid_number">أدخل رقم هاتف كاملاً.</string>
+    <string name="spam_block_number">حظر الرقم</string>
+    <string name="spam_unblock">إلغاء الحظر</string>
+    <string name="spam_block_confirm">هل تريد حظر المكالمات من %1$s أثناء تشغيل الحماية؟</string>
+    <string name="spam_blocked_call">محظور</string>
+    <string name="spam_suspicious_caller">قد يكون الرقم منتحلاً</string>
+</resources>

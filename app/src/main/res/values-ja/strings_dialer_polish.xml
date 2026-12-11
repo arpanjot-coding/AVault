@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dialer_call_destination">%1$s（%2$s）に電話</string>
+    <string name="dialer_no_contact_match">「%1$s」に一致する連絡先はありません</string>
+    <string name="dialer_clear_search">検索をクリア</string>
+    <string name="dialer_recent_history_count">通話履歴 · 全%2$d件中、最新%1$d件</string>
+    <string name="incall_earpiece_short">受話口</string>
+    <string name="incall_headset_short">ヘッドセット</string>
+    <string name="incall_switch_to_route">%1$sに切り替え</string>
+    <string name="incall_select_audio">音声出力先を選択</string>
+    <string name="incall_only_output">利用できる音声出力先はこれだけです</string>
+</resources>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="spam_protection_title">Chống cuộc gọi rác</string>
+    <string name="spam_protection_description">Cảnh báo khi số gọi đến có thể bị giả mạo và chặn các số trong danh sách của bạn. Điện thoại tự kiểm tra các cuộc gọi.</string>
+    <string name="spam_role_unavailable">Thiết bị này không hỗ trợ sàng lọc cuộc gọi.</string>
+    <string name="spam_role_required">Chọn AVault làm ứng dụng nhận diện người gọi và cuộc gọi rác để bật tính năng bảo vệ.</string>
+    <string name="spam_blocked_numbers">Số bị chặn</string>
+    <string name="spam_no_blocked_numbers">Thêm số ở đây hoặc từ cuộc gọi gần đây. Danh sách có hiệu lực khi tính năng bảo vệ đang bật.</string>
+    <string name="spam_invalid_number">Nhập đầy đủ số điện thoại.</string>
+    <string name="spam_block_number">Chặn số</string>
+    <string name="spam_unblock">Bỏ chặn</string>
+    <string name="spam_block_confirm">Chặn cuộc gọi từ %1$s khi tính năng bảo vệ đang bật?</string>
+    <string name="spam_blocked_call">Đã chặn</string>
+    <string name="spam_suspicious_caller">Số điện thoại có thể bị giả mạo</string>
+</resources>

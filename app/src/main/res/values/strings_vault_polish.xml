@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vault_review_cleanup">Review cleanup</string>
+    <string name="vault_none_eligible">No recordings are eligible for cleanup.</string>
+    <string name="vault_cleanup_cutoff">This permanently removes the unbookmarked recordings made before %1$s. Bookmarked recordings are kept.</string>
+    <plurals name="vault_cleanup_confirm">
+        <item quantity="one">Delete %1$d recording</item>
+        <item quantity="other">Delete %1$d recordings</item>
+    </plurals>
+    <string name="vault_cleanup_skipped">%1$d of %2$d deleted. Some recordings changed or were unavailable.</string>
+    <string name="vault_encrypt_new">Encrypt new recordings</string>
+    <string name="vault_encrypt_scope">Protect future recordings with AES-256. Use the option below to encrypt earlier recordings.</string>
+    <string name="vault_encrypt_previous">Encrypt existing recordings</string>
+    <string name="vault_helper_connected">AVault Helper connected</string>
+    <string name="vault_helper_checking">Checking AVault Helper…</string>
+    <string name="vault_helper_untrusted">Check your Helper installation</string>
+    <string name="vault_empty_description">Your recordings will appear here after a call.</string>
+    <string name="vault_details">Recording details</string>
+    <string name="vault_check_audio">Check audio</string>
+    <string name="vault_no_audio">No audio</string>
+    <string name="vault_playback_speed">Playback speed, %1$s</string>
+    <string name="vault_screening_on">Call screening is on.</string>
+    <string name="vault_screening_off">Call screening is off. Turn on spam protection to block these numbers.</string>
+    <string name="vault_pin_retry">You can try your PIN again.</string>
+    <string name="vault_pin_wait">Too many attempts. PIN entry is temporarily locked.</string>
+    <string name="vault_filter_recordings">Filter recordings</string>
+</resources>

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_helper_app_call_detection_off">Tính năng phát hiện cuộc gọi qua ứng dụng đang tắt trong AVault Helper.</string>
+    <string name="recording_background_start_title">Bắt đầu ghi âm cuộc gọi này</string>
+    <string name="recording_background_start_body">Android đã chặn tính năng tự động bắt đầu ghi âm. Nhấn để ghi âm cuộc gọi này.</string>
+    <string name="recording_start_denied">Android đã chặn quyền truy cập micrô cho cuộc gọi này.</string>
+    <string name="recent_more_options">Tuỳ chọn khác</string>
+    <string name="dialer_recents_load_failed">Không thể tải lịch sử cuộc gọi</string>
+    <string name="dialer_recents_no_search_matches">Không có cuộc gọi nào khớp</string>
+    <string name="contact_details_load_failed">Không thể tải thông tin liên hệ</string>
+    <string name="incall_audio_output">Âm thanh</string>
+    <string name="incall_earpiece">Loa trong</string>
+    <string name="incall_wired_headset">Tai nghe có dây</string>
+    <string name="incall_recording_active">Đang ghi âm</string>
+    <string name="incall_recording_paused">Đã tạm dừng ghi âm</string>
+    <string name="incall_hide_keypad">Ẩn bàn phím</string>
+    <string name="incall_start">Bắt đầu</string>
+    <string name="incall_unknown_direction">Cuộc gọi qua ứng dụng</string>
+    <string name="incall_app_record_prompt">Ghi âm cuộc gọi này trên %1$s</string>
+    <string name="incall_app_record_prompt_body">Nhấn khi cuộc gọi đã kết nối.</string>
+    <string name="recents_filter_calls">Lọc cuộc gọi</string>
+    <string name="recents_filter_all">Tất cả cuộc gọi</string>
+    <string name="recents_filter_app_calls">Cuộc gọi qua ứng dụng</string>
+    <string name="recents_no_calls_for_filter">Không có cuộc gọi nào khớp với bộ lọc này</string>
+    <string name="recents_call_details_expanded">Đã mở rộng</string>
+    <string name="recents_call_details_collapsed">Đã thu gọn</string>
+    <string name="recents_call_details_show">Hiện chi tiết cuộc gọi</string>
+    <string name="recents_call_details_hide">Ẩn chi tiết cuộc gọi</string>
+    <string name="recents_call_options">Tuỳ chọn cuộc gọi</string>
+    <string name="recents_remove_call_title">Xoá cuộc gọi này khỏi mục Gần đây?</string>
+    <string name="recents_remove_call_body">Mọi bản ghi âm của cuộc gọi này vẫn sẽ được lưu trong Két sắt.</string>
+</resources>

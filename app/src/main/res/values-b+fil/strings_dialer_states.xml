@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_helper_app_call_detection_off">Naka-off ang pagtukoy ng mga tawag sa app sa AVault Helper.</string>
+    <string name="recording_background_start_title">Simulang i-record ang tawag na ito</string>
+    <string name="recording_background_start_body">Hinarang ng Android ang awtomatikong pag-record. I-tap para i-record ang tawag na ito.</string>
+    <string name="recording_start_denied">Hinarang ng Android ang paggamit ng mikropono sa tawag na ito.</string>
+    <string name="recent_more_options">Higit pang opsyon</string>
+    <string name="dialer_recents_load_failed">Hindi ma-load ang kasaysayan ng mga tawag</string>
+    <string name="dialer_recents_no_search_matches">Walang tumutugmang tawag</string>
+    <string name="contact_details_load_failed">Hindi ma-load ang mga detalye ng contact</string>
+    <string name="incall_audio_output">Audio</string>
+    <string name="incall_earpiece">Earpiece ng telepono</string>
+    <string name="incall_wired_headset">Headset na may kable</string>
+    <string name="incall_recording_active">Nagre-record</string>
+    <string name="incall_recording_paused">Naka-pause ang pag-record</string>
+    <string name="incall_hide_keypad">Itago ang teklado</string>
+    <string name="incall_start">Simulan</string>
+    <string name="incall_unknown_direction">Tawag sa app</string>
+    <string name="incall_app_record_prompt">I-record ang tawag na ito sa %1$s</string>
+    <string name="incall_app_record_prompt_body">I-tap kapag nakakonekta na ang tawag.</string>
+    <string name="recents_filter_calls">I-filter ang mga tawag</string>
+    <string name="recents_filter_all">Lahat ng tawag</string>
+    <string name="recents_filter_app_calls">Mga tawag sa app</string>
+    <string name="recents_no_calls_for_filter">Walang tawag na tumutugma sa filter na ito</string>
+    <string name="recents_call_details_expanded">Naka-expand</string>
+    <string name="recents_call_details_collapsed">Naka-collapse</string>
+    <string name="recents_call_details_show">Ipakita ang mga detalye ng tawag</string>
+    <string name="recents_call_details_hide">Itago ang mga detalye ng tawag</string>
+    <string name="recents_call_options">Mga opsyon sa tawag</string>
+    <string name="recents_remove_call_title">Alisin ang tawag sa Kamakailan?</string>
+    <string name="recents_remove_call_body">Mananatili sa Kaban ang anumang rekording na nauugnay sa tawag na ito.</string>
+</resources>

@@ -1,0 +1,4 @@
+<resources>
+    <string name="contact_edit_stale">Thông tin liên hệ này đã thay đổi. Hãy sao chép nội dung bạn đã sửa, rồi đóng và mở lại liên hệ.</string>
+    <string name="contact_edit_account">Hãy chỉnh sửa liên hệ này trong ứng dụng Danh bạ của điện thoại để chọn đúng tài khoản.</string>
+</resources>

@@ -18,14 +18,16 @@ AVault is an open-source, privacy-first call management and encrypted vault appl
    - All sensitive audio must remain encrypted at rest using AES-256-GCM via the Android KeyStore.
    - Any transient decrypted data must be cleared immediately when no longer in use.
 4. **Testing:**
-   - Verify all changes on physical devices or Android emulators (API 31+).
-   - Ensure `./gradlew assembleDebug` builds without errors or warnings.
+   - Test relevant changes on a phone or emulator running Android 11 (API 30) or later. Include the Android version in your test notes. For notification-based app call detection, use Android 14 (API 34) or later.
+   - Build both development APKs with `./gradlew :app:assembleDebug :helper:assembleDebug`. Use a test device or emulator so the development signing keys do not conflict with installed release builds.
+   - Run `./gradlew :app:testDebugUnitTest :helper:testDebugUnitTest :core-common:testDebugUnitTest`. For changes to pairing or recording, also test both apps together and confirm the result in Vault.
 
 ---
 
 ## Reporting Issues
 
-- When reporting bugs, please provide device model, Android version, steps to reproduce, and any relevant logcat output from AVault's diagnostic export.
+- Include your device model, Android version, AVault and Helper versions if installed, steps to reproduce, the expected result and what happened.
+- Share only the relevant, redacted lines from diagnostic logs. Remove names, phone numbers, account and device identifiers, file paths, pairing codes, setup commands and credentials. Never attach private recordings or unredacted screenshots.
 - For security-sensitive vulnerability reports, please refer to our [Security Policy](SECURITY.md).
 
 ---

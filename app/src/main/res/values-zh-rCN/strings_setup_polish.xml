@@ -1,0 +1,11 @@
+<resources>
+    <string name="setup_access_intro">选择要启用的功能。不录音也能打电话，之后可在设置中允许使用麦克风。</string>
+    <string name="setup_continue_without_recording">不录音，继续</string>
+    <string name="setup_mic_needed">请允许使用麦克风以便录制通话。</string>
+    <string name="setup_open_settings">打开设置</string>
+    <string name="setup_done">完成</string>
+    <string name="setup_accept_continue">同意并继续</string>
+    <string name="setup_storage_notice">录音保存在本机的保险库中。导出或分享的副本位于保险库之外。</string>
+    <string name="setup_storage_title">本机存储</string>
+    <string name="setup_welcome_body">在一处管理通话、联系人和录音。</string>
+</resources>

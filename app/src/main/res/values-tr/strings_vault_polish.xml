@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vault_review_cleanup">Temizliği gözden geçir</string>
+    <string name="vault_none_eligible">Silme ölçütlerini karşılayan kayıt yok.</string>
+    <string name="vault_cleanup_cutoff">%1$s öncesinde oluşturulan ve yer işareti eklenmemiş kayıtlar kalıcı olarak silinir. Yer işaretli kayıtlar korunur.</string>
+    <plurals name="vault_cleanup_confirm">
+        <item quantity="one">%1$d kaydı sil</item>
+        <item quantity="other">%1$d kaydı sil</item>
+    </plurals>
+    <string name="vault_cleanup_skipped">%2$d kayıttan %1$d tanesi silindi. Bazı kayıtlar değişmişti veya kullanılamıyordu.</string>
+    <string name="vault_encrypt_new">Yeni kayıtları şifrele</string>
+    <string name="vault_encrypt_scope">Yeni kayıtları AES-256 ile koruyun. Eski kayıtları şifrelemek için aşağıdaki seçeneği kullanın.</string>
+    <string name="vault_encrypt_previous">Mevcut kayıtları şifrele</string>
+    <string name="vault_helper_connected">AVault Helper bağlı</string>
+    <string name="vault_helper_checking">AVault Helper kontrol ediliyor…</string>
+    <string name="vault_helper_untrusted">AVault Helper kurulumunu kontrol edin</string>
+    <string name="vault_empty_description">Görüşme sona erdiğinde kayıtlarınız burada görünür.</string>
+    <string name="vault_details">Kayıt ayrıntıları</string>
+    <string name="vault_check_audio">Sesi kontrol et</string>
+    <string name="vault_no_audio">Ses yok</string>
+    <string name="vault_playback_speed">Oynatma hızı, %1$s</string>
+    <string name="vault_screening_on">Arama filtreleme açık.</string>
+    <string name="vault_screening_off">Arama filtreleme kapalı. Bu numaraları engellemek için spam korumasını açın.</string>
+    <string name="vault_pin_retry">PIN’inizi yeniden girebilirsiniz.</string>
+    <string name="vault_pin_wait">Çok fazla deneme yapıldı. PIN girişi geçici olarak kilitlendi.</string>
+    <string name="vault_filter_recordings">Kayıtları filtrele</string>
+</resources>

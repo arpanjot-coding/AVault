@@ -20,21 +20,20 @@
 # hide the original source file name.
 #-renamesourcefileattribute SourceFile
 
-# Prevent code obfuscation to keep the original class, method, and field names.
--dontobfuscate
-
-# Keep the original class and method names for debugging on release builds.
+# Keep source and line information for retracing release stack traces.
 -keepattributes LineNumberTable
 -keepattributes SourceFile
 -keepattributes Signature, InnerClasses, EnclosingMethod
 
-# Strip all Log.v calls
+# Strip all Log.v and Log.d calls
 -assumenosideeffects class android.util.Log {
   v(...);
+  d(...);
 }
 
-# Also strip your our custom AppLogger verbose calls
--assumenosideeffects class com.kitsumed.shizucallrecorder.utils.AppLogger {
+# Strip AppLogger verbose and debug calls in release builds
+-assumenosideeffects class io.avault.dialer.utils.AppLogger {
   v(...);
-  java.lang.String getCallerTag(); # Needed because this is used as a parameter the v() method above
+  d(...);
+  java.lang.String getCallerTag();
 }

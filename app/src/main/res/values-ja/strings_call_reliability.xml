@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="audio_check_silent">この録音は無音のようです。</string>
+    <string name="audio_check_sample">確認した範囲では音声がありません。再生してご確認ください。</string>
+    <string name="audio_check_unverified">音声を確認できませんでした。再生してご確認ください。</string>
+    <string name="audio_check_empty">この通話の音声は保存されませんでした。</string>
+    <string name="call_select_account">この通話に使う SIM を選択</string>
+    <string name="call_account_number">SIM %1$d</string>
+    <string name="call_record_single">録音できるのは通話が1件だけのときです。</string>
+</resources>

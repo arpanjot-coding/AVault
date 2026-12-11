@@ -1,0 +1,11 @@
+<resources>
+    <string name="setup_access_intro">قابلیت‌های دلخواهتان را انتخاب کنید. بدون ضبط هم می‌توانید تماس بگیرید. بعداً می‌توانید در تنظیمات اجازهٔ دسترسی به میکروفون را بدهید.</string>
+    <string name="setup_continue_without_recording">ادامه بدون ضبط</string>
+    <string name="setup_mic_needed">برای ضبط تماس‌ها، اجازهٔ دسترسی به میکروفون را بدهید.</string>
+    <string name="setup_open_settings">باز کردن تنظیمات</string>
+    <string name="setup_done">تمام</string>
+    <string name="setup_accept_continue">موافقم، ادامه می‌دهم</string>
+    <string name="setup_storage_notice">ضبط‌ها در گاوصندوق همین دستگاه می‌مانند. نسخه‌هایی که صادر می‌کنید یا به اشتراک می‌گذارید، خارج از گاوصندوق هستند.</string>
+    <string name="setup_storage_title">در این دستگاه</string>
+    <string name="setup_welcome_body">تماس‌ها، مخاطبان و ضبط‌هایتان را یک‌جا مدیریت کنید.</string>
+</resources>

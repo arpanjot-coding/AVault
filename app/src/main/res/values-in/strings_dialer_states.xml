@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_helper_app_call_detection_off">Deteksi panggilan aplikasi dinonaktifkan di AVault Helper.</string>
+    <string name="recording_background_start_title">Mulai merekam panggilan ini</string>
+    <string name="recording_background_start_body">Android memblokir perekaman otomatis. Ketuk untuk merekam panggilan ini.</string>
+    <string name="recording_start_denied">Android memblokir akses mikrofon untuk panggilan ini.</string>
+    <string name="recent_more_options">Opsi lainnya</string>
+    <string name="dialer_recents_load_failed">Gagal memuat riwayat panggilan</string>
+    <string name="dialer_recents_no_search_matches">Tidak ada panggilan yang cocok</string>
+    <string name="contact_details_load_failed">Gagal memuat detail kontak</string>
+    <string name="incall_audio_output">Audio</string>
+    <string name="incall_earpiece">Earpiece ponsel</string>
+    <string name="incall_wired_headset">Headset berkabel</string>
+    <string name="incall_recording_active">Sedang merekam</string>
+    <string name="incall_recording_paused">Perekaman dijeda</string>
+    <string name="incall_hide_keypad">Sembunyikan papan tombol</string>
+    <string name="incall_start">Mulai</string>
+    <string name="incall_unknown_direction">Panggilan aplikasi</string>
+    <string name="incall_app_record_prompt">Rekam panggilan %1$s ini</string>
+    <string name="incall_app_record_prompt_body">Ketuk setelah panggilan tersambung.</string>
+    <string name="recents_filter_calls">Filter panggilan</string>
+    <string name="recents_filter_all">Semua panggilan</string>
+    <string name="recents_filter_app_calls">Panggilan aplikasi</string>
+    <string name="recents_no_calls_for_filter">Tidak ada panggilan yang sesuai dengan filter ini</string>
+    <string name="recents_call_details_expanded">Diperluas</string>
+    <string name="recents_call_details_collapsed">Diciutkan</string>
+    <string name="recents_call_details_show">Tampilkan detail panggilan</string>
+    <string name="recents_call_details_hide">Sembunyikan detail panggilan</string>
+    <string name="recents_call_options">Opsi panggilan</string>
+    <string name="recents_remove_call_title">Hapus panggilan dari Terbaru?</string>
+    <string name="recents_remove_call_body">Rekaman yang terkait dengan panggilan ini tetap tersimpan di Brankas.</string>
+</resources>

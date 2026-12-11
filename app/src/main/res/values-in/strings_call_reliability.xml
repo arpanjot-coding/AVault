@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="audio_check_silent">Rekaman ini sepertinya tidak bersuara.</string>
+    <string name="audio_check_sample">Tidak ada suara pada bagian yang diperiksa. Putar untuk memeriksa.</string>
+    <string name="audio_check_unverified">Audio tidak dapat diperiksa. Putar rekamannya.</string>
+    <string name="audio_check_empty">Tidak ada audio yang tersimpan untuk panggilan ini.</string>
+    <string name="call_select_account">Pilih SIM untuk panggilan ini</string>
+    <string name="call_account_number">SIM %1$d</string>
+    <string name="call_record_single">Perekaman memerlukan satu panggilan aktif saja.</string>
+</resources>

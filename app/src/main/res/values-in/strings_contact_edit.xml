@@ -1,0 +1,4 @@
+<resources>
+    <string name="contact_edit_stale">Kontak ini telah berubah. Salin perubahan Anda, lalu tutup dan buka kembali kontak ini.</string>
+    <string name="contact_edit_account">Edit kontak ini di aplikasi Kontak ponsel Anda untuk memilih akun yang tepat.</string>
+</resources>

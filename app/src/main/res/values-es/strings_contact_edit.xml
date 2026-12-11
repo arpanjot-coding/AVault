@@ -1,0 +1,4 @@
+<resources>
+    <string name="contact_edit_stale">Este contacto ha cambiado. Copia tus cambios y vuelve a abrir el contacto.</string>
+    <string name="contact_edit_account">Edita este contacto en la aplicación Contactos del teléfono para elegir la cuenta correcta.</string>
+</resources>

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vault_review_cleanup">삭제 대상 확인</string>
+    <string name="vault_none_eligible">정리할 수 있는 녹음이 없습니다.</string>
+    <string name="vault_cleanup_cutoff">%1$s 이전에 만든 녹음 중 북마크가 없는 녹음을 영구 삭제합니다. 북마크한 녹음은 보관됩니다.</string>
+    <plurals name="vault_cleanup_confirm">
+        <item quantity="other">녹음 %1$d개 삭제</item>
+    </plurals>
+    <string name="vault_cleanup_skipped">%2$d개 중 %1$d개를 삭제했습니다. 일부 녹음은 변경되었거나 사용할 수 없습니다.</string>
+    <string name="vault_encrypt_new">새 녹음 암호화</string>
+    <string name="vault_encrypt_scope">앞으로 저장할 녹음을 AES-256으로 보호합니다. 이전 녹음을 암호화하려면 아래 옵션을 사용하세요.</string>
+    <string name="vault_encrypt_previous">기존 녹음 암호화</string>
+    <string name="vault_helper_connected">AVault Helper 연결됨</string>
+    <string name="vault_helper_checking">AVault Helper 확인 중…</string>
+    <string name="vault_helper_untrusted">AVault Helper 설치 상태를 확인하세요</string>
+    <string name="vault_empty_description">통화가 끝나면 여기에 녹음이 표시됩니다.</string>
+    <string name="vault_details">녹음 상세 정보</string>
+    <string name="vault_check_audio">오디오 확인</string>
+    <string name="vault_no_audio">오디오 없음</string>
+    <string name="vault_playback_speed">재생 속도, %1$s</string>
+    <string name="vault_screening_on">통화 필터링이 켜져 있습니다.</string>
+    <string name="vault_screening_off">통화 필터링이 꺼져 있습니다. 이 번호들을 차단하려면 스팸 방지 기능을 켜세요.</string>
+    <string name="vault_pin_retry">이제 PIN을 다시 입력할 수 있습니다.</string>
+    <string name="vault_pin_wait">시도 횟수가 너무 많아 PIN 입력이 일시적으로 잠겼습니다.</string>
+    <string name="vault_filter_recordings">녹음 필터링</string>
+</resources>

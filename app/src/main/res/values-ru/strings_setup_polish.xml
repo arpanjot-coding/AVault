@@ -1,0 +1,11 @@
+<resources>
+    <string name="setup_access_intro">Выберите нужные функции. Звонить можно и без записи. Доступ к микрофону можно разрешить позже в настройках.</string>
+    <string name="setup_continue_without_recording">Продолжить без записи</string>
+    <string name="setup_mic_needed">Чтобы записывать звонки, разрешите доступ к микрофону.</string>
+    <string name="setup_open_settings">Открыть настройки</string>
+    <string name="setup_done">Готово</string>
+    <string name="setup_accept_continue">Принять и продолжить</string>
+    <string name="setup_storage_notice">Записи хранятся в хранилище на этом устройстве. Копии, которые вы экспортируете или отправляете, остаются за пределами хранилища.</string>
+    <string name="setup_storage_title">На этом устройстве</string>
+    <string name="setup_welcome_body">Управляйте звонками, контактами и записями в одном месте.</string>
+</resources>

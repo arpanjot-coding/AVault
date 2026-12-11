@@ -1,0 +1,11 @@
+<resources>
+    <string name="setup_access_intro">Kullanmak istediğiniz özellikleri seçin. Kayıt yapmadan da arama yapabilir, mikrofon erişimine daha sonra Ayarlar’dan izin verebilirsiniz.</string>
+    <string name="setup_continue_without_recording">Kayıt yapmadan devam et</string>
+    <string name="setup_mic_needed">Aramaları kaydetmek için mikrofon erişimine izin verin.</string>
+    <string name="setup_open_settings">Ayarları aç</string>
+    <string name="setup_done">Bitti</string>
+    <string name="setup_accept_continue">Kabul et ve devam et</string>
+    <string name="setup_storage_notice">Kayıtlar bu cihazdaki kasada saklanır. Dışa aktardığınız veya paylaştığınız kopyalar kasanın dışında kalır.</string>
+    <string name="setup_storage_title">Bu cihazda</string>
+    <string name="setup_welcome_body">Aramalarınızı, kişilerinizi ve kayıtlarınızı tek bir yerden yönetin.</string>
+</resources>

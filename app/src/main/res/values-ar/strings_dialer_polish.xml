@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dialer_call_destination">الاتصال بـ %1$s، %2$s</string>
+    <string name="dialer_no_contact_match">لا توجد جهات اتصال تطابق «%1$s»</string>
+    <string name="dialer_clear_search">مسح البحث</string>
+    <string name="dialer_recent_history_count">سجل المكالمات · آخر %1$d من أصل %2$d</string>
+    <string name="incall_earpiece_short">سماعة الهاتف</string>
+    <string name="incall_headset_short">سماعة الرأس</string>
+    <string name="incall_switch_to_route">التبديل إلى %1$s</string>
+    <string name="incall_select_audio">اختيار مخرج الصوت</string>
+    <string name="incall_only_output">مخرج الصوت الوحيد المتاح</string>
+</resources>

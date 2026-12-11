@@ -1,0 +1,4 @@
+<resources>
+    <string name="contact_edit_stale">এই পরিচিতির তথ্য বদলেছে। আপনার পরিবর্তনগুলো কপি করে রাখুন, তারপর পরিচিতিটি বন্ধ করে আবার খুলুন।</string>
+    <string name="contact_edit_account">সঠিক অ্যাকাউন্ট বেছে নিতে ফোনের পরিচিতি অ্যাপে এই পরিচিতি সম্পাদনা করুন।</string>
+</resources>

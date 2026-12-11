@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vault_review_cleanup">Xem lại trước khi xoá</string>
+    <string name="vault_none_eligible">Không có bản ghi nào đủ điều kiện để xoá.</string>
+    <string name="vault_cleanup_cutoff">Các bản ghi chưa được đánh dấu và được tạo trước %1$s sẽ bị xoá vĩnh viễn. Các bản ghi đã đánh dấu sẽ được giữ lại.</string>
+    <plurals name="vault_cleanup_confirm">
+        <item quantity="other">Xoá %1$d bản ghi</item>
+    </plurals>
+    <string name="vault_cleanup_skipped">Đã xoá %1$d trong số %2$d bản ghi. Một số bản ghi đã thay đổi hoặc không còn truy cập được.</string>
+    <string name="vault_encrypt_new">Mã hoá bản ghi mới</string>
+    <string name="vault_encrypt_scope">Bảo vệ các bản ghi mới bằng AES-256. Để mã hoá các bản ghi trước đây, hãy dùng tuỳ chọn bên dưới.</string>
+    <string name="vault_encrypt_previous">Mã hoá bản ghi hiện có</string>
+    <string name="vault_helper_connected">Đã kết nối với AVault Helper</string>
+    <string name="vault_helper_checking">Đang kiểm tra AVault Helper…</string>
+    <string name="vault_helper_untrusted">Kiểm tra bản cài đặt AVault Helper</string>
+    <string name="vault_empty_description">Các bản ghi sẽ xuất hiện tại đây sau khi cuộc gọi kết thúc.</string>
+    <string name="vault_details">Chi tiết bản ghi</string>
+    <string name="vault_check_audio">Kiểm tra âm thanh</string>
+    <string name="vault_no_audio">Không có âm thanh</string>
+    <string name="vault_playback_speed">Tốc độ phát, %1$s</string>
+    <string name="vault_screening_on">Tính năng lọc cuộc gọi đang bật.</string>
+    <string name="vault_screening_off">Tính năng lọc cuộc gọi đang tắt. Hãy bật tính năng chống cuộc gọi rác để chặn các số này.</string>
+    <string name="vault_pin_retry">Bạn có thể nhập lại mã PIN.</string>
+    <string name="vault_pin_wait">Bạn đã thử quá nhiều lần. Tính năng nhập mã PIN tạm thời bị khoá.</string>
+    <string name="vault_filter_recordings">Lọc bản ghi âm</string>
+</resources>

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_helper_app_call_detection_off">ปิดการตรวจจับการโทรผ่านแอปไว้ใน AVault Helper</string>
+    <string name="recording_background_start_title">เริ่มบันทึกเสียงสายนี้</string>
+    <string name="recording_background_start_body">Android บล็อกการเริ่มบันทึกเสียงอัตโนมัติ แตะเพื่อบันทึกเสียงสายนี้</string>
+    <string name="recording_start_denied">Android บล็อกการเข้าถึงไมโครโฟนสำหรับสายนี้</string>
+    <string name="recent_more_options">ตัวเลือกเพิ่มเติม</string>
+    <string name="dialer_recents_load_failed">โหลดประวัติการโทรไม่ได้</string>
+    <string name="dialer_recents_no_search_matches">ไม่พบสายที่ตรงกัน</string>
+    <string name="contact_details_load_failed">โหลดรายละเอียดรายชื่อไม่ได้</string>
+    <string name="incall_audio_output">เสียง</string>
+    <string name="incall_earpiece">หูฟังโทรศัพท์</string>
+    <string name="incall_wired_headset">ชุดหูฟังแบบมีสาย</string>
+    <string name="incall_recording_active">กำลังบันทึกเสียง</string>
+    <string name="incall_recording_paused">หยุดบันทึกเสียงชั่วคราว</string>
+    <string name="incall_hide_keypad">ซ่อนแป้นกด</string>
+    <string name="incall_start">เริ่ม</string>
+    <string name="incall_unknown_direction">การโทรผ่านแอป</string>
+    <string name="incall_app_record_prompt">บันทึกเสียงสายนี้ใน %1$s</string>
+    <string name="incall_app_record_prompt_body">แตะเมื่อเชื่อมต่อสายแล้ว</string>
+    <string name="recents_filter_calls">กรองการโทร</string>
+    <string name="recents_filter_all">ทุกสาย</string>
+    <string name="recents_filter_app_calls">การโทรผ่านแอป</string>
+    <string name="recents_no_calls_for_filter">ไม่พบสายที่ตรงกับตัวกรองนี้</string>
+    <string name="recents_call_details_expanded">ขยายแล้ว</string>
+    <string name="recents_call_details_collapsed">ยุบแล้ว</string>
+    <string name="recents_call_details_show">แสดงรายละเอียดการโทร</string>
+    <string name="recents_call_details_hide">ซ่อนรายละเอียดการโทร</string>
+    <string name="recents_call_options">ตัวเลือกการโทร</string>
+    <string name="recents_remove_call_title">นำสายนี้ออกจากรายการล่าสุดไหม</string>
+    <string name="recents_remove_call_body">ไฟล์บันทึกเสียงของสายนี้จะยังอยู่ในห้องนิรภัย</string>
+</resources>

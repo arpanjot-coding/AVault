@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="audio_check_silent">Cet enregistrement semble silencieux.</string>
+    <string name="audio_check_sample">Aucun son détecté dans la partie analysée. Écoutez pour vérifier.</string>
+    <string name="audio_check_unverified">Impossible de vérifier le son. Écoutez l’enregistrement.</string>
+    <string name="audio_check_empty">Aucun son enregistré pour cet appel.</string>
+    <string name="call_select_account">Choisissez une carte SIM pour cet appel</string>
+    <string name="call_account_number">SIM %1$d</string>
+    <string name="call_record_single">Un seul appel doit être actif pour enregistrer.</string>
+</resources>

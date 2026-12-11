@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="spam_protection_title">迷惑電話対策</string>
+    <string name="spam_protection_description">発信者番号が偽装されている可能性をお知らせし、リストに登録した番号をブロックします。確認は端末上で行われます。</string>
+    <string name="spam_role_unavailable">この端末では通話のスクリーニングを利用できません。</string>
+    <string name="spam_role_required">対策を有効にするには、発信者番号と迷惑電話対策のアプリとして AVault を選択してください。</string>
+    <string name="spam_blocked_numbers">ブロックした番号</string>
+    <string name="spam_no_blocked_numbers">ここから、または通話履歴から番号を追加できます。対策が有効な間、このリストが適用されます。</string>
+    <string name="spam_invalid_number">電話番号をすべて入力してください。</string>
+    <string name="spam_block_number">番号をブロック</string>
+    <string name="spam_unblock">ブロックを解除</string>
+    <string name="spam_block_confirm">対策が有効な間、%1$s からの着信をブロックしますか？</string>
+    <string name="spam_blocked_call">ブロック済み</string>
+    <string name="spam_suspicious_caller">偽装された番号の可能性</string>
+</resources>

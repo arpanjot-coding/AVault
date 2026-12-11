@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="audio_check_silent">这段录音似乎没有声音。</string>
+    <string name="audio_check_sample">已检查的片段中没有声音，请播放确认。</string>
+    <string name="audio_check_unverified">未能检查音频，请播放确认。</string>
+    <string name="audio_check_empty">此通话未保存任何音频。</string>
+    <string name="call_select_account">选择本次通话使用的 SIM 卡</string>
+    <string name="call_account_number">SIM 卡 %1$d</string>
+    <string name="call_record_single">仅在只有一个通话时可以录音。</string>
+</resources>

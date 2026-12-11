@@ -1,0 +1,4 @@
+<resources>
+    <string name="contact_edit_stale">Nagbago ang contact na ito. Kopyahin ang mga binago mo, pagkatapos ay isara at buksan ulit ang contact.</string>
+    <string name="contact_edit_account">I-edit ang contact sa Contacts app ng telepono mo para mapili ang tamang account.</string>
+</resources>

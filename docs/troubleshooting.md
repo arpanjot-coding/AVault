@@ -1,48 +1,22 @@
-[Back to Support Documentation](./SUPPORT.md)
-# AVault Troubleshooting Guide
+# Troubleshooting AVault and Helper
 
-This guide addresses common questions and troubleshooting steps for **AVault**.
+[Setup guide](SETUP.md) · [Recording options](configuration.md) · [Get support](SUPPORT.md)
 
----
+## Helper is installed but disconnected
 
-## 1. Battery Optimization & Background Execution
+1. Open both apps after an update or restart. Check whether Helper is running. If offered, tap **Start Helper**.
+2. Check that the two APKs come from the [same HumNod release](https://www.humnod.com/products/avault#downloads). Google Play and direct builds may have different signing certificates.
+3. For wireless setup, use a trusted Wi-Fi network. Keep Android’s pairing-code screen open while entering the six digits in the Helper notification. Request a new code if it expires.
+4. For USB setup, approve only your own computer and use a fresh command from Helper. Commands are single-use and expire after 15 minutes. Never post the command or pairing code.
 
-If AVault is stopped or killed when a call begins:
-- Ensure the app is excluded from Android battery optimization (**Unrestricted** battery mode).
-- On aggressive OEM battery managers (e.g. Samsung, Xiaomi, OnePlus), verify that AVault is exempt from automatic app sleep or process termination. Consult [dontkillmyapp.com](https://dontkillmyapp.com) for device-specific background guidelines.
+## A call is missing
 
----
+- **Mobile call.** Check the default Phone app, the recording preference for that call direction and any caller filters. In manual mode, recording starts only when you tap **Start**.
+- **App call.** Check Helper’s connection and [the app-call settings](SETUP.md#calls-in-other-apps). On Android 14 or later, also check notification access in Helper. Look in the Vault and clear any active search or filter. Calls in other apps do not create phone history entries in AVault.
+- **Silent or one-sided audio.** A detected call does not guarantee access to the audio. Test with consent on the same phone, calling app and audio route. If the problem persists, include those details in your report.
 
-## 2. Audio Capture & Route Troubleshooting
+## An APK will not install or a recording will not play
 
-### Only one side of the call is recorded
-- **Cellular / VoLTE calls:** Ensure the audio source is configured to **Voice call** or **Unprocessed** in Settings.
-- **VoIP / Wi-Fi Calling (WhatsApp, Telegram, etc.):** On Android 14+, enable **Allow capture via the Playback API** under Audio configuration.
-- **Stereo Channel Splitting:** Enable **Split Uplink/Downlink audio** in Settings to separate local and remote audio onto discrete left/right audio channels.
+Keep the existing installation and its data. Android can reject an update with a different signature or a lower version code. Return to the original installation source. Clearing storage or uninstalling can destroy the keys for encrypted files. Export important recordings while the original installation still works.
 
----
-
-## 3. Storage & Auto-Cleanup Management
-
-### How to ensure critical conversations are never deleted
-- Enable **Auto-delete old conversations** in Settings.
-- Open the **Calls** dashboard and tap the bookmark icon on any conversation you wish to preserve.
-- Bookmarked conversations show a highlighted gold bookmark and are strictly exempt from automatic purge cycles.
-- You can filter and view your preserved conversations anytime by tapping the **Saved** filter chip at the top of the Calls list.
-
----
-
-## 4. Security & Cryptographic Vault
-
-### How files are secured on disk
-- All recordings are encrypted using AES-256-GCM via the Android hardware KeyStore before being saved with `.vault` extensions.
-- Even if the device filesystem is accessed via USB or file explorers, audio data cannot be read without the hardware-isolated master key.
-- Decryption occurs in ephemeral private memory only during active playback and is erased immediately when playback ends or the app is closed.
-
----
-
-## 5. Diagnostic Export
-
-If you encounter unexpected issues, you can generate a diagnostic report:
-- Go to **Settings > Debug & Diagnostics**.
-- Tap **Export Diagnostic Logs** to save an encrypted/redacted diagnostic bundle for review.
+If a problem persists, [report it with redacted details](SUPPORT.md).

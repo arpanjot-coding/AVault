@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="review_title">ชอบ AVault ไหม</string>
+    <string name="review_message">เลือก “เขียนรีวิว” เพื่อเปิด Play Store และให้คะแนน AVault หากเลือก “รีวิวภายหลัง” เราจะถามอีกครั้งในสัปดาห์หน้า</string>
+    <string name="review_open">เขียนรีวิว</string>
+    <string name="review_later">รีวิวภายหลัง</string>
+    <string name="review_settings">ให้คะแนน AVault บน Google Play</string>
+</resources>

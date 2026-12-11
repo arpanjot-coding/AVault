@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vault_review_cleanup">مراجعة التنظيف</string>
+    <string name="vault_none_eligible">لا توجد تسجيلات تستوفي شروط الحذف.</string>
+    <string name="vault_cleanup_cutoff">ستُحذف نهائيًا التسجيلات التي أُنشئت قبل %1$s ولا تحمل إشارة مرجعية. ستُحفظ التسجيلات التي تحمل إشارة مرجعية.</string>
+    <plurals name="vault_cleanup_confirm">
+        <item quantity="zero">حذف %1$d تسجيل</item>
+        <item quantity="one">حذف تسجيل واحد (%1$d)</item>
+        <item quantity="two">حذف تسجيلين (%1$d)</item>
+        <item quantity="few">حذف %1$d تسجيلات</item>
+        <item quantity="many">حذف %1$d تسجيلًا</item>
+        <item quantity="other">حذف %1$d تسجيل</item>
+    </plurals>
+    <string name="vault_cleanup_skipped">حُذف %1$d من أصل %2$d. تغيّرت بعض التسجيلات أو تعذّر الوصول إليها.</string>
+    <string name="vault_encrypt_new">تشفير التسجيلات الجديدة</string>
+    <string name="vault_encrypt_scope">احمِ التسجيلات الجديدة باستخدام AES-256. لتشفير التسجيلات السابقة، استخدم الخيار أدناه.</string>
+    <string name="vault_encrypt_previous">تشفير التسجيلات الحالية</string>
+    <string name="vault_helper_connected">تم الاتصال بتطبيق AVault Helper</string>
+    <string name="vault_helper_checking">جارٍ التحقق من AVault Helper…</string>
+    <string name="vault_helper_untrusted">تحقق من تثبيت AVault Helper</string>
+    <string name="vault_empty_description">ستظهر تسجيلاتك هنا بعد انتهاء المكالمة.</string>
+    <string name="vault_details">تفاصيل التسجيل</string>
+    <string name="vault_check_audio">تحقّق من الصوت</string>
+    <string name="vault_no_audio">لا يوجد صوت</string>
+    <string name="vault_playback_speed">سرعة التشغيل، %1$s</string>
+    <string name="vault_screening_on">فلترة المكالمات مفعّلة.</string>
+    <string name="vault_screening_off">فلترة المكالمات متوقفة. فعّل الحماية من المكالمات المزعجة لحظر هذه الأرقام.</string>
+    <string name="vault_pin_retry">يمكنك الآن إدخال رمز PIN مرة أخرى.</string>
+    <string name="vault_pin_wait">تجاوزت عدد المحاولات المسموح به. تم حظر إدخال رمز PIN مؤقتًا.</string>
+    <string name="vault_filter_recordings">تصفية التسجيلات</string>
+</resources>

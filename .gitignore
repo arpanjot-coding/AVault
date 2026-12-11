@@ -35,3 +35,17 @@ render.experimental.xml
 
 # Idk but I don't want to commit theses
 .kotlin/sessions/*
+
+# --- autonomous-developer: ephemeral / local (do not commit) ---
+node_modules/
+.env
+.env.*
+.project_id
+.github_repo
+tmp/
+temp/
+/screenshots/
+/qa-*.png
+docs/test-runs/
+docs/plans/
+*.local.json

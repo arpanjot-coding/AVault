@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="review_title">هل يعجبك AVault؟</string>
+    <string name="review_message">اضغط على «تقييم» لفتح متجر Google Play وتقييم AVault. إذا اخترت «التقييم لاحقًا»، فسنسألك مرة أخرى الأسبوع المقبل.</string>
+    <string name="review_open">تقييم</string>
+    <string name="review_later">التقييم لاحقًا</string>
+    <string name="review_settings">تقييم AVault على Google Play</string>
+</resources>

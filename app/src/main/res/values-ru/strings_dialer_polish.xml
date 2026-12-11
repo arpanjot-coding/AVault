@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dialer_call_destination">Позвонить абоненту %1$s по номеру %2$s</string>
+    <string name="dialer_no_contact_match">По запросу «%1$s» контактов не найдено</string>
+    <string name="dialer_clear_search">Очистить поиск</string>
+    <string name="dialer_recent_history_count">Журнал вызовов · Последние %1$d из %2$d</string>
+    <string name="incall_earpiece_short">Телефон</string>
+    <string name="incall_headset_short">Гарнитура</string>
+    <string name="incall_switch_to_route">Переключить на %1$s</string>
+    <string name="incall_select_audio">Выбрать аудиовыход</string>
+    <string name="incall_only_output">Единственный доступный аудиовыход</string>
+</resources>

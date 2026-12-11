@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="spam_protection_title">Protection antispam</string>
+    <string name="spam_protection_description">Signale les numéros potentiellement usurpés et bloque ceux de votre liste. La vérification se fait sur votre téléphone.</string>
+    <string name="spam_role_unavailable">Le filtrage des appels est indisponible sur cet appareil.</string>
+    <string name="spam_role_required">Choisissez AVault comme application d’identification des appels et de protection antispam pour activer la fonction.</string>
+    <string name="spam_blocked_numbers">Numéros bloqués</string>
+    <string name="spam_no_blocked_numbers">Ajoutez des numéros ici ou depuis les appels récents. La liste s’applique quand la protection est activée.</string>
+    <string name="spam_invalid_number">Saisissez un numéro de téléphone complet.</string>
+    <string name="spam_block_number">Bloquer le numéro</string>
+    <string name="spam_unblock">Débloquer</string>
+    <string name="spam_block_confirm">Bloquer les appels du %1$s quand la protection est activée ?</string>
+    <string name="spam_blocked_call">Bloqué</string>
+    <string name="spam_suspicious_caller">Numéro potentiellement usurpé</string>
+</resources>

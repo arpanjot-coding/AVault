@@ -1,11 +1,5 @@
 <div lang="ja" dir="ltr">
 
-<p align="center">
-  <a href="https://arpanjot-coding.github.io/AVault/ja/">
-    <img src="../docs/assets/social-card.jpg" alt="AVault — 通話を残す。自分の手元に。Android のプライベート音声保管庫。" width="100%">
-  </a>
-</p>
-
 <a id="avault"></a>
 <h1 align="center">AVault</h1>
 <!-- README_LANGUAGES_START -->
@@ -34,9 +28,9 @@
 <!-- README_LANGUAGES_END -->
 <p align="center">会話のための、プライベートな場所。</p>
 <p align="center">
-  <a href="https://arpanjot-coding.github.io/AVault/ja/">ウェブサイト</a> ·
-  <a href="https://github.com/arpanjot-coding/AVault/releases/latest">ダウンロード</a> ·
-  <a href="../docs/configuration.md">導入と設定</a> ·
+  <a href="https://www.humnod.com/products/avault">ウェブサイト</a> ·
+  <a href="https://www.humnod.com/products/avault#downloads">ダウンロード</a> ·
+  <a href="../docs/SETUP.md">導入と設定</a> ·
   <a href="../SECURITY.md">セキュリティ</a>
 </p>
 
@@ -44,33 +38,27 @@ AVault は、無料でオープンソースの Android 通話録音アプリ兼�
 
 > **想定用途：** 録音する権限を持つ端末や会話で行う、適法な研究、教育、同意に基づく評価。AVault が代わりに同意を取得したり、法的な許可を判断したりすることはありません。本ソフトウェアは、適用されるライセンス表示と法律上排除できない規定に従い、現状のまま提供されます。使用前に[使用、保証、責任に関する免責事項](../DISCLAIMER.md)をお読みください。
 
-システムへのアクセスには **Shizuku** を使用し、root 化は不要です。**Android 11（API 30）以降**にインストールできます。録音への対応は、端末、Android のバージョン、音声ソース、通話アプリによって異なります。設定を実際の用途で使う前に、録音をテストしてください。
+**Android 11+** · [AVault 2.2.0 (49)](https://www.humnod.com/products/avault#downloads) · [AVault Helper 1.0.13 (14)](https://www.humnod.com/products/avault/helper)
 
 <a id="a-look-inside"></a>
 ## アプリの画面
 
 <p align="center">
-  <img src="../docs/assets/library.webp" alt="サンプル録音、検索、フィルター、ブックマークを表示した AVault ライブラリ" width="29%">
-  &nbsp;
-  <img src="../docs/assets/lock.webp" alt="AVault の PIN ロック画面" width="29%">
-  &nbsp;
-  <img src="../docs/assets/settings.webp" alt="カテゴリー別に整理された AVault の設定" width="29%">
+  <img src="../docs/assets/current/recents.png" alt="AVault · Recents" width="30%">
+  <img src="../docs/assets/current/call.png" alt="AVault · Call" width="30%">
+  <img src="../docs/assets/current/vault.png" alt="AVault · Vault" width="30%">
 </p>
-<p align="center"><sub>実際の Android アプリ画面です。連絡先と録音は説明用のサンプルデータです。</sub></p>
 
 <a id="contents"></a>
 ## 目次
 
 - [機能](#features)
-- [インストールと Shizuku の設定](#get-started)
+- [インストールと AVault Helper の設定](#get-started)
 - [設定リファレンス](#configuration-reference)
-- [アプリの仕組み](#how-the-application-works)
 - [暗号化形式と鍵管理](#encryption-format-and-key-management)
 - [プライバシーとセキュリティの範囲](#privacy-accurately-described)
 - [ソースからのビルド](#build-from-source)
 - [トラブルシューティング](#troubleshooting)
-- [検証と互換性](#validation-and-compatibility)
-- [ウェブサイトと翻訳](#website-and-product-images)
 - [責任ある使用、保証、責任](#responsible-use-warranty-and-liability)
 - [ライセンスに関する注意](#licensing-notes)
 
@@ -94,34 +82,10 @@ AVault は、無料でオープンソースの Android 通話録音アプリ兼�
 <a id="get-started"></a>
 ## はじめに
 
-1. [GitHub Releases](https://github.com/arpanjot-coding/AVault/releases/latest) から APK をダウンロードし、スマートフォンにインストールします。
-2. [Shizuku](https://shizuku.rikka.app/) をインストールし、[セットアップガイド](https://shizuku.rikka.app/guide/setup/)に従ってワイヤレスデバッグまたは ADB でサービスを起動します。
-3. AVault を開き、初回起動時の注意事項を読んで、権限のチェックリストに従います。Shizuku で AVault を許可します。
-4. 録音ルール、暗号化、アプリロック、保存期間を設定します。テスト録音を行い、会話の双方の音声を確認してください。
+1. HumNod から [AVault](https://www.humnod.com/products/avault#downloads) をインストールし、デフォルトの電話アプリに設定します。通話の前に自動録音の設定を確認し、参加者全員の同意を得てください。
+2. 録音する場合は、同じ端末に HumNod から [AVault Helper](https://www.humnod.com/products/avault/helper) もインストールし、画面の案内に従って Wi-Fi または USB でペア設定します。他のアプリでの通話の録音は保管庫にのみ表示されます。端末やアプリによっては音声を取得できないため、全員の同意を得て録音を試してください。
 
-端末を再起動すると、Shizuku の起動が再び必要になる場合があります。サードパーティーの通話アプリでは、録音の制限や片側のみの音声、無音が発生することがあります。[設定ガイド](../docs/configuration.md)と[トラブルシューティングガイド](../docs/troubleshooting.md)を参照してください。
-
-<a id="wireless-debugging"></a>
-### ワイヤレスデバッグ
-
-対応する Android 端末で Shizuku のペア設定手順を使います。信頼できる Wi-Fi ネットワークに接続し、開発者向けオプションとワイヤレスデバッグを有効にして、Shizuku のペア設定の指示に従ってください。サービスを起動し、求められたら AVault を許可します。ペア設定コードやデバッグ接続の詳細を公開しないでください。
-
-<a id="usb--adb"></a>
-### USB / ADB
-
-USB デバッグを有効にし、端末上でコンピューターを許可します。ADB が対象端末を `unauthorized` や `offline` ではなく、`device` と表示していることを確認します。
-
-```sh
-adb devices -l
-```
-
-Shizuku のインストール後、ドキュメントに記載された USB 起動コマンドは次のとおりです。
-
-```sh
-adb shell sh /sdcard/Android/data/moe.shizuku.privileged.api/start.sh
-```
-
-起動パスが異なる場合は、Shizuku アプリの最新の指示に従ってください。許可は引き続き端末上で判断します。複数の端末が接続されている場合は、インストールと診断で `adb -s DEVICE_SERIAL ...` を使ってください。
+[Wi-Fi / USB](../docs/SETUP.md#connect-avault-helper) · [AVault Helper · VoIP](../docs/SETUP.md#calls-in-other-apps)
 
 <a id="updating-an-existing-vault"></a>
 ### 既存の保管庫の更新
@@ -136,7 +100,6 @@ adb shell sh /sdcard/Android/data/moe.shizuku.privileged.api/start.sh
 <a id="recording"></a>
 ### 録音
 
-- 対応する通話検出方法を選びます。InCallService と電話状態の検出では、必要な権限が異なります。
 - 着信と発信の自動録音を無効にすると、AVault の通知で **Start（開始）** をタップするまで待機します。タップ時に録音を開始し、通話終了時に保存します。録音を開始しなかった通話は保存されません。
 - 着信と発信の自動録音は個別に設定できます。
 - 選んだモードで必要な情報が得られる場合、匿名の発信者、国をまたぐ通話、指定した連絡先を含めるか除外できます。
@@ -158,7 +121,7 @@ adb shell sh /sdcard/Android/data/moe.shizuku.privileged.api/start.sh
 - アプリロックを有効にして、専用の 4 桁 PIN を設定します。
 - 対応する生体認証・端末認証と自動ロックまでの時間を選びます。
 - 録音の暗号化と、画面・最近使ったアプリのプライバシーオプションを有効にします。
-- Shizuku の接続設定を確認し、構成に必要な権限だけを許可します。
+- AVault Helper の接続設定を確認し、構成に必要な権限だけを許可します。
 
 アプリ PIN と生体認証は、どちらかを選べるアクセス手段です。AVault は多要素認証として両方を要求しません。PIN は画面へのアクセスを制御し、録音の鍵の導出には使いません。
 
@@ -174,42 +137,10 @@ adb shell sh /sdcard/Android/data/moe.shizuku.privileged.api/start.sh
 
 外観設定でライト、ダーク、システム連動、対応するダイナミックカラーを選べます。詳細設定には診断機能とプロジェクト情報があります。診断ログには機密情報が含まれる場合があるため、報告を共有する前に確認し、伏せてください。
 
-<a id="how-the-application-works"></a>
-## アプリの仕組み
-
-AVault は Kotlin / Jetpack Compose 製の Android アプリで、Material 3 コンポーネントと、独立した特権シェルサービス連携を備えています。
-
-1. **通話検出：** InCallService または電話状態レシーバーが通話状態の変化を報告します。
-2. **判断：** RecordingDecisionEngine が設定された録音ルールと利用可能な発信者情報を適用します。
-3. **取得：** RecordingForegroundService が Shizuku シェルサービスと選択した音声取得経路を使って録音を調整します。
-4. **エンコード：** 選択した Android メディアエンコーダーが音声ファイルを生成します。録音はプラットフォームと通話アプリの動作に依存します。
-5. **完了処理：** 暗号化が有効な場合、サービスは完成した音声ファイルを `.vault` コンテナーに暗号化し、元のファイルを削除しようとします。録音中や暗号化失敗時には平文が存在する場合があります。マイクから直接暗号化ストリーミングを行う方式ではありません。
-6. **索引作成：** CallLogRepository が録音の索引を永続化し、ライブラリの更新を UI に通知します。
-7. **再生・書き出し：** UI が再生または明示的な共有のために一時復号を要求します。一時コピーの保護方法と存続期間は、暗号化された原本とは異なります。
-
-主なソース領域：
-
-```text
-app/src/main/java/com/kitsumed/shizucallrecorder/
-  data/                  Preferences, call index and recording models
-  integrations/shizuku/  Binder connection and permission handling
-  onboarding/            Setup and permission status
-  services/              Call detection, foreground recording and shell capture
-  system/security/       Keystore encryption and app lock
-  system/storage/        Recording locations and shareable URIs
-  ui/screens/            Library, settings, setup and lock screens
-  ui/theme/              Colour and typography system
-android-framework-hidden-stubs/
-                         Compile-time Android framework type stubs
-app/src/screenshots/     Isolated sample app for product photography
-```
-
-非公開フレームワークのスタブはコンパイル時の参照を満たし、実行時の実装は実際の Android フレームワークが提供します。スクリーンショット用ビルドには別のアプリケーション ID があり、通常の保管庫を更新しません。
-
 <a id="encryption-format-and-key-management"></a>
 ## 暗号化形式と鍵管理
 
-現在の `.vault` 形式は [VaultEncryptionManager](../app/src/main/java/com/kitsumed/shizucallrecorder/system/security/VaultEncryptionManager.kt) で実装されています。
+現在の `.vault` 形式は [VaultEncryptionManager](../app/src/main/java/io/avault/dialer/system/security/VaultEncryptionManager.kt) で実装されています。
 
 - **バイト 0–7：** 8 バイトの ASCII ヘッダー `AVAULT01`。
 - **バイト 8–19：** 12 バイトのランダムな初期化ベクトル。
@@ -221,7 +152,7 @@ app/src/screenshots/     Isolated sample app for product photography
 
 アプリは StrongBox を必須とせず、独自の証明も行いません。ハードウェアによる保護は端末に依存します。侵害された OS、侵害されたアプリプロセス、特権デバッグアクセス、ロック解除済みのセッションを使える人への保護は保証しません。
 
-アプリ PIN のハッシュには **PBKDF2-HMAC-SHA256**、ランダムな 16 バイトのソルト、**150,000 回の反復**、256 ビットの導出値を使います。旧式の SHA-256 ハッシュは認証成功後に更新されます。失敗した試行ではアプリが管理する待機時間が発生しますが、ハードウェアが強制する指数的なロックアウトではありません。[AppLockManager](../app/src/main/java/com/kitsumed/shizucallrecorder/system/security/AppLockManager.kt) を参照してください。
+アプリ PIN のハッシュには **PBKDF2-HMAC-SHA256**、ランダムな 16 バイトのソルト、**150,000 回の反復**、256 ビットの導出値を使います。旧式の SHA-256 ハッシュは認証成功後に更新されます。失敗した試行ではアプリが管理する待機時間が発生しますが、ハードウェアが強制する指数的なロックアウトではありません。[AppLockManager](../app/src/main/java/io/avault/dialer/system/security/AppLockManager.kt) を参照してください。
 
 <a id="privacy-accurately-described"></a>
 ## プライバシーの正確な説明
@@ -247,20 +178,17 @@ cd AVault
 macOS / Linux の場合：
 
 ```sh
-./gradlew assembleDebug
+./gradlew :app:assembleDebug :helper:assembleDebug
 ```
 
 Windows PowerShell の場合：
 
 ```powershell
-.\gradlew.bat assembleDebug
+.\gradlew.bat :app:assembleDebug :helper:assembleDebug
 ```
 
-APK の出力先は `app/build/outputs/apk/debug/app-debug.apk` です。
-
-```sh
-adb install -r app/build/outputs/apk/debug/app-debug.apk
-```
+- AVault · `app/build/outputs/apk/debug/`
+- AVault Helper · `helper/build/outputs/apk/debug/`
 
 既存インストールの更新には同じ署名鍵が必要です。署名の不一致を回避するために既存の保管庫をアンインストールしないでください。アプリデータと Keystore 鍵が削除されます。公式リリースビルドにはプロジェクトのリリース署名情報が必要で、ローカルのデバッグビルドは開発用鍵を使います。
 
@@ -271,11 +199,6 @@ adb install -r app/build/outputs/apk/debug/app-debug.apk
 ### 端末が検出されない
 
 USB ケーブル、USB デバッグの設定、端末上でのコンピューターの許可を確認してください。`adb devices -l` で対象のシリアル番号が接続済みと表示される必要があります。オフラインのエミュレーターは別の対象です。両方が表示される場合、実機を明示的に選んでください。
-
-<a id="shizuku-is-not-available"></a>
-### Shizuku が利用できない
-
-Shizuku を開き、サービスが起動していることを確認します。端末の再起動後は必要に応じて再起動し、AVault に戻って接続を許可してください。ライブラリの接続状態は、戻ったときと Binder 接続の変化時に更新されます。
 
 <a id="a-recording-is-silent-or-one-sided"></a>
 ### 録音が無音または片側だけ
@@ -303,32 +226,6 @@ All（すべて）を選んで検索を消去してください。Saved（保存
 AVault のバージョン、Android のバージョン、端末モデル、通話アプリ、選択した取得・検出設定、再現手順を記載してください。可能な限り合成データを使います。実際の録音、伏せていない電話番号、デバッグ認証情報、Keystore の情報を公開の Issue に添付しないでください。
 
 詳細は[トラブルシューティング](../docs/troubleshooting.md)と[サポート](../docs/SUPPORT.md)にあります。
-
-<a id="validation-and-compatibility"></a>
-## 検証と互換性
-
-2.0.1 の更新版は固定された Gradle ツールチェーンでビルドし、**Samsung Galaxy A26、Android 16 / API 36** の既存の保管庫に上書きインストールしました。手動の UI 確認は独立したサンプルアプリで行い、PIN 解除、名前検索、Saved フィルター、プライバシー・ストレージへの移動、ライト・ダークの外観を確認しました。
-
-ウェブサイトはデスクトップとスマートフォンの幅で、右から左の表記や非ラテン文字も含めて確認しました。生成ページでは、翻訳の完全性、ローカルアセットの動作、言語ごとの正規 URL、相互の言語代替リンク、20 言語のサイトマップを確認します。
-
-この確認は、すべての Android 端末や通話アプリとの互換性を示すものではありません。**今回の更新では、実際の通話音声を取得するテストを実施していません。** 独立したセキュリティ監査、法的認証、専門顧客による推奨は主張していません。ダウンロードできる APK は、明示的にデバッグ署名の開発ビルドです。
-
-<a id="website-and-product-images"></a>
-## ウェブサイトと製品画像
-
-製品ページは `docs/` の静的サイトで、GitHub Pages から公開されます。20 言語それぞれにクロール可能な独立 URL、翻訳済みコンテンツとメタデータ、相互の言語リンクがあります。アラビア語、ペルシア語、ウルドゥー語は右から左のレイアウトを使います。公開 GitHub API でスター数を更新し、利用できない場合は日付付きの静的スナップショットを表示します。
-
-README には英語、スペイン語、フランス語、イタリア語、ドイツ語、アラビア語、簡体字中国語、タイ語、フィリピノ語、ベトナム語、ロシア語、日本語、ヒンディー語、ポルトガル語、インドネシア語、韓国語、トルコ語、ベンガル語、ウルドゥー語、ペルシア語があります。ページ上部の言語リンクを使ってください。翻訳は `translations/README.<language>.md` にあり、対応する製品ページにリンクします。
-
-`tools/site-template.html` と `docs/locales/*.json` を編集し、`python tools/build_website.py` でページを再生成します。Python 標準ライブラリだけを使い、アセットとシステムフォントはローカルのものです。
-
-```sh
-python -m http.server 4173 --directory docs
-```
-
-`http://localhost:4173` を開きます。検索用メタデータには正規 URL、Open Graph / Twitter カード、SoftwareApplication 構造化データ、サイトマップ、robots ファイルが含まれます。公開ドメインを変更する場合は、正規オリジンとソーシャル画像の URL も一致させてください。
-
-再現可能な撮影のため、`assembleScreenshots` は `.screenshots` アプリケーション ID の独立したサンプルアプリをビルドします。インストール済みの保管庫は更新せず、生成した無音と架空の連絡先を使います。`com.kitsumed.shizucallrecorder.screenshots.ScreenshotActivity` を、`screen` 文字列 extra に `library`、`lock`、`settings` のいずれかを指定して起動します。サンプル専用の PIN は `2468` です。この版は製品画像と手動 UI 確認用で、日常の録音用ではありません。
 
 <a id="contribute"></a>
 ## 貢献

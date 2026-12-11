@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="spam_protection_title">ป้องกันสายสแปม</string>
+    <string name="spam_protection_description">แจ้งเตือนเมื่อหมายเลขผู้โทรอาจถูกปลอมแปลงและบล็อกหมายเลขในรายการของคุณ การตรวจสอบทำบนโทรศัพท์ของคุณ</string>
+    <string name="spam_role_unavailable">อุปกรณ์นี้ไม่รองรับการคัดกรองสาย</string>
+    <string name="spam_role_required">เลือก AVault เป็นแอประบุผู้โทรและสแปมเพื่อเปิดการป้องกัน</string>
+    <string name="spam_blocked_numbers">หมายเลขที่บล็อก</string>
+    <string name="spam_no_blocked_numbers">เพิ่มหมายเลขที่นี่หรือจากรายการโทรล่าสุด รายการนี้จะมีผลขณะเปิดการป้องกัน</string>
+    <string name="spam_invalid_number">ป้อนหมายเลขโทรศัพท์ให้ครบ</string>
+    <string name="spam_block_number">บล็อกหมายเลข</string>
+    <string name="spam_unblock">เลิกบล็อก</string>
+    <string name="spam_block_confirm">บล็อกสายจาก %1$s ขณะเปิดการป้องกันหรือไม่</string>
+    <string name="spam_blocked_call">บล็อกแล้ว</string>
+    <string name="spam_suspicious_caller">หมายเลขอาจถูกปลอมแปลง</string>
+</resources>

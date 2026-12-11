@@ -1,0 +1,11 @@
+<resources>
+    <string name="setup_access_intro">अपनी ज़रूरत के हिसाब से सुविधाएँ चुनें। आप बिना रिकॉर्ड किए भी कॉल कर सकते हैं। बाद में सेटिंग से माइक्रोफ़ोन इस्तेमाल करने की अनुमति दे सकते हैं।</string>
+    <string name="setup_continue_without_recording">बिना रिकॉर्ड किए जारी रखें</string>
+    <string name="setup_mic_needed">कॉल रिकॉर्ड करने के लिए माइक्रोफ़ोन इस्तेमाल करने की अनुमति दें।</string>
+    <string name="setup_open_settings">सेटिंग खोलें</string>
+    <string name="setup_done">हो गया</string>
+    <string name="setup_accept_continue">सहमति दें और जारी रखें</string>
+    <string name="setup_storage_notice">रिकॉर्डिंग इस डिवाइस की वॉल्ट में रहती हैं। आप जो कॉपी एक्सपोर्ट या शेयर करते हैं, वे वॉल्ट के बाहर रहती हैं।</string>
+    <string name="setup_storage_title">इस डिवाइस पर</string>
+    <string name="setup_welcome_body">कॉल, संपर्क और रिकॉर्डिंग एक ही जगह पर मैनेज करें।</string>
+</resources>

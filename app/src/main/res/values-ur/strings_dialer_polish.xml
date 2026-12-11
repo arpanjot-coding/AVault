@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dialer_call_destination">%1$s کو %2$s پر کال کریں</string>
+    <string name="dialer_no_contact_match">”%1$s“ سے ملتا جلتا کوئی رابطہ نہیں ملا</string>
+    <string name="dialer_clear_search">تلاش صاف کریں</string>
+    <string name="dialer_recent_history_count">کال کی سرگزشت · کل %2$d میں سے آخری %1$d کالیں</string>
+    <string name="incall_earpiece_short">فون کا ایئر پیس</string>
+    <string name="incall_headset_short">ہیڈسیٹ</string>
+    <string name="incall_switch_to_route">%1$s پر سوئچ کریں</string>
+    <string name="incall_select_audio">آڈیو آؤٹ پٹ منتخب کریں</string>
+    <string name="incall_only_output">صرف یہی آڈیو آؤٹ پٹ دستیاب ہے</string>
+</resources>

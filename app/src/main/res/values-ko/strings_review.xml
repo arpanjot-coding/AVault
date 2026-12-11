@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="review_title">AVault가 마음에 드시나요?</string>
+    <string name="review_message">‘리뷰 작성’을 선택하면 Play 스토어에서 AVault를 평가할 수 있어요. ‘나중에 작성’을 선택하면 다음 주에 다시 여쭤볼게요.</string>
+    <string name="review_open">리뷰 작성</string>
+    <string name="review_later">나중에 작성</string>
+    <string name="review_settings">Google Play에서 AVault 평가하기</string>
+</resources>

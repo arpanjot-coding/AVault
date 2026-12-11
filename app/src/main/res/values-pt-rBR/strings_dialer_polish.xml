@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dialer_call_destination">Ligar para %1$s no número %2$s</string>
+    <string name="dialer_no_contact_match">Nenhum contato corresponde a “%1$s”</string>
+    <string name="dialer_clear_search">Limpar pesquisa</string>
+    <string name="dialer_recent_history_count">Histórico de chamadas · Últimas %1$d de %2$d</string>
+    <string name="incall_earpiece_short">Telefone</string>
+    <string name="incall_headset_short">Fone de ouvido</string>
+    <string name="incall_switch_to_route">Mudar para %1$s</string>
+    <string name="incall_select_audio">Escolher saída de áudio</string>
+    <string name="incall_only_output">Única saída de áudio disponível</string>
+</resources>

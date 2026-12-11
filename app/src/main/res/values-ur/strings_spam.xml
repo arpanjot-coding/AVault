@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="spam_protection_title">اسپام سے تحفظ</string>
+    <string name="spam_protection_description">ممکنہ جعلی نمبر سے خبردار کرتا ہے اور آپ کی فہرست کے نمبروں کو بلاک کرتا ہے۔ جانچ آپ کے فون پر ہوتی ہے۔</string>
+    <string name="spam_role_unavailable">اس ڈیوائس پر کال کی جانچ دستیاب نہیں ہے۔</string>
+    <string name="spam_role_required">تحفظ فعال کرنے کے لیے AVault کو کالر آئی ڈی اور اسپام ایپ کے طور پر منتخب کریں۔</string>
+    <string name="spam_blocked_numbers">بلاک کیے گئے نمبر</string>
+    <string name="spam_no_blocked_numbers">یہاں یا حالیہ کالز سے نمبر شامل کریں۔ تحفظ فعال ہونے پر فہرست لاگو ہوگی۔</string>
+    <string name="spam_invalid_number">مکمل فون نمبر درج کریں۔</string>
+    <string name="spam_block_number">نمبر بلاک کریں</string>
+    <string name="spam_unblock">بلاک ہٹائیں</string>
+    <string name="spam_block_confirm">تحفظ فعال ہونے پر %1$s سے آنے والی کالز بلاک کریں؟</string>
+    <string name="spam_blocked_call">بلاک کر دیا گیا</string>
+    <string name="spam_suspicious_caller">نمبر جعلی ہو سکتا ہے</string>
+</resources>
