@@ -1,8 +1,10 @@
-<h1 align="center">
+<p align="center">
   <a href="https://www.humnod.com/products/avault"><img src="docs/assets/current/avault-banner.svg" width="100%" alt="AVault by HumNod"></a>
-</h1>
+</p>
 
-<p align="center"><strong>An Android dialler with a private vault for your call recordings.</strong></p>
+<h1 align="center">AVault · Android dialler and call recorder</h1>
+
+<p align="center">An open-source call recording app for Android 11 and later.<br>Make calls, find recent conversations and keep recordings on your phone.</p>
 
 <p align="center">
   <a href="https://www.humnod.com/products/avault#downloads"><img src="docs/assets/current/get-avault.svg" width="136" height="44" alt="Download AVault"></a>&nbsp;
@@ -11,6 +13,8 @@
 
 <p align="center">
   <a href="docs/SETUP.md">Setup</a> ·
+  <a href="https://www.humnod.com/products/avault#guides">Recording guides</a> ·
+  <a href="#frequently-asked-questions">FAQ</a> ·
   <a href="#updating">Updates</a> ·
   <a href="https://github.com/arpanjot-coding/AVault/releases/latest">Releases</a> ·
   <a href="#languages">Languages</a>
@@ -28,35 +32,48 @@
 
 ## Get started
 
-**Android 11 or later.** Install AVault for calls and contacts. Add Helper for recording on supported devices.
+Install AVault for calls and contacts. For call recording on supported devices, install the matching AVault Helper on the same phone.
+
+> Get everyone’s consent before recording and follow local rules. Incoming and outgoing phone calls are set to record automatically on a fresh installation. Review those settings before your first call.
 
 1. **Set up AVault 2.2.0 (build 49).** Choose AVault as your default Phone app to handle SIM calls and see your call history. For the dialler alone, choose **Continue without recording**.
 2. **Connect Helper 1.0.13 (build 14).** Use the two direct downloads above. [Pair over Wi-Fi or USB](docs/SETUP.md#connect-avault-helper), then look for **AVault Helper connected** in Vault.
-3. **Choose when to record.** In **Vault → Settings → Recording**, review the incoming and outgoing switches. Both are on by default. Choose **Start recordings manually** to decide on each call.
-
-> Get everyone’s consent before recording and follow local rules. Make a short test call with permission and listen for both voices. Some phones and apps restrict audio capture.
+3. **Choose when to record.** In **Vault → Settings → Recording**, review the incoming and outgoing switches. Choose **Start recordings manually** to decide on each call.
+4. **[Test both sides of a call](https://www.humnod.com/blog/test-android-call-recorder).** Make a short call with permission, hang up and play it in Vault. Listen for both voices using the headset or speaker setup you normally use.
 
 ## Find a recording
 
 For a **phone call**, filter **Recents** by call type and tap **Play** beside a recorded call. For a **call from another app**, go straight to **Vault**. App recordings stay out of Recents.
 
-In Vault, search by name, number or app. Bookmark recordings to keep them through automatic cleanup, or export a copy in the original format, MP3 or WAV.
+In Vault, search by name, number or app. Bookmark recordings to keep them through automatic cleanup. To [save a separate audio file](https://www.humnod.com/blog/export-call-recordings-android), choose **Options → Export audio** and select the original format, MP3 or WAV. Exported copies are unencrypted.
 
-### Calls from other apps
+## Frequently asked questions
 
-On Android 14 and later, Helper can use notification access to detect calls in apps such as WhatsApp, Signal and Telegram. Automatic recording of calls detected this way is off by default. [Set up detection and recording](docs/SETUP.md#calls-in-other-apps).
+### Can AVault record WhatsApp, Signal and Telegram calls?
+
+It depends on the phone, Android version and calling app. Some apps report active calls to Android. On Android 14 and later, Helper can also detect supported calls through notifications if you grant notification access. **Record detected calls automatically** is off by default. Android may still ask you to start recording during a call.
+
+Detection alone cannot guarantee usable audio. A file may be silent or contain only one voice. [Set up app call detection](docs/SETUP.md#calls-in-other-apps) and [check what to try if a WhatsApp call is missed](https://www.humnod.com/blog/whatsapp-call-not-detected).
+
+### Why is Helper disconnected after a restart?
+
+Restarting the phone can stop Helper’s recording component. Open Helper, tap **Start Helper** if prompted and check the connection in Vault. [Follow the restart steps for Wi-Fi or USB](https://www.humnod.com/blog/avault-helper-disconnected).
+
+### How do I keep my call recordings private?
+
+New recordings stay in AVault’s private app storage. In **Vault → Settings → Privacy**, enable **App Lock Protection** to restrict access and **Encrypt new recordings** to protect future audio. Choose **Encrypt existing recordings** separately for earlier calls. [Check how encryption, playback and sharing work](SECURITY.md).
 
 ## Updating
 
-- **HumNod direct downloads** — Install both APKs over your existing copies. Reopen Helper and check the connection in Vault.
-- **GitHub 2.1.0** — The new app installs separately. Your recordings stay in the old app. [Export and check your audio](docs/SETUP.md#moving-from-github-210) before uninstalling it, and turn off automatic recording there to avoid duplicates.
-- **Google Play** — Pairing with this Helper build is unverified. [Back up your recordings](docs/SETUP.md#switching-installation-sources) before switching sources. Uninstalling AVault removes its private recordings and encryption keys.
+- For **HumNod direct downloads**, install both APKs over your existing copies. Reopen Helper and check the connection in Vault.
+- If you use **GitHub 2.1.0**, the new app installs separately. Your recordings stay in the old app. [Export and check your audio](docs/SETUP.md#moving-from-github-210) before uninstalling it, and turn off automatic recording there to avoid duplicates.
+- Pairing the **Google Play** build with this Helper is unverified. [Back up your recordings](docs/SETUP.md#switching-installation-sources) before switching sources. Uninstalling AVault removes its private recordings and encryption keys.
 
 ## Help and privacy
 
 [Troubleshoot a connection](docs/SETUP.md#troubleshooting) · [Report an issue](https://github.com/arpanjot-coding/AVault/issues/new/choose) · [Report a security issue privately](SECURITY.md)
 
-Keep recordings, phone numbers and pairing codes out of public reports. Exported audio is unencrypted, so store those copies somewhere private.
+Include the phone model, Android version, both app versions and the steps that led to the problem. Keep recordings, phone numbers, pairing codes and private logs out of public reports.
 
 [Privacy notice](https://www.humnod.com/products/avault/privacy) · [Terms](https://www.humnod.com/products/avault/terms) · [Responsible use](DISCLAIMER.md)
 
