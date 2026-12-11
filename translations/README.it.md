@@ -1,6 +1,9 @@
 <div lang="it" dir="ltr">
 
-<h1 align="center">AVault</h1>
+<h1 align="center">
+  <a href="https://www.humnod.com/products/avault"><img src="../docs/assets/current/avault-banner.svg" width="100%" alt="AVault · HumNod"></a>
+</h1>
+
 <!-- README_LANGUAGES_START -->
 <p align="center">
   <a href="../README.md" lang="en"><bdi>English</bdi></a> ·

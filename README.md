@@ -1,46 +1,73 @@
-# AVault
+<h1 align="center">
+  <a href="https://www.humnod.com/products/avault"><img src="docs/assets/current/avault-banner.svg" width="100%" alt="AVault by HumNod"></a>
+</h1>
 
-Make calls, find contacts and keep recordings on your Android phone. **AVault** is the dialler and recording Vault. **AVault Helper** is an optional companion for recording on compatible devices.
-
-[**Download AVault**](https://www.humnod.com/products/avault#downloads) · [**Get AVault Helper**](https://www.humnod.com/products/avault/helper) · [**Setup and troubleshooting**](docs/SETUP.md)
-
-| Android 11 or later | Choose this if you want to… |
-| --- | --- |
-| [AVault 2.2.0 · build 49](https://www.humnod.com/products/avault#downloads) | Make and receive calls, search Recents, manage contacts or play saved audio. |
-| [AVault Helper 1.0.13 · build 14](https://www.humnod.com/products/avault/helper) | Add recording support and detect compatible app calls. Install the direct AVault APK from HumNod first. |
-
-> **Moving from GitHub 2.1.0?** AVault 2.2.0 installs alongside the old app. Your recordings stay in the old Vault. [Export and play back your files](docs/SETUP.md#moving-from-github-210) before uninstalling it. Turn off automatic recording in the old app to avoid recording twice.
-
-**Already on HumNod 2.2.0?** Install the matching APKs over your existing apps. **Using Google Play?** This Helper release pairs with the direct HumNod build. [Protect your recordings before switching sources](docs/SETUP.md#updating-safely).
-
-## Your phone and your Vault
+<p align="center"><strong>An Android dialler with a private vault for your call recordings.</strong></p>
 
 <p align="center">
-  <img src="docs/assets/current/recents.png" width="30%" alt="Recents with search, filters and a play button beside each recorded phone call">
-  <img src="docs/assets/current/call.png" width="30%" alt="An active phone call with pause and stop recording controls above the keypad and mute buttons">
-  <img src="docs/assets/current/vault.png" width="30%" alt="Vault with Helper connected, showing phone and app recordings and a bookmark">
+  <a href="https://www.humnod.com/products/avault#downloads"><img src="docs/assets/current/get-avault.svg" width="136" height="44" alt="Download AVault"></a>&nbsp;
+  <a href="https://www.humnod.com/products/avault/helper"><img src="docs/assets/current/get-helper.svg" width="136" height="44" alt="Download AVault Helper"></a>
 </p>
 
-*Screens from a test device with simulated calls.*
+<p align="center">
+  <a href="docs/SETUP.md">Setup</a> ·
+  <a href="#updating">Updates</a> ·
+  <a href="https://github.com/arpanjot-coding/AVault/releases/latest">Releases</a> ·
+  <a href="#languages">Languages</a>
+</p>
 
-- **Recents** shows your phone history. Filter calls beside Search, tap a row to see actions or press Play when a recording is available.
-- **Keypad** and **Contacts** let you dial a number, find a saved contact and start a call.
-- **Vault** brings phone and app recordings together. Search by name, number or app. Bookmark a recording to keep it through automatic cleanup, or export a copy as original audio, MP3 or WAV.
+<p align="center">
+  <img src="docs/assets/current/recents.png" width="30%" alt="Recents with search, call filters and playback controls">
+  &nbsp;
+  <img src="docs/assets/current/call.png" width="30%" alt="Active phone call with keypad, mute, pause and stop controls">
+  &nbsp;
+  <img src="docs/assets/current/vault.png" width="30%" alt="Vault with Helper connected, a bookmarked call and app recordings">
+</p>
 
-## Set up recording
+<p align="center"><sub>Recents, in-call controls and Vault on a test device with simulated calls.</sub></p>
 
-1. Open AVault and review the privacy notice. Choose AVault as your **default Phone app** to sync phone history and handle supported SIM calls. Choose **Continue without recording** if you only want the dialler.
-2. For recording, allow microphone access and notifications. In **Vault → Settings → Recording**, choose manual recording or review the automatic incoming and outgoing call settings.
-3. For Helper support, [pair over Wi-Fi or USB](docs/SETUP.md#connect-avault-helper). Return to **Vault** and look for **AVault Helper connected**.
-4. For calls in other apps, [check the separate detection and recording controls](docs/SETUP.md#calls-in-other-apps). Saved app calls appear in **Vault** only.
+## Get started
 
-Tell everyone on the call and get their consent before recording. Follow the rules that apply where you and the other participants are. Try a short call with permission and listen back. Android, the calling app and your audio setup can limit capture to one side or prevent it altogether.
+**Android 11 or later.** Install AVault for calls and contacts. Add Helper for recording on supported devices.
 
-[Privacy notice](https://www.humnod.com/products/avault/privacy) · [Terms](https://www.humnod.com/products/avault/terms) · [Responsible use and disclaimer](DISCLAIMER.md)
+1. **Set up AVault 2.2.0 (build 49).** Choose AVault as your default Phone app to handle SIM calls and see your call history. For the dialler alone, choose **Continue without recording**.
+2. **Connect Helper 1.0.13 (build 14).** Use the two direct downloads above. [Pair over Wi-Fi or USB](docs/SETUP.md#connect-avault-helper), then look for **AVault Helper connected** in Vault.
+3. **Choose when to record.** In **Vault → Settings → Recording**, review the incoming and outgoing switches. Both are on by default. Choose **Start recordings manually** to decide on each call.
 
-## Build and contribute
+> Get everyone’s consent before recording and follow local rules. Make a short test call with permission and listen for both voices. Some phones and apps restrict audio capture.
 
-Use JDK 17, Android SDK Platform 37 and Android SDK Build Tools. Set `ANDROID_HOME` to your SDK directory or configure `sdk.dir` in a local `local.properties` file. From the repository root, run the Gradle wrapper. On Windows, replace `./gradlew` with `.\gradlew.bat`.
+## Find a recording
+
+For a **phone call**, filter **Recents** by call type and tap **Play** beside a recorded call. For a **call from another app**, go straight to **Vault**. App recordings stay out of Recents.
+
+In Vault, search by name, number or app. Bookmark recordings to keep them through automatic cleanup, or export a copy in the original format, MP3 or WAV.
+
+### Calls from other apps
+
+On Android 14 and later, Helper can use notification access to detect calls in apps such as WhatsApp, Signal and Telegram. Automatic recording of calls detected this way is off by default. [Set up detection and recording](docs/SETUP.md#calls-in-other-apps).
+
+## Updating
+
+- **HumNod direct downloads** — Install both APKs over your existing copies. Reopen Helper and check the connection in Vault.
+- **GitHub 2.1.0** — The new app installs separately. Your recordings stay in the old app. [Export and check your audio](docs/SETUP.md#moving-from-github-210) before uninstalling it, and turn off automatic recording there to avoid duplicates.
+- **Google Play** — Pairing with this Helper build is unverified. [Back up your recordings](docs/SETUP.md#switching-installation-sources) before switching sources. Uninstalling AVault removes its private recordings and encryption keys.
+
+## Help and privacy
+
+[Troubleshoot a connection](docs/SETUP.md#troubleshooting) · [Report an issue](https://github.com/arpanjot-coding/AVault/issues/new/choose) · [Report a security issue privately](SECURITY.md)
+
+Keep recordings, phone numbers and pairing codes out of public reports. Exported audio is unencrypted, so store those copies somewhere private.
+
+[Privacy notice](https://www.humnod.com/products/avault/privacy) · [Terms](https://www.humnod.com/products/avault/terms) · [Responsible use](DISCLAIMER.md)
+
+## Development
+
+[Dialler](app/) · [Helper](helper/) · [Shared code](core-common/) · [App communication](bridge-aidl/) · [Contributing](CONTRIBUTING.md)
+
+<details>
+<summary><strong>Build and test both apps</strong></summary>
+
+Install JDK 17, Android SDK Platform 37 and Android SDK Build Tools. Set `ANDROID_HOME` to your SDK directory or set `sdk.dir` in a local `local.properties` file. Run these commands from the repository root. On Windows, replace `./gradlew` with `.\gradlew.bat`.
 
 ```sh
 ./gradlew :app:assembleDebug :helper:assembleDebug
@@ -49,13 +76,13 @@ Use JDK 17, Android SDK Platform 37 and Android SDK Build Tools. Set `ANDROID_HO
 
 Find the development APKs in `app/build/outputs/apk/debug/` and `helper/build/outputs/apk/debug/`. Use a separate test device or emulator. Development signing keys differ from the published keys.
 
-The [dialler](app/), [Helper](helper/), [shared code](core-common/) and [interface between the apps](bridge-aidl/) are in this repository. Release builds use the other app’s signing certificate fingerprint for verification. Set `AVAULT_PINNED_HELPER_SHA256` and `AVAULT_PINNED_DIALER_SHA256` for your own signing certificates and use `-PstrictReleasePins=true` to require both pins when building the pair. Keep private signing material outside the repository.
+Each release app checks the other app’s signing certificate. Set `AVAULT_PINNED_HELPER_SHA256` and `AVAULT_PINNED_DIALER_SHA256` to your certificate fingerprints and pass `-PstrictReleasePins=true` to require both pins. Keep private signing material outside the repository.
 
-[Report an issue](https://github.com/arpanjot-coding/AVault/issues/new/choose) · [Contributing](CONTRIBUTING.md) · [Report a security issue privately](SECURITY.md)
+</details>
 
-## Licences
+### Licences
 
-The repository includes an [MIT licence](LICENSE). Many source files carry [GPL-3.0-or-later](LICENSES/GPL-3.0-or-later.txt) notices. Preserve the applicable copyright, source and licence notices for each component, including the [third-party notices](THIRD_PARTY_NOTICES.md). The top-level licence does not replace those obligations. See the [disclaimer](DISCLAIMER.md) for intended use and warranty terms.
+The repository includes an [MIT licence](LICENSE). Many source files carry [GPL-3.0-or-later](LICENSES/GPL-3.0-or-later.txt) notices. Preserve the applicable copyright, source and licence notices for each component, including the [third-party notices](THIRD_PARTY_NOTICES.md). The top-level licence does not replace those obligations.
 
 ## Languages
 
