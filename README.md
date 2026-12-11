@@ -9,7 +9,9 @@ Make calls, find contacts and keep recordings on your Android phone. **AVault** 
 | [AVault 2.2.0 · build 49](https://www.humnod.com/products/avault#downloads) | Make and receive calls, search Recents, manage contacts or play saved audio. |
 | [AVault Helper 1.0.13 · build 14](https://www.humnod.com/products/avault/helper) | Add recording support and detect compatible app calls. Install the direct AVault APK from HumNod first. |
 
-> **Already using Google Play?** This Helper release pairs with the direct AVault APK from HumNod. If you switch installation sources, [export important recordings](docs/SETUP.md#updating-safely) before you uninstall anything. Clearing AVault’s data or uninstalling it removes private recordings and their encryption keys.
+> **Moving from GitHub 2.1.0?** AVault 2.2.0 installs alongside the old app. Your recordings stay in the old Vault. [Export and play back your files](docs/SETUP.md#moving-from-github-210) before uninstalling it. Turn off automatic recording in the old app to avoid recording twice.
+
+**Already on HumNod 2.2.0?** Install the matching APKs over your existing apps. **Using Google Play?** This Helper release pairs with the direct HumNod build. [Protect your recordings before switching sources](docs/SETUP.md#updating-safely).
 
 ## Your phone and your Vault
 

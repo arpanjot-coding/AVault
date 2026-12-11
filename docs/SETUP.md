@@ -4,6 +4,8 @@
 
 This guide covers **AVault 2.2.0 (49)** and **AVault Helper 1.0.13 (14)** on Android 11 or later. You can use the dialler and Contacts without Helper. For recording support, use the two matching direct APKs from HumNod.
 
+> **Upgrading from GitHub 2.1.0?** [Save your recordings first](#moving-from-github-210). The new app installs separately and cannot open the old Vault.
+
 ## Set up the dialler
 
 1. Install **AVault** first. If Android asks whether your browser or file manager may install apps, check the download came from HumNod. You can revoke that permission after installation.
@@ -60,7 +62,17 @@ Under **Settings → Privacy**, review **App Lock Protection** and **Encrypt new
 
 ## Updating safely
 
-For a normal update, install each new APK over its matching installed app. Open Helper, check it is running and verify the connection in AVault.
+**Already using the direct HumNod 2.2.0 build?** Install each newer APK over its matching installed app. Open Helper, check it is running and verify the connection in AVault.
+
+### Moving from GitHub 2.1.0
+
+Android treats GitHub 2.1.0 (`com.kitsumed.shizucallrecorder`) and HumNod 2.2.0 (`io.avault.dialer`) as separate apps. Your recordings do not transfer automatically.
+
+1. In the old app, turn on **Settings → Recording → Start recordings manually** to prevent both apps recording the same call.
+2. In the old app, tap the three dots beside each recording you want to keep. Choose **Export audio → Original audio → Save file** and select a private folder outside the app.
+3. Open each exported file in another audio player and check it plays before uninstalling the old app or clearing its data. These unencrypted files are separate copies you can play outside AVault.
+
+### Switching installation sources
 
 If Android reports a signing conflict, stop before uninstalling. Google Play and direct APKs can have different signing keys. In **Vault**, open the recording’s **Options → Export audio**, choose **Original audio**, **MP3** or **WAV**, then **Save file**. Verify each file plays outside AVault. Exported copies are unencrypted. Keep them somewhere private.
 
